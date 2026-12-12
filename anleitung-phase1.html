@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint-Sniffer Phase 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: technische Mappe wie aufbau.html – eine Spalte, je Schritt eine Karte mit Zeichnung und klarer Aufgabenteilung „Hardware“ / „Software“. */
+:root {
+  --bg: #eef1f0; --panel: #f9fbfa; --fg: #1b2224; --muted: #5a6669; --line: #c3cdcb;
+  --bus-plus: #c4302a; --bus-minus: #1b2224; --wifi: #1f5fa6;
+  --accent: #b8740b; --accent-soft: #fbecd0; --pcb: #dbe7de; --term: #3d8a5f;
+  --you: #b8740b; --you-soft: #fbecd0; --me: #1f5fa6; --me-soft: #dde9f6;
+  --warn: #a8321f; --warn-soft: #f8e1dc;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111618; --panel: #192023; --fg: #e2e8e7; --muted: #94a2a4; --line: #34403f;
+    --bus-plus: #f0564b; --bus-minus: #d5dcdb; --wifi: #6aa6ea; --accent: #f2a93b; --accent-soft: #3a2b10;
+    --pcb: #1d3125; --term: #4fae7b; --you: #f2a93b; --you-soft: #3a2b10; --me: #6aa6ea; --me-soft: #152a40;
+    --warn: #f08a76; --warn-soft: #3d1c16; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111618; --panel: #192023; --fg: #e2e8e7; --muted: #94a2a4; --line: #34403f;
+  --bus-plus: #f0564b; --bus-minus: #d5dcdb; --wifi: #6aa6ea; --accent: #f2a93b; --accent-soft: #3a2b10;
+  --pcb: #1d3125; --term: #4fae7b; --you: #f2a93b; --you-soft: #3a2b10; --me: #6aa6ea; --me-soft: #152a40;
+  --warn: #f08a76; --warn-soft: #3d1c16; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid var(--fg); padding-bottom: 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 small { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .92em; }
+
+/* Übersicht */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.lane { border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 1px solid var(--line); background: var(--panel); }
+.lane h3 { margin: 0; font-family: var(--f-display); font-size: 21px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.lane ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.who { flex: none; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+.who.you { color: var(--you); background: var(--you-soft); }
+.who.me { color: var(--me); background: var(--me-soft); }
+
+/* Schritte */
+.step { display: flex; flex-direction: column; gap: 14px; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 24px; }
+.task { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.task ol, .task ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 5px; }
+.task li::marker { font-family: var(--f-mono); color: var(--muted); }
+.task-h { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; padding: 12px; }
+.sheet svg { display: block; width: 100%; height: auto; min-width: 640px; color: var(--fg); }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 12px 16px; border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.warn b { color: var(--warn); }
+.warn ul { margin: 0; padding-left: 20px; }
+.bands { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13.5px; }
+.bands span { display: inline-flex; align-items: center; gap: 8px; }
+.res { display: inline-flex; gap: 3px; padding: 3px 8px; border-radius: 8px; background: #d9c9a3; border: 1px solid var(--line); }
+.res i { width: 6px; height: 16px; display: inline-block; border-radius: 1px; }
+
+/* SVG */
+svg text { font-family: var(--f-body); fill: var(--fg); font-size: 12.5px; }
+svg .t-b { font-weight: 600; font-size: 13.5px; }
+svg .t-s { fill: var(--muted); font-size: 11.5px; }
+svg .t-xs { fill: var(--muted); font-size: 10px; }
+svg .t-eye { font-family: var(--f-mono); fill: var(--muted); font-size: 11px; letter-spacing: .08em; }
+svg .t-mono { font-family: var(--f-mono); font-size: 11.5px; }
+svg .t-plus { fill: var(--bus-plus); font-weight: 600; font-size: 12px; }
+svg .t-acc { fill: var(--accent); font-weight: 600; }
+svg .t-ref { font-family: var(--f-mono); font-size: 10px; font-weight: 500; fill: var(--fg); }
+svg .t-pin { font-family: var(--f-mono); font-size: 10.5px; fill: var(--muted); }
+svg .t-pin-hot { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: var(--fg); }
+svg .t-wifi { fill: var(--wifi); font-size: 11.5px; font-weight: 500; }
+svg .t-warn { fill: var(--warn); font-size: 11.5px; font-weight: 600; }
+.box { fill: var(--panel); stroke: var(--fg); stroke-width: 1.4; }
+.box-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.mod { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.ln { fill: none; stroke: var(--fg); stroke-width: 1.4; }
+.ln-muted { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.plus { fill: none; stroke: var(--bus-plus); stroke-width: 3; stroke-linejoin: round; }
+.minus { fill: none; stroke: var(--bus-minus); stroke-width: 3; stroke-linejoin: round; }
+.sig { fill: none; stroke: var(--wifi); stroke-width: 3; stroke-linejoin: round; }
+.wifi { fill: none; stroke: var(--wifi); stroke-width: 2; stroke-dasharray: 7 4; }
+.mk-fg { fill: var(--fg); } .mk-wifi { fill: var(--wifi); } .mk-acc { fill: var(--accent); }
+.pcb { fill: var(--pcb); stroke: var(--fg); stroke-width: 1.2; }
+.term { fill: var(--term); stroke: var(--fg); stroke-width: 1; }
+.screw { fill: var(--panel); stroke: var(--fg); stroke-width: 1; }
+.screw-hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }
+.board { fill: var(--pcb); stroke: var(--fg); stroke-width: 1.4; }
+.hole { fill: var(--line); }
+.part { fill: var(--panel); stroke: var(--fg); stroke-width: 1.2; }
+.ic { fill: var(--fg); }
+.pin { fill: var(--panel); stroke: var(--muted); stroke-width: 1; }
+.pin-hot { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
+.cb { fill: var(--panel); fill-opacity: .6; stroke: var(--fg); stroke-width: 1.3; }
+.pad { stroke: var(--panel); stroke-width: 1.5; }
+.br { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.f-bus { fill: var(--bus-plus); } .s-bus { stroke: var(--bus-plus); }
+.f-gnd { fill: var(--bus-minus); } .s-gnd { stroke: var(--bus-minus); }
+.f-sig { fill: var(--wifi); } .s-sig { stroke: var(--wifi); }
+.wr { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wire-case { fill: none; stroke: var(--pcb); stroke-width: 8; }
+.cross { stroke: var(--warn); stroke-width: 2.4; }
+
+@media (max-width: 520px) {
+  body { font-size: 14.5px; padding-block: 20px 48px; }
+  .wrap { gap: 32px; }
+}
+</style>
+</head>
+<body>
+<aside style="max-width:980px;margin:20px auto;padding:16px;border:2px solid #b8740b;background:#fbecd0;color:#1b2224;font:16px/1.6 sans-serif"><b>Stand 12.12.2026.</b> Messanleitung für Phase 1 (nur Mitlesen). Der kalibrierte Teilerfaktor in der YAML ist ein Beispiel aus der Testanlage. Vor dem Flashen eigene Zugangsdaten einrichten. <a href="README.de.md">Projektübersicht</a></aside>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Bticino Sprint · Phase 1 · nur mithören</div>
+  <h1>Sprint-Sniffer in Betrieb nehmen</h1>
+  <p class="lede">Sechs Schritte vom Bauteil bis zum ersten mitgelesenen Telegramm. Du machst nur, was Hände braucht: löten, einstecken, anklemmen, Taster drücken. Software bauen, flashen, einrichten und das Log auswerten übernehme ich.</p>
+</header>
+
+<section class="lanes" aria-label="Aufgabenteilung">
+  <div class="lane">
+    <h3><span class="who you">Hardware</span>Hände</h3>
+    <ul>
+      <li>Zwei Widerstände auf ein Stück Lochraster löten</li>
+      <li>ESP32 einmal per USB-C an den eigenen PC stecken</li>
+      <li>Mit dem Handy das WLAN fürs ESP32 auswählen</li>
+      <li>Zwei Litzen an die BUS-Klemmen der Sprint</li>
+      <li>Taster und Klingel passend zu den Log-Markierungen betätigen</li>
+    </ul>
+  </div>
+  <div class="lane">
+    <h3><span class="who me">Software</span>Software</h3>
+    <ul>
+      <li>Firmware auf dem eigenen PC kompilieren</li>
+      <li>ESP32 über USB flashen</li>
+      <li>Messwerte und Log über WLAN abrufen</li>
+      <li>Markierungen setzen, Telegramme zuordnen</li>
+      <li>Ergebnis in Projekt und Repo eintragen</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="step">
+  <h2><small>Schritt 1 · am Tisch · ca. 10 min</small>Spannungsteiler löten</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 760 270" role="img" aria-label="Lochraster 8 mal 5 Löcher: links zwei Anschlüsse für die rote und schwarze Litze, oben der 100-Kiloohm-Widerstand waagrecht, rechts der 4,7-Kiloohm-Widerstand senkrecht nach unten zur durchgehenden Masse-Reihe. Rechts gehen zwei Kabel zum ESP32: blau an GPIO34, schwarz an GND.">
+        <text x="30" y="34" class="t-eye">ZUR SPRINT</text>
+        <line x1="40" y1="90" x2="204" y2="90" class="plus" style="stroke-width:2.6"/>
+        <text x="40" y="80" class="t-plus">rote Litze · später BUS+</text>
+        <line x1="40" y1="178" x2="204" y2="178" class="minus" style="stroke-width:2.6"/>
+        <text x="40" y="200" style="font-size:12px;font-weight:600">schwarze Litze · später BUS−</text>
+        <text x="40" y="216" class="t-xs">je ca. 30 cm, Enden abisoliert lassen</text>
+
+        <text x="206" y="34" class="t-eye">LOCHRASTER 8 × 5</text>
+        <rect x="196" y="62" width="182" height="134" rx="3" class="board"/>
+        <circle cx="232" cy="112" r="2.4" class="hole"/><circle cx="254" cy="112" r="2.4" class="hole"/><circle cx="276" cy="112" r="2.4" class="hole"/><circle cx="298" cy="112" r="2.4" class="hole"/><circle cx="320" cy="112" r="2.4" class="hole"/><circle cx="364" cy="112" r="2.4" class="hole"/>
+        <circle cx="232" cy="134" r="2.4" class="hole"/><circle cx="254" cy="134" r="2.4" class="hole"/><circle cx="276" cy="134" r="2.4" class="hole"/><circle cx="298" cy="134" r="2.4" class="hole"/><circle cx="320" cy="134" r="2.4" class="hole"/><circle cx="364" cy="134" r="2.4" class="hole"/>
+        <circle cx="232" cy="156" r="2.4" class="hole"/><circle cx="254" cy="156" r="2.4" class="hole"/><circle cx="276" cy="156" r="2.4" class="hole"/><circle cx="298" cy="156" r="2.4" class="hole"/><circle cx="320" cy="156" r="2.4" class="hole"/><circle cx="364" cy="156" r="2.4" class="hole"/>
+        <circle cx="210" cy="112" r="2.4" class="hole"/><circle cx="210" cy="134" r="2.4" class="hole"/><circle cx="210" cy="156" r="2.4" class="hole"/>
+        <polyline points="210,90 232,90" class="br s-bus"/>
+        <polyline points="320,90 364,90" class="br s-sig"/>
+        <polyline points="210,178 364,178" class="br s-gnd"/>
+        <circle cx="210" cy="90" r="6.5" class="pad f-bus"/><circle cx="232" cy="90" r="6.5" class="pad f-bus"/>
+        <circle cx="320" cy="90" r="6.5" class="pad f-sig"/><circle cx="342" cy="90" r="6.5" class="pad f-sig"/><circle cx="364" cy="90" r="6.5" class="pad f-sig"/>
+        <circle cx="210" cy="178" r="6.5" class="pad f-gnd"/><circle cx="232" cy="178" r="6.5" class="pad f-gnd"/><circle cx="254" cy="178" r="6.5" class="pad f-gnd"/><circle cx="276" cy="178" r="6.5" class="pad f-gnd"/><circle cx="298" cy="178" r="6.5" class="pad f-gnd"/><circle cx="320" cy="178" r="6.5" class="pad f-gnd"/><circle cx="342" cy="178" r="6.5" class="pad f-gnd"/><circle cx="364" cy="178" r="6.5" class="pad f-gnd"/>
+        <rect x="241" y="84" width="70" height="12" rx="3" class="cb"/>
+        <text x="276" y="76" text-anchor="middle" class="t-ref">100 kΩ</text>
+        <rect x="336" y="99" width="12" height="70" rx="3" class="cb"/>
+        <text x="330" y="138" text-anchor="end" class="t-ref">4,7 kΩ</text>
+        <text x="287" y="222" text-anchor="middle" class="t-xs">kein Kondensator · Lötbrücken = farbige Balken</text>
+
+        <polyline points="364,90 450,90 450,120 560,120" class="wire-case"/>
+        <polyline points="364,90 450,90 450,120 560,120" class="wr s-sig"/>
+        <polyline points="364,178 450,178 450,150 560,150" class="wire-case"/>
+        <polyline points="364,178 450,178 450,150 560,150" class="wr s-gnd"/>
+        <text x="460" y="108" class="t-s" style="fill:var(--wifi)">Dupont-Kabel → GPIO34</text>
+        <text x="460" y="172" class="t-s">Dupont-Kabel → GND</text>
+        <text x="460" y="246" class="t-xs">Dupont-Buchse passt direkt auf die Stiftleiste</text>
+
+        <rect x="560" y="70" width="170" height="130" rx="6" class="mod"/>
+        <text x="645" y="100" text-anchor="middle" class="t-b t-acc">ESP32 (Joy-IT)</text>
+        <text x="645" y="124" text-anchor="middle" class="t-mono">GPIO34</text>
+        <text x="645" y="154" text-anchor="middle" class="t-mono">GND</text>
+        <text x="645" y="184" text-anchor="middle" class="t-xs">Pinlage siehe Schritt 4</text>
+      </svg>
+    </div>
+    <figcaption>Löten und Prüfen erledigst du am Tisch, die Sprint bleibt zu. Zwischen den Enden der roten und der schwarzen Litze muss das Multimeter etwa <b>104,7 kΩ</b> zeigen, zwischen GPIO34-Kabel und schwarzer Litze etwa <b>4,7 kΩ</b>.</figcaption>
+  </figure>
+  <div class="bands" aria-label="Farbringe der Metallschicht-Widerstände">
+    <span><span class="res" aria-hidden="true"><i style="background:#7a4a1e"></i><i style="background:#111"></i><i style="background:#111"></i><i style="background:#e07b00"></i><i style="background:#7a4a1e;margin-left:4px"></i></span><code>100 kΩ</code> braun · schwarz · schwarz · orange · braun</span>
+    <span><span class="res" aria-hidden="true"><i style="background:#e8c400"></i><i style="background:#7d3fa8"></i><i style="background:#111"></i><i style="background:#7a4a1e"></i><i style="background:#7a4a1e;margin-left:4px"></i></span><code>4,7 kΩ</code> gelb · violett · schwarz · braun · braun</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="step">
+  <h2><small>Schritt 2 · am eigenen PC · erster Build dauert länger</small>ESP32 einstecken und flashen</h2>
+  <div class="tasks">
+    <div class="task">
+      <div class="task-h"><span class="who you">Hardware</span></div>
+      <ol>
+        <li>Das ESP32 <b>ohne</b> Teiler und ohne Bus per USB-C an den eigenen PC stecken.</li>
+        <li>Die Flash-Anleitung in <a href="firmware/ANLEITUNG.md">firmware/ANLEITUNG.md</a> öffnen und eigene Zugangsdaten einrichten.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <div class="task-h"><span class="who me">Software</span></div>
+      <ol>
+        <li>ESPHome installieren und <code>firmware/scs-sniffer.yaml</code> kompilieren.</li>
+        <li>Den USB-Port finden und das ESP32 flashen.</li>
+        <li>Im seriellen Log prüfen, ob es startet und den Hotspot öffnet.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="step">
+  <h2><small>Schritt 3 · mit dem Handy · 2 min</small>WLAN fürs ESP32 auswählen</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 760 200" role="img" aria-label="Ablauf WLAN-Einrichtung: Das ESP32 öffnet einen Hotspot SCS-Sniffer. Das Handy verbindet sich, eine Einrichtungsseite öffnet sich, dort wählst du dein WLAN und gibst das Passwort ein. Danach ist das ESP32 im Heimnetz und Home Assistant findet es.">
+        <defs>
+          <marker id="a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-wifi"/></marker>
+          <marker id="a-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-fg"/></marker>
+        </defs>
+        <rect x="20" y="50" width="150" height="90" rx="6" class="mod"/>
+        <text x="95" y="82" text-anchor="middle" class="t-b t-acc">ESP32</text>
+        <text x="95" y="102" text-anchor="middle" class="t-s">öffnet Hotspot</text>
+        <text x="95" y="120" text-anchor="middle" class="t-mono">„SCS-Sniffer“</text>
+        <line x1="172" y1="95" x2="262" y2="95" class="wifi" marker-end="url(#a-w)"/>
+        <rect x="266" y="30" width="96" height="140" rx="14" class="box"/>
+        <rect x="276" y="48" width="76" height="100" rx="3" class="part"/>
+        <text x="314" y="72" text-anchor="middle" class="t-xs">WLAN wählen</text>
+        <rect x="284" y="80" width="60" height="12" rx="2" class="pin"/>
+        <rect x="284" y="98" width="60" height="12" rx="2" class="pin"/>
+        <rect x="294" y="118" width="40" height="14" rx="3" class="pin-hot"/>
+        <text x="314" y="190" text-anchor="middle" class="t-s">Handy</text>
+        <line x1="364" y1="95" x2="454" y2="95" class="ln" marker-end="url(#a-f)"/>
+        <rect x="458" y="50" width="130" height="90" rx="6" class="box"/>
+        <text x="523" y="82" text-anchor="middle" class="t-b">Heim-WLAN</text>
+        <text x="523" y="102" text-anchor="middle" class="t-s">ESP32 verbunden</text>
+        <line x1="590" y1="95" x2="620" y2="95" class="ln" marker-end="url(#a-f)"/>
+        <rect x="624" y="50" width="120" height="90" rx="6" class="box"/>
+        <text x="684" y="82" text-anchor="middle" class="t-b">Home Assistant</text>
+        <text x="684" y="102" text-anchor="middle" class="t-s">„Neues Gerät</text>
+        <text x="684" y="118" text-anchor="middle" class="t-s">gefunden“</text>
+      </svg>
+    </div>
+  </figure>
+  <div class="tasks">
+    <div class="task">
+      <div class="task-h"><span class="who you">Hardware</span></div>
+      <ol>
+        <li>Am Handy das WLAN <code>SCS-Sniffer</code> wählen. Die Einrichtungsseite öffnet sich von selbst, sonst <code>http://192.168.4.1</code> aufrufen.</li>
+        <li>Dein Heim-WLAN antippen, das Passwort eingeben und speichern. Das Passwort wird lokal auf dem ESP32 gespeichert.</li>
+        <li>In Home Assistant bei „Neues Gerät gefunden: SCS Sniffer“ auf <b>Hinzufügen</b> tippen.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <div class="task-h"><span class="who me">Software</span></div>
+      <ol>
+        <li>Das ESP32 im Netz suchen und die Webseite <code>scs-sniffer.local</code> prüfen.</li>
+        <li>Die Sensoren in Home Assistant prüfen.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="step">
+  <h2><small>Schritt 4 · am Tisch · 1 min</small>Teiler aufs ESP32 stecken, vom PC trennen</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 760 360" role="img" aria-label="Draufsicht auf das ESP32-Board, Antenne oben, USB-C unten. An der linken Stiftleiste sind GPIO34 (fünfte oder vierte Position von oben, nach EN, VP und VN) und ein GND-Pin hervorgehoben. Rechts: USB-C geht an ein USB-Netzteil oder eine Powerbank, nicht an den PC.">
+        <rect x="250" y="20" width="200" height="320" rx="8" class="board"/>
+        <rect x="290" y="30" width="120" height="44" rx="3" class="part"/>
+        <text x="350" y="57" text-anchor="middle" class="t-xs">Antenne</text>
+        <rect x="300" y="110" width="100" height="110" rx="3" class="part"/>
+        <text x="350" y="168" text-anchor="middle" class="t-xs">ESP32-WROOM</text>
+        <rect x="332" y="320" width="36" height="20" rx="5" class="ic"/>
+        <text x="350" y="314" text-anchor="middle" class="t-xs">USB-C</text>
+
+        <!-- linke Stiftleiste -->
+        <g>
+          <rect x="258" y="46" width="12" height="12" class="pin"/><text x="244" y="56" text-anchor="end" class="t-pin">3V3</text>
+          <rect x="258" y="64" width="12" height="12" class="pin"/><text x="244" y="74" text-anchor="end" class="t-pin">EN</text>
+          <rect x="258" y="82" width="12" height="12" class="pin"/><text x="244" y="92" text-anchor="end" class="t-pin">VP · 36</text>
+          <rect x="258" y="100" width="12" height="12" class="pin"/><text x="244" y="110" text-anchor="end" class="t-pin">VN · 39</text>
+          <rect x="258" y="118" width="12" height="12" class="pin-hot"/><text x="244" y="128" text-anchor="end" class="t-pin-hot">34</text>
+          <rect x="258" y="136" width="12" height="12" class="pin"/><text x="244" y="146" text-anchor="end" class="t-pin">35</text>
+          <rect x="258" y="154" width="12" height="12" class="pin"/><text x="244" y="164" text-anchor="end" class="t-pin">32</text>
+          <rect x="258" y="172" width="12" height="12" class="pin"/><text x="244" y="182" text-anchor="end" class="t-pin">33</text>
+          <rect x="258" y="190" width="12" height="12" class="pin"/><text x="244" y="200" text-anchor="end" class="t-pin">25</text>
+          <rect x="258" y="208" width="12" height="12" class="pin"/><text x="244" y="218" text-anchor="end" class="t-pin">26</text>
+          <rect x="258" y="226" width="12" height="12" class="pin"/><text x="244" y="236" text-anchor="end" class="t-pin">27</text>
+          <rect x="258" y="244" width="12" height="12" class="pin"/><text x="244" y="254" text-anchor="end" class="t-pin">14</text>
+          <rect x="258" y="262" width="12" height="12" class="pin"/><text x="244" y="272" text-anchor="end" class="t-pin">12</text>
+          <rect x="258" y="280" width="12" height="12" class="pin-hot"/><text x="244" y="290" text-anchor="end" class="t-pin-hot">GND</text>
+        </g>
+        <!-- rechte Stiftleiste angedeutet -->
+        <g>
+          <rect x="430" y="46" width="12" height="12" class="pin"/><rect x="430" y="64" width="12" height="12" class="pin"/><rect x="430" y="82" width="12" height="12" class="pin"/><rect x="430" y="100" width="12" height="12" class="pin"/><rect x="430" y="118" width="12" height="12" class="pin"/><rect x="430" y="136" width="12" height="12" class="pin"/><rect x="430" y="154" width="12" height="12" class="pin"/><rect x="430" y="172" width="12" height="12" class="pin"/><rect x="430" y="190" width="12" height="12" class="pin"/><rect x="430" y="208" width="12" height="12" class="pin"/><rect x="430" y="226" width="12" height="12" class="pin"/><rect x="430" y="244" width="12" height="12" class="pin"/><rect x="430" y="262" width="12" height="12" class="pin"/><rect x="430" y="280" width="12" height="12" class="pin"/>
+          <text x="456" y="56" class="t-pin">GND</text>
+          <text x="456" y="170" class="t-xs">rechte Seite bleibt frei</text>
+        </g>
+
+        <!-- Kabel -->
+        <polyline points="20,124 150,124 150,124 256,124" class="sig"/>
+        <text x="20" y="114" class="t-s" style="fill:var(--wifi);font-weight:600">vom Teiler (Mitte)</text>
+        <polyline points="20,286 256,286" class="minus"/>
+        <text x="20" y="276" class="t-s" style="font-weight:600;fill:var(--fg)">vom Teiler (schwarz)</text>
+
+        <!-- Versorgung -->
+        <line x1="350" y1="340" x2="350" y2="352" class="ln"/>
+        <rect x="520" y="230" width="210" height="62" rx="6" class="box"/>
+        <text x="625" y="256" text-anchor="middle" class="t-b">USB-Netzteil oder Powerbank</text>
+        <text x="625" y="276" text-anchor="middle" class="t-s">potentialfrei, 5 V</text>
+        <polyline points="368,330 500,330 500,261 518,261" class="ln"/>
+        <rect x="520" y="300" width="210" height="44" rx="6" class="box-dash"/>
+        <line x1="530" y1="308" x2="720" y2="336" class="cross"/>
+        <text x="625" y="327" text-anchor="middle" class="t-warn">nicht an den PC</text>
+      </svg>
+    </div>
+    <figcaption>Die Pinreihenfolge ist die übliche des Joy-IT-Boards. Maßgeblich ist der Aufdruck: Gesucht ist der Pin mit <b>34</b>, auch beschriftet als <code>D34</code>, <code>G34</code> oder <code>P34</code>, und irgendein <b>GND</b>. Eine Powerbank ist die bequemste potentialfreie Quelle, solange an der Sprint keine Steckdose in der Nähe ist.</figcaption>
+  </figure>
+</section>
+
+<!-- 5 -->
+<section class="step">
+  <h2><small>Schritt 5 · an der Sprint · 5 min</small>An die BUS-Klemmen anklemmen</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 760 330" role="img" aria-label="Klemmleiste der Sprint mit sechs Klemmen von links nach rechts: 5, 1, Masse, E, BUS plus, BUS minus. Die vorhandenen Adern rot und schwarz bleiben in den BUS-Klemmen. Die neue rote Litze kommt zusätzlich unter die Schraube BUS plus, die neue schwarze unter BUS minus. Die übrigen Klemmen bleiben unberührt.">
+        <text x="30" y="30" class="t-eye">SPRINT GEÖFFNET · KLEMMLEISTE OBEN AUF DER PLATINE</text>
+        <rect x="30" y="50" width="560" height="200" rx="6" class="pcb"/>
+        <rect x="90" y="80" width="440" height="56" rx="3" class="term"/>
+        <!-- Schrauben -->
+        <circle cx="127" cy="108" r="17" class="screw"/>
+        <circle cx="200" cy="108" r="17" class="screw"/>
+        <circle cx="273" cy="108" r="17" class="screw"/>
+        <circle cx="346" cy="108" r="17" class="screw"/>
+        <circle cx="419" cy="108" r="17" class="screw-hot"/>
+        <circle cx="492" cy="108" r="17" class="screw-hot"/>
+        <text x="127" y="160" text-anchor="middle" class="t-s">5</text>
+        <text x="200" y="160" text-anchor="middle" class="t-s">1</text>
+        <text x="273" y="160" text-anchor="middle" class="t-s">⊥</text>
+        <text x="346" y="160" text-anchor="middle" class="t-s">E</text>
+        <text x="419" y="160" text-anchor="middle" class="t-plus" style="font-size:14px">BUS +</text>
+        <text x="492" y="160" text-anchor="middle" style="font-size:14px;font-weight:600">BUS −</text>
+        <text x="200" y="190" text-anchor="middle" class="t-xs">frei</text>
+        <text x="310" y="190" text-anchor="middle" class="t-xs">weiß/gelb, Etagenruf · nicht anfassen</text>
+
+        <!-- vorhandene Adern (von oben) -->
+        <line x1="413" y1="20" x2="413" y2="94" class="plus" style="stroke-width:4"/>
+        <line x1="486" y1="20" x2="486" y2="94" class="minus" style="stroke-width:4"/>
+        <line x1="267" y1="20" x2="267" y2="94" class="ln-muted" style="stroke-width:3"/>
+        <line x1="340" y1="20" x2="340" y2="94" class="ln-muted" style="stroke-width:3"/>
+        <text x="600" y="30" class="t-s">vorhandene Adern bleiben drin</text>
+
+        <!-- neue Litzen (von unten) -->
+        <polyline points="425,122 425,220 425,300 640,300" class="plus"/>
+        <polyline points="498,122 498,200 498,280 640,280" class="minus"/>
+        <text x="648" y="284" class="t-s" style="fill:var(--fg)">neue schwarze Litze</text>
+        <text x="648" y="304" class="t-plus">neue rote Litze</text>
+        <text x="648" y="320" class="t-xs">→ Teiler → ESP32</text>
+
+        <line x1="510" y1="108" x2="600" y2="108" class="ln-muted"/>
+        <text x="606" y="104" class="t-b">beide zusätzlich</text>
+        <text x="606" y="121" class="t-s">unter dieselbe Schraube</text>
+        <text x="606" y="138" class="t-s">festziehen, Zugprobe</text>
+
+        <!-- Konfiguratoren -->
+        <rect x="70" y="200" width="16" height="34" rx="2" class="term"/>
+        <rect x="92" y="200" width="16" height="34" rx="2" class="term"/>
+        <rect x="114" y="200" width="16" height="34" rx="2" class="box"/>
+        <text x="140" y="222" class="t-warn">Konfiguratoren und S1: nicht anfassen</text>
+      </svg>
+    </div>
+    <figcaption>Die Klemmen sind von links nach rechts so belegt, wie du sie gemessen hast: 5 · 1 · ⊥ · E · BUS+ (rot) · BUS− (schwarz). Die neue rote Litze kommt zur roten Ader, die neue schwarze zur schwarzen.</figcaption>
+  </figure>
+  <div class="warn">
+    <b>Bevor du anklemmst</b>
+    <ul>
+      <li>Das ESP32 hängt nur am USB-Netzteil oder an der Powerbank, niemals am PC.</li>
+      <li>Die Litzenenden dürfen sich nicht berühren. Ein Kurzschluss zwischen BUS+ und BUS− legt die Anlage im ganzen Haus lahm.</li>
+      <li>Erst die schwarze Litze an BUS− klemmen, dann die rote an BUS+.</li>
+    </ul>
+  </div>
+  <div class="tasks">
+    <div class="task">
+      <div class="task-h"><span class="who you">Hardware</span></div>
+      <ol>
+        <li>Die Sprint öffnen und die beiden Litzen anklemmen wie gezeichnet.</li>
+        <li>Mit dem Multimeter an BUS+/BUS− messen und den Wert notieren, etwa 28 V.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <div class="task-h"><span class="who me">Software</span></div>
+      <ol>
+        <li>Ruhespannung und Abtastrate abrufen und mit deinem Multimeterwert vergleichen.</li>
+        <li>Den Teilerfaktor bei Bedarf anpassen und per WLAN neu flashen.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step">
+  <h2><small>Schritt 6 · Wohnung und Haustür · ca. 15 min</small>Messen: markieren, betätigen, auswerten</h2>
+  <div class="tasks">
+    <div class="task">
+      <div class="task-h"><span class="who me">Software</span>setzt vor jedem Punkt die Markierung</div>
+      <ol>
+        <li>P1 dreimal drücken, mit ein paar Sekunden Pause dazwischen</li>
+        <li>Unten an der Haustür bei dir klingeln, zweimal</li>
+        <li>An der Wohnungstür klingeln (Etagenruf)</li>
+        <li>Hörer abheben und wieder auflegen</li>
+        <li>Tasten 0 bis 3 nacheinander drücken</li>
+        <li>Rohdaten aufzeichnen, dann noch einmal P1</li>
+        <li>Optionaler Belastungstest (in der Testanlage nicht durchgeführt): zwei 1-kΩ-Widerstände in Reihe zusätzlich an BUS+/BUS−, P1 dreimal, Widerstände wieder ab</li>
+      </ol>
+    </div>
+    <div class="task">
+      <div class="task-h"><span class="who you">Hardware</span></div>
+      <ul>
+        <li>Vor jeder Betätigung die passende Markierung im Web-Log setzen; anschließend das Ergebnis notieren.</li>
+        <li>Für Punkt 2 brauchst du jemanden an der Haustür oder zwei Gänge.</li>
+      </ul>
+      <div class="task-h" style="margin-top:10px"><span class="who me">Software</span>danach</div>
+      <ul>
+        <li>Das Messprotokoll lokal speichern und auswerten; vor dem Teilen private Angaben entfernen</li>
+        <li>Telegramm-Tabelle dieser Anlage erstellen</li>
+        <li>Pulstiefe und Pulsbreite für die Sendestufe in Phase 2 festhalten</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>

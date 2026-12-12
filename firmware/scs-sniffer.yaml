@@ -1,0 +1,133 @@
+# SCS Sniffer – Phase 1: Bus-Messung und Mitlesen (sendet nichts)
+#
+# Hardware: ESP32 (Joy-IT NodeMCU ESP32-C) + Spannungsteiler
+#   BUS+ (rot) --[100 kOhm]--+--> GPIO34
+#                            |
+#                         [4,7 kOhm]
+#                            |
+#   BUS- (schwarz) ----------+--> GND
+# ESP32 nur über ein USB-Netzteil versorgen (nicht am geerdeten PC).
+
+esphome:
+  name: scs-sniffer
+  friendly_name: SCS Sniffer
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [scs_sniffer]
+
+logger:
+  level: DEBUG
+
+# Zugangsdaten lokal in secrets.yaml (siehe secrets.yaml.example).
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  # Kein WLAN-Name/Passwort in der Firmware: Beim ersten Start öffnet das ESP den
+  # Hotspot „SCS-Sniffer“; dort wählt man am Handy das Heim-WLAN (Captive Portal).
+  # Die Zugangsdaten bleiben im ESP gespeichert, auch bei späteren Updates über WLAN.
+  ap:
+    ssid: "SCS-Sniffer"
+    password: !secret ap_password
+
+captive_portal:
+
+# Webseite unter http://scs-sniffer.local mit Messwerten, Knöpfen und Live-Log
+web_server:
+  port: 80
+  version: 3
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+
+scs_sniffer:
+  id: scs
+  pin: GPIO34
+  divider_ratio: 21.93     # Multimeter-Abgleich: 28,3 V statt bisher angezeigten 28,75 V
+  sample_rate: 400000      # 400 kS/s = 2,5 µs Auflösung
+  threshold: 0.5           # Mindesttiefe eines Datenpulses in Volt (busseitig)
+  bus_voltage:
+    name: "Bus Ruhespannung"
+  lowest_voltage:
+    name: "Bus tiefster Wert"
+  pulse_depth:
+    name: "Puls Tiefe"
+  pulse_width:
+    name: "Puls Breite"
+  pulse_rate:
+    name: "Pulse pro Sekunde"
+  telegram_count:
+    name: "Telegramme"
+  measured_sample_rate:
+    name: "Abtastrate"
+  last_telegram:
+    name: "Letztes Telegramm"
+
+number:
+  - platform: template
+    name: "Puls Schwelle"
+    unit_of_measurement: V
+    min_value: 0.1
+    max_value: 5.0
+    step: 0.05
+    initial_value: 0.5
+    optimistic: true
+    restore_value: true
+    set_action:
+      - lambda: id(scs).set_threshold(x);
+
+button:
+  - platform: template
+    name: "Rohdaten aufzeichnen"
+    on_press:
+      - lambda: id(scs).request_dump();
+  - platform: template
+    name: "Markierung P1 Türöffner"
+    on_press:
+      - logger.log:
+          format: "===== MARKIERUNG: P1 Tueroeffner gedrueckt ====="
+          level: WARN
+  - platform: template
+    name: "Markierung Klingel Haustür"
+    on_press:
+      - logger.log:
+          format: "===== MARKIERUNG: Klingel an der Haustuer ====="
+          level: WARN
+  - platform: template
+    name: "Markierung Etagenruf"
+    on_press:
+      - logger.log:
+          format: "===== MARKIERUNG: Etagenruf Wohnungstuer ====="
+          level: WARN
+  - platform: template
+    name: "Markierung Hörer"
+    on_press:
+      - logger.log:
+          format: "===== MARKIERUNG: Hoerer abgehoben/aufgelegt ====="
+          level: WARN
+  - platform: template
+    name: "Markierung Taste 0-3"
+    on_press:
+      - logger.log:
+          format: "===== MARKIERUNG: Taste 0-3 gedrueckt ====="
+          level: WARN
+  - platform: restart
+    name: "Neustart"
+
+sensor:
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 60s

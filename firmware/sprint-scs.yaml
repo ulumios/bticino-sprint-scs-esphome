@@ -1,0 +1,109 @@
+# SCS Türöffner – Phase 2: Platine v4 (RX GPIO26, TX GPIO27)
+#
+# Hardware: Joy-IT NodeMCU ESP32 (WROOM-32) auf Platine sprint-scs v4.
+#   RX: LM393 + 10k Pull-up -> GPIO26 (Ruhe HIGH, Puls LOW)
+#   TX: GPIO27 -> 330R -> 100nF -> BC817 (HIGH = Puls treiben, AC-gekoppelt)
+# Komponente: scs_bticino (github.com/r0bb10/ESPHome-SCS-Bridge), auf Commit festgenagelt.
+#
+# Beispiel aus der Testanlage (Messung 18.11.2026; siehe docs/telegrams.de.md):
+#   Türöffner Außenstation 21:  96 A1 6F A4  (Freigabe 96 A1 6F A0 kommt ~5 s später von selbst)
+#   Ruf an Wohnung 02:          91 02 60 08
+#   Etagenruf Wohnung 02:       B5 02 60 08
+#
+# Senden ist in dieser Vorlage standardmäßig FREIGEGEBEN. Schalter „Senden freigegeben“ = Not-Aus,
+# Zustand bleibt über Neustarts erhalten. Vor ersten Tests ausschalten.
+# Bekannte Einschränkung: Es wird nur A4 gesendet, kein eigenes A0 nach 5 s.
+# Siehe README.de.md und docs/debugging.de.md. Erste Tests nicht zur Stoßzeit.
+
+esphome:
+  name: sprint-scs
+  friendly_name: Sprint SCS
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/r0bb10/ESPHome-SCS-Bridge.git
+      ref: c805790841837e200c9a5e68638790485e8656fb
+    components: [scs_bticino]
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  # WLAN per Captive Portal (Hotspot „Sprint-SCS“) oder per USB über web.esphome.io (Improv).
+  ap:
+    ssid: "Sprint-SCS"
+    password: !secret ap_password
+  # Platine v4 speist aus dem Bus (~42 mA Stromquelle): Funk sparsam.
+  power_save_mode: light
+
+captive_portal:
+
+improv_serial:
+
+web_server:
+  port: 80
+  version: 3
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+
+scs_bticino:
+  id: scs
+  rx_pin: GPIO26
+  tx_pin: GPIO27
+
+switch:
+  - platform: template
+    id: tx_enable
+    name: "Senden freigegeben"
+    icon: mdi:shield-lock-open
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+button:
+  - platform: template
+    name: "Türöffner"
+    icon: mdi:door-open
+    on_press:
+      - if:
+          condition:
+            switch.is_on: tx_enable
+          then:
+            - logger.log:
+                format: "Tueroeffner: sende 96 A1 6F A4"
+                level: WARN
+            - scs_bticino.send:
+                id: scs
+                type: short
+                payload: [0x96, 0xA1, 0x6F, 0xA4]
+          else:
+            - logger.log:
+                format: "Tueroeffner: Senden gesperrt (Schalter 'Senden freigegeben' aus)"
+                level: WARN
+  - platform: restart
+    name: "Neustart"
+
+sensor:
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 60s
+  - platform: internal_temperature
+    name: "ESP Temperatur"
+    update_interval: 60s
+  - platform: uptime
+    name: "Laufzeit"
+    update_interval: 60s

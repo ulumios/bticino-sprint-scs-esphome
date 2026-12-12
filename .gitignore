@@ -1,0 +1,28 @@
+# Local ESPHome configuration and build output
+secrets.yaml
+.esphome/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Host test binaries
+/firmware/test/t
+/firmware/test/test_core
+
+# KiCad local state, backups and generated checks
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+~*.lck
+fp-info-cache
+/pcb/drc.rpt
+/pcb/drc.json
+/pcb/easyeda_cache/
+
+# Temporary exports (unpacked manufacturing files stay versioned)
+*.zip
+*.bundle
+.DS_Store
+Thumbs.db

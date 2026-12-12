@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint SCS-Modul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: technische Mappe – eine Spalte, drei Zeichnungen (System, Schaltung, Einbau), dazu Ablauf und Stand. */
+:root {
+  --bg: #eef1f0;
+  --panel: #f9fbfa;
+  --fg: #1b2224;
+  --muted: #5a6669;
+  --line: #c3cdcb;
+  --bus-plus: #c4302a;
+  --bus-minus: #1b2224;
+  --wifi: #1f5fa6;
+  --accent: #b8740b;
+  --accent-soft: #fbecd0;
+  --vbuf: #7444c0;
+  --pcb: #dbe7de;
+  --term: #3d8a5f;
+  --ok: #2c7a4b;
+  --ok-soft: #dcefe2;
+  --open: #8a5a00;
+  --open-soft: #f7ead0;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111618; --panel: #192023; --fg: #e2e8e7; --muted: #94a2a4; --line: #34403f;
+    --bus-plus: #f0564b; --bus-minus: #d5dcdb; --wifi: #6aa6ea; --accent: #f2a93b; --accent-soft: #3a2b10; --vbuf: #b596f2;
+    --pcb: #1d3125; --term: #4fae7b; --ok: #6ccf93; --ok-soft: #173325; --open: #f2b552; --open-soft: #3a2b10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111618; --panel: #192023; --fg: #e2e8e7; --muted: #94a2a4; --line: #34403f;
+  --bus-plus: #f0564b; --bus-minus: #d5dcdb; --wifi: #6aa6ea; --accent: #f2a93b; --accent-soft: #3a2b10; --vbuf: #b596f2;
+  --pcb: #1d3125; --term: #4fae7b; --ok: #6ccf93; --ok-soft: #173325; --open: #f2b552; --open-soft: #3a2b10;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+
+header { display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid var(--fg); padding-bottom: 20px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 54px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: .005em; }
+.lede { margin: 0; max-width: 65ch; color: var(--muted); }
+.wire-key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.wire-key span { display: inline-flex; align-items: center; gap: 8px; }
+.wire-key i { display: inline-block; width: 26px; height: 3px; border-radius: 2px; }
+.k-plus { background: var(--bus-plus); }
+.k-minus { background: var(--bus-minus); }
+.k-wifi { background: repeating-linear-gradient(90deg, var(--wifi) 0 6px, transparent 6px 10px); }
+.k-mod { background: var(--accent); }
+
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 small { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+p { margin: 0; max-width: 68ch; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; padding: 12px; }
+.sheet svg { display: block; width: 100%; height: auto; min-width: 760px; color: var(--fg); }
+.sheet.narrow { max-width: 620px; }
+.sheet.narrow svg { min-width: 520px; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+
+/* SVG-Klassen */
+.box { fill: var(--panel); stroke: var(--fg); stroke-width: 1.4; }
+.box-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.frame { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mod { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.ln { fill: none; stroke: var(--fg); stroke-width: 1.4; }
+.ln-muted { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.plus { fill: none; stroke: var(--bus-plus); stroke-width: 3; stroke-linejoin: round; }
+.minus { fill: none; stroke: var(--bus-minus); stroke-width: 3; stroke-linejoin: round; }
+.wifi { fill: none; stroke: var(--wifi); stroke-width: 2; stroke-dasharray: 7 4; }
+.dot { fill: var(--fg); }
+.dot-plus { fill: var(--bus-plus); }
+.dot-minus { fill: var(--bus-minus); }
+.mk-fg { fill: var(--fg); }
+.mk-wifi { fill: var(--wifi); }
+.housing { fill: var(--panel); stroke: var(--fg); stroke-width: 1.6; }
+.pcb { fill: var(--pcb); stroke: var(--fg); stroke-width: 1.2; }
+.term { fill: var(--term); stroke: var(--fg); stroke-width: 1; }
+.screw { fill: var(--panel); stroke: var(--fg); stroke-width: 1; }
+.cfg { fill: var(--term); stroke: var(--fg); stroke-width: 1; }
+.btn { fill: var(--panel); stroke: var(--fg); stroke-width: 1; }
+.btn-hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.sym { fill: var(--fg); }
+.sym-ln { fill: none; stroke: var(--fg); stroke-width: 2.4; }
+.term-plus { fill: var(--panel); stroke: var(--bus-plus); stroke-width: 2.2; }
+.term-minus { fill: var(--panel); stroke: var(--bus-minus); stroke-width: 2.2; }
+.term-out { fill: var(--panel); stroke: var(--accent); stroke-width: 2.2; }
+.out { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.board { fill: var(--pcb); stroke: var(--fg); stroke-width: 1.4; }
+.hole { fill: var(--line); }
+.part { fill: var(--panel); stroke: var(--fg); stroke-width: 1.2; }
+.ic { fill: var(--fg); }
+.band { fill: var(--fg); }
+.wire { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.num { fill: var(--accent); }
+svg .num-t { fill: var(--panel); font-size: 10.5px; font-weight: 600; font-family: var(--f-mono); }
+svg .t-ic { fill: var(--panel); font-size: 9.5px; font-family: var(--f-mono); }
+.esp-outline { fill: var(--accent-soft); fill-opacity: .55; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 7 4; }
+.hdr { fill: var(--panel); stroke: var(--accent); stroke-width: 1.4; }
+.pad { stroke: var(--panel); stroke-width: 1.5; }
+.br { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.rat { stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+.f-bus { fill: var(--bus-plus); } .s-bus { stroke: var(--bus-plus); }
+.f-gnd { fill: var(--bus-minus); } .s-gnd { stroke: var(--bus-minus); }
+.f-vbuf { fill: var(--vbuf); } .s-vbuf { stroke: var(--vbuf); }
+.f-v33 { fill: var(--accent); } .s-v33 { stroke: var(--accent); }
+.f-sig { fill: var(--wifi); } .s-sig { stroke: var(--wifi); }
+.f-int { fill: var(--muted); } .s-int { stroke: var(--muted); }
+.f-nc { fill: var(--panel); stroke: var(--muted); }
+.cb { fill: var(--panel); fill-opacity: .6; stroke: var(--fg); stroke-width: 1.3; }
+.cb-dark { fill: var(--fg); fill-opacity: .55; stroke: var(--fg); stroke-width: 1.2; }
+.lead { stroke: var(--fg); stroke-width: 1.4; }
+.notch { fill: var(--panel); }
+svg .t-ref { font-family: var(--f-mono); font-size: 10px; font-weight: 500; fill: var(--fg); }
+svg .t-ic2 { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: var(--panel); }
+svg .t-esp { font-family: var(--f-display); font-size: 20px; font-weight: 600; fill: var(--accent); }
+svg .t-tag { font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; fill: var(--fg); }
+.wr { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wire-case { fill: none; stroke: var(--pcb); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+.esp-pt { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+svg .t-padsym { fill: var(--panel); font-size: 11px; font-weight: 700; font-family: var(--f-mono); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 24px; font-size: 13.5px; }
+.legend li { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.legend b { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--panel); font-family: var(--f-mono); font-size: 11px; }
+.parts { width: 100%; border-collapse: collapse; font-size: 14px; }
+.parts th, .parts td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.parts th { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.table-wrap { overflow-x: auto; }
+svg text { font-family: var(--f-body); fill: var(--fg); font-size: 12.5px; }
+svg .t-b { font-weight: 600; font-size: 13.5px; }
+svg .t-s { fill: var(--muted); font-size: 11.5px; }
+svg .t-xs { fill: var(--muted); font-size: 10px; }
+svg .t-eye { font-family: var(--f-mono); fill: var(--muted); font-size: 11px; letter-spacing: .08em; }
+svg .t-mono { font-family: var(--f-mono); font-size: 11.5px; }
+svg .t-wifi { fill: var(--wifi); font-size: 11.5px; font-weight: 500; }
+svg .t-plus { fill: var(--bus-plus); font-weight: 600; font-size: 12px; }
+svg .t-acc { fill: var(--accent); font-weight: 600; }
+
+/* Ablauf */
+.flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.flow { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.flow h3 { font-family: var(--f-display); font-weight: 600; font-size: 21px; margin: 0; }
+.flow ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.flow li::marker { font-family: var(--f-mono); color: var(--muted); }
+
+.telegram { display: flex; flex-direction: column; gap: 8px; }
+.bytes { display: flex; flex-wrap: wrap; gap: 6px; }
+.byte { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.byte b { font-family: var(--f-mono); font-weight: 500; font-size: 17px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.byte.pay b { border-color: var(--accent); background: var(--accent-soft); }
+.byte span { font-size: 11px; color: var(--muted); font-family: var(--f-mono); }
+.note { font-size: 13px; color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .92em; }
+
+/* Stand */
+.status { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; }
+.status li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.pill { flex: none; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
+.pill.ok { color: var(--ok); background: var(--ok-soft); }
+.pill.open { color: var(--open); background: var(--open-soft); }
+
+@media (max-width: 520px) {
+  body { font-size: 14.5px; padding-block: 20px 48px; }
+  .wrap { gap: 36px; }
+}
+</style>
+</head>
+<body>
+<aside style="max-width:980px;margin:20px auto;padding:16px;border:2px solid #b8740b;background:#fbecd0;color:#1b2224;font:16px/1.6 sans-serif"><b>Stand 12.12.2026.</b> Historischer Lochraster-Entwurf: Bauteile, Versorgung und Maße unterscheiden sich von der KiCad-Platine. Für den aktuellen Stand und bekannte Einschränkungen siehe <a href="README.de.md">README.de.md</a> und <a href="docs/pcb.de.md">Platinen-Doku</a>. <a href="README.de.md">Projektübersicht</a></aside>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Bticino Sprint · SCS-2-Draht · ESP32 · Home Assistant</div>
+  <h1>Türöffner über den SCS-Bus</h1>
+  <p class="lede">So sieht der fertige Aufbau aus: ein kleines Modul in der Sprint, angeklemmt an die beiden Busadern. Es liest den Bus mit, sendet das Türöffner-Telegramm und versorgt sich selbst aus dem Bus. Gelötet wird an der Sprint nichts.</p>
+  <div class="wire-key" aria-label="Linienlegende">
+    <span><i class="k-plus"></i>BUS+ (rote Ader)</span>
+    <span><i class="k-minus"></i>BUS− (schwarze Ader)</span>
+    <span><i class="k-wifi"></i>WLAN</span>
+    <span><i class="k-mod"></i>neues Modul</span>
+  </div>
+</header>
+
+<!-- 1 · Systemübersicht -->
+<section>
+  <h2><small>Übersicht</small>Wer mit wem spricht</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 980 430" role="img" aria-label="Systemübersicht: Außenstation, Türöffner und Bus-Netzteil hängen am SCS-Bus. In der Wohnung sitzt die Sprint mit dem neuen Modul an den BUS-Klemmen. Das Modul spricht per WLAN mit Home Assistant, Home Assistant mit dem iPhone.">
+        <defs>
+          <marker id="m-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-fg"/></marker>
+          <marker id="m-wifi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-wifi"/></marker>
+        </defs>
+
+        <!-- Zonen -->
+        <text x="30" y="30" class="t-eye">HAUSEINGANG · VERTEILER</text>
+        <text x="315" y="30" class="t-eye">DEINE WOHNUNG</text>
+        <text x="700" y="30" class="t-eye">HEIMNETZ</text>
+
+        <!-- Links -->
+        <rect x="30" y="50" width="170" height="70" rx="6" class="box"/>
+        <text x="115" y="80" text-anchor="middle" class="t-b">Außenstation</text>
+        <text x="115" y="100" text-anchor="middle" class="t-s">Klingeltaster · Lautsprecher</text>
+
+        <line x1="115" y1="120" x2="115" y2="166" class="ln" marker-end="url(#m-fg)"/>
+        <text x="124" y="148" class="t-s">schaltet</text>
+
+        <rect x="30" y="170" width="170" height="56" rx="6" class="box"/>
+        <text x="115" y="195" text-anchor="middle" class="t-b">Türöffner</text>
+        <text x="115" y="213" text-anchor="middle" class="t-s">Haustür</text>
+
+        <rect x="30" y="290" width="170" height="70" rx="6" class="box"/>
+        <text x="115" y="318" text-anchor="middle" class="t-b">Bus-Netzteil</text>
+        <text x="115" y="338" text-anchor="middle" class="t-s">27 V DC · im Verteiler</text>
+
+        <!-- Bus (Steigleitung) -->
+        <line x1="240" y1="60" x2="240" y2="405" class="plus"/>
+        <line x1="250" y1="60" x2="250" y2="405" class="minus"/>
+        <text x="272" y="270" transform="rotate(-90 272 270)" text-anchor="middle" class="t-s">SCS-Bus · 2 Adern · 28 V</text>
+
+        <line x1="200" y1="85" x2="240" y2="85" class="ln"/>
+        <circle cx="245" cy="85" r="4" class="dot"/>
+        <line x1="200" y1="325" x2="240" y2="325" class="ln"/>
+        <circle cx="245" cy="325" r="4" class="dot"/>
+
+        <line x1="250" y1="398" x2="290" y2="398" class="ln-muted"/>
+        <circle cx="245" cy="398" r="4" class="dot"/>
+        <text x="296" y="402" class="t-s">5 weitere Wohnungen, je eine Sprint</text>
+
+        <!-- Wohnung -->
+        <rect x="300" y="44" width="345" height="330" rx="10" class="frame"/>
+        <rect x="325" y="70" width="295" height="220" rx="8" class="box"/>
+        <text x="340" y="94" class="t-b">Bticino Sprint (Innenstation)</text>
+
+        <line x1="250" y1="150" x2="338" y2="150" class="ln"/>
+        <circle cx="245" cy="150" r="4" class="dot"/>
+
+        <rect x="340" y="128" width="104" height="44" rx="4" class="box"/>
+        <text x="392" y="148" text-anchor="middle" class="t-b" style="font-size:12.5px">BUS-Klemmen</text>
+        <text x="392" y="164" text-anchor="middle" class="t-xs">rot + · schwarz −</text>
+
+        <line x1="392" y1="172" x2="392" y2="208" class="ln"/>
+        <rect x="340" y="210" width="104" height="62" rx="4" class="box"/>
+        <text x="392" y="236" text-anchor="middle" style="font-size:12px;font-weight:600">Sprint-Elektronik</text>
+        <text x="392" y="254" text-anchor="middle" class="t-xs">Hörer · Taster P1</text>
+
+        <line x1="446" y1="150" x2="476" y2="150" class="ln" marker-start="url(#m-fg)" marker-end="url(#m-fg)"/>
+
+        <rect x="478" y="112" width="128" height="160" rx="6" class="mod"/>
+        <text x="542" y="136" text-anchor="middle" class="t-b t-acc">Zusatzmodul</text>
+        <text x="542" y="162" text-anchor="middle">ESP32</text>
+        <text x="542" y="180" text-anchor="middle">Bus-Interface</text>
+        <text x="542" y="198" text-anchor="middle" class="t-s">liest + sendet</text>
+        <text x="542" y="216" text-anchor="middle" class="t-s">~25 mA aus dem Bus</text>
+        <text x="542" y="256" text-anchor="middle" class="t-xs">Fach 4,5 × 7 × 1,5 cm</text>
+
+        <text x="340" y="320" class="t-s">Etagenruf (weiß/gelb) und Taster P1</text>
+        <text x="340" y="337" class="t-s">bleiben, wie sie sind.</text>
+
+        <!-- Heimnetz -->
+        <polyline points="606,130 660,130 660,105 698,105" class="wifi" marker-start="url(#m-wifi)" marker-end="url(#m-wifi)"/>
+        <text x="612" y="122" class="t-wifi">WLAN</text>
+
+        <rect x="700" y="70" width="200" height="70" rx="6" class="box"/>
+        <text x="800" y="98" text-anchor="middle" class="t-b">Home Assistant</text>
+        <text x="800" y="118" text-anchor="middle" class="t-s">ESPHome-Integration</text>
+
+        <line x1="800" y1="142" x2="800" y2="218" class="ln" marker-start="url(#m-fg)" marker-end="url(#m-fg)"/>
+        <text x="810" y="172" class="t-s">Push „Es klingelt“</text>
+        <text x="810" y="190" class="t-s">Befehl „Öffnen“</text>
+
+        <rect x="700" y="220" width="200" height="70" rx="6" class="box"/>
+        <text x="800" y="248" text-anchor="middle" class="t-b">iPhone · Apple Watch</text>
+        <text x="800" y="268" text-anchor="middle" class="t-s">Home-App · Push · Siri</text>
+
+        <rect x="700" y="324" width="200" height="54" rx="6" class="box-dash"/>
+        <text x="800" y="346" text-anchor="middle" class="t-s" style="fill:var(--fg)">NFC-Leser an der Haustür</text>
+        <text x="800" y="364" text-anchor="middle" class="t-xs">optional, später (Home Key)</text>
+        <polyline points="900,351 940,351 940,105 904,105" class="ln-muted" stroke-dasharray="5 4" marker-end="url(#m-fg)"/>
+        <text x="954" y="228" transform="rotate(-90 954 228)" text-anchor="middle" class="t-xs">Karte erkannt</text>
+      </svg>
+    </div>
+    <figcaption>Das Modul hängt nur an den zwei BUS-Klemmen der Sprint. Es liest jedes Telegramm auf dem Bus mit, schickt auf Befehl das Türöffner-Telegramm an die Außenstation und meldet Klingeln per WLAN an Home Assistant.</figcaption>
+  </figure>
+</section>
+
+<!-- 1b · Phase 1 -->
+<section>
+  <h2><small>Phase 1</small>Messaufbau: nur zuhören</h2>
+  <p>Für die erste Phase brauchst du nur zwei Widerstände: 100 kΩ und 4,7 kΩ. Das ESP32 bleibt ein normales Entwicklungsboard mit Stiftleisten und USB-C. Es misst die Busspannung über einen Spannungsteiler, sendet nichts und bezieht seinen Strom nicht aus dem Bus.</p>
+  <figure>
+    <div class="sheet" style="max-width:900px">
+      <svg viewBox="0 0 900 340" role="img" aria-label="Messaufbau Phase 1: Von den BUS-Klemmen der Sprint führen eine rote und eine schwarze Litze auf ein kleines Stück Lochraster mit 100 Kiloohm und 4,7 Kiloohm als Spannungsteiler. Der Mittelpunkt geht an GPIO34 des ESP32, die schwarze Ader an GND. Das ESP32 wird über USB-C von einem USB-Netzteil versorgt.">
+        <!-- Sprint-Klemmen -->
+        <text x="40" y="44" class="t-eye">SPRINT · BUS-KLEMMEN</text>
+        <circle cx="70" cy="90" r="7" class="term-plus"/>
+        <text x="84" y="76" class="t-plus">BUS+ rot</text>
+        <circle cx="70" cy="178" r="7" class="term-minus"/>
+        <text x="84" y="206" style="font-size:12px;font-weight:600">BUS− schwarz</text>
+        <line x1="77" y1="90" x2="204" y2="90" class="plus" style="stroke-width:2.6"/>
+        <line x1="77" y1="178" x2="204" y2="178" class="minus" style="stroke-width:2.6"/>
+        <text x="140" y="120" text-anchor="middle" class="t-xs">zusätzlich mit</text>
+        <text x="140" y="134" text-anchor="middle" class="t-xs">in die Klemmen</text>
+
+        <!-- Mini-Lochraster 8 × 5 -->
+        <text x="210" y="44" class="t-eye">LOCHRASTER 8 × 5</text>
+        <rect x="196" y="72" width="182" height="124" rx="3" class="board"/>
+        <circle cx="232" cy="112" r="2.4" class="hole"/><circle cx="254" cy="112" r="2.4" class="hole"/><circle cx="276" cy="112" r="2.4" class="hole"/><circle cx="298" cy="112" r="2.4" class="hole"/><circle cx="320" cy="112" r="2.4" class="hole"/><circle cx="364" cy="112" r="2.4" class="hole"/>
+        <circle cx="232" cy="134" r="2.4" class="hole"/><circle cx="254" cy="134" r="2.4" class="hole"/><circle cx="276" cy="134" r="2.4" class="hole"/><circle cx="298" cy="134" r="2.4" class="hole"/><circle cx="320" cy="134" r="2.4" class="hole"/><circle cx="364" cy="134" r="2.4" class="hole"/>
+        <circle cx="232" cy="156" r="2.4" class="hole"/><circle cx="254" cy="156" r="2.4" class="hole"/><circle cx="276" cy="156" r="2.4" class="hole"/><circle cx="298" cy="156" r="2.4" class="hole"/><circle cx="320" cy="156" r="2.4" class="hole"/><circle cx="364" cy="156" r="2.4" class="hole"/>
+        <circle cx="210" cy="112" r="2.4" class="hole"/><circle cx="210" cy="134" r="2.4" class="hole"/><circle cx="210" cy="156" r="2.4" class="hole"/>
+        <!-- Brücken -->
+        <polyline points="210,90 232,90" class="br s-bus"/>
+        <polyline points="320,90 342,90 364,90" class="br s-sig"/>
+        <polyline points="210,178 232,178 254,178 276,178 298,178 320,178 342,178 364,178" class="br s-gnd"/>
+        <!-- Pads -->
+        <circle cx="210" cy="90" r="6.5" class="pad f-bus"/>
+        <circle cx="232" cy="90" r="6.5" class="pad f-bus"/>
+        <circle cx="320" cy="90" r="6.5" class="pad f-sig"/>
+        <circle cx="342" cy="90" r="6.5" class="pad f-sig"/>
+        <circle cx="364" cy="90" r="6.5" class="pad f-sig"/>
+        <circle cx="210" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="232" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="254" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="276" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="298" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="320" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="342" cy="178" r="6.5" class="pad f-gnd"/>
+        <circle cx="364" cy="178" r="6.5" class="pad f-gnd"/>
+        <!-- Widerstände -->
+        <rect x="241" y="84" width="70" height="12" rx="3" class="cb"/>
+        <text x="276" y="72" text-anchor="middle" class="t-ref" dy="-2">Ra 100 kΩ</text>
+        <rect x="336" y="99" width="12" height="70" rx="3" class="cb"/>
+        <text x="330" y="138" text-anchor="end" class="t-ref">Rb</text>
+        <text x="330" y="151" text-anchor="end" class="t-ref">4,7 kΩ</text>
+        <text x="287" y="232" text-anchor="middle" class="t-xs">Ra: B1–F1 · Rb: G1–G5 · Brücken A1–B1, F1–G1–H1, A5…H5</text>
+
+        <!-- Leitungen zum ESP -->
+        <polyline points="364,90 430,90 430,150 512,150" class="wire-case"/>
+        <polyline points="364,90 430,90 430,150 512,150" class="wr s-sig"/>
+        <text x="440" y="84" class="t-s" style="fill:var(--wifi)">≈ 1,26 V bei 28 V</text>
+        <polyline points="364,178 450,178 450,250 512,250" class="wire-case"/>
+        <polyline points="364,178 450,178 450,250 512,250" class="wr s-gnd"/>
+        <text x="460" y="242" class="t-xs">Dupont-Kabel oder Litze</text>
+
+        <!-- ESP32-Board -->
+        <rect x="512" y="56" width="190" height="250" rx="6" class="mod"/>
+        <text x="607" y="86" text-anchor="middle" class="t-b t-acc">ESP32 (Joy-IT)</text>
+        <text x="607" y="104" text-anchor="middle" class="t-xs">unverändert, mit Stiftleisten</text>
+        <rect x="560" y="120" width="94" height="70" rx="3" class="part"/>
+        <text x="607" y="160" text-anchor="middle" class="t-xs">ESP32-WROOM</text>
+        <rect x="508" y="144" width="10" height="12" class="btn"/>
+        <text x="526" y="154" class="t-tag">GPIO34</text>
+        <rect x="508" y="244" width="10" height="12" class="btn"/>
+        <text x="526" y="254" class="t-tag">GND</text>
+        <rect x="592" y="294" width="30" height="14" rx="4" class="ic"/>
+        <line x1="607" y1="308" x2="607" y2="326" class="ln"/>
+        <text x="720" y="300" class="t-s" style="fill:var(--fg)">USB-C → USB-Netzteil 5 V</text>
+        <text x="720" y="317" class="t-xs">kein PC am Netz, Laptop nur im Akkubetrieb</text>
+        <text x="720" y="150" class="t-s" style="fill:var(--fg)">ADC1, funktioniert</text>
+        <text x="720" y="166" class="t-s" style="fill:var(--fg)">auch bei aktivem WLAN</text>
+      </svg>
+    </div>
+    <figcaption>Ein Stück Lochraster mit 8 × 5 Löchern reicht. Die Teilerspannung von etwa 1,26 V liegt mitten im genauen Messbereich des ADC. Ra begrenzt den Strom in den Pin auf unter 0,3 mA, auch bei Spannungsspitzen. Setz hier bewusst keinen Kondensator ein, die 35-µs-Pulse sollen ungefiltert ankommen. Erst einmal per USB flashen, ohne Busanschluss. Danach läuft alles über WLAN.</figcaption>
+  </figure>
+  <p class="note">Warum zwei ESP32? Eines bleibt als unverändertes Entwicklungsboard für Messung, Tests und neue Firmware. Das andere wird im Endausbau gekürzt, aufgeklebt und verbaut. Außerdem hast du Ersatz, falls beim Löten oder Messen eines kaputtgeht.</p>
+</section>
+
+<!-- 2 · Schaltung -->
+<section>
+  <h2><small>Im Modul</small>Drei Pfade zwischen BUS+ und BUS−</h2>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 980 420" role="img" aria-label="Blockschaltbild des Moduls: Zwischen BUS+ und BUS− liegen drei Pfade. Versorgung über Konstantstromquelle, Puffer und Step-Down zum ESP32. Empfang über Spannungsteiler und Komparator an den RX-Pin. Senden vom TX-Pin über eine Transistorstufe, die den Bus kurz herunterzieht.">
+        <defs>
+          <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-fg"/></marker>
+        </defs>
+
+        <!-- Schienen -->
+        <line x1="40" y1="50" x2="940" y2="50" class="plus"/>
+        <text x="40" y="36" class="t-plus">BUS+ · rote Ader · 28 V</text>
+        <line x1="40" y1="390" x2="940" y2="390" class="minus"/>
+        <text x="40" y="412" style="font-weight:600;font-size:12px">BUS− · schwarze Ader · GND</text>
+
+        <!-- Spaltenköpfe -->
+        <text x="160" y="76" text-anchor="middle" class="t-eye" dx="58">VERSORGUNG</text>
+        <text x="395" y="76" text-anchor="middle" class="t-eye" dx="44">EMPFANG</text>
+        <text x="845" y="76" text-anchor="middle" class="t-eye" dx="-48">SENDEN</text>
+
+        <!-- Versorgung -->
+        <circle cx="160" cy="50" r="4.5" class="dot-plus"/>
+        <line x1="160" y1="50" x2="160" y2="98" class="ln" marker-end="url(#m2)"/>
+        <rect x="60" y="100" width="200" height="56" rx="5" class="box"/>
+        <text x="160" y="123" text-anchor="middle" class="t-b">Konstantstromquelle</text>
+        <text x="160" y="143" text-anchor="middle" class="t-s">LM317L + 47,5 Ω · ≈ 25 mA</text>
+        <line x1="160" y1="156" x2="160" y2="188" class="ln" marker-end="url(#m2)"/>
+        <rect x="60" y="190" width="200" height="56" rx="5" class="box"/>
+        <text x="160" y="213" text-anchor="middle" class="t-b">Puffer-Elko 1000 µF</text>
+        <text x="160" y="233" text-anchor="middle" class="t-s">Z-Diode 18 V begrenzt</text>
+        <line x1="160" y1="246" x2="160" y2="278" class="ln" marker-end="url(#m2)"/>
+        <rect x="60" y="280" width="200" height="56" rx="5" class="box"/>
+        <text x="160" y="303" text-anchor="middle" class="t-b">Schaltregler R-78E3.3</text>
+        <text x="160" y="323" text-anchor="middle" class="t-s">18 V → 3,3 V</text>
+        <line x1="260" y1="308" x2="518" y2="308" class="ln" marker-end="url(#m2)"/>
+        <text x="290" y="300" class="t-s">3,3 V</text>
+
+        <!-- Empfang -->
+        <circle cx="395" cy="50" r="4.5" class="dot-plus"/>
+        <line x1="395" y1="50" x2="395" y2="98" class="ln" marker-end="url(#m2)"/>
+        <rect x="310" y="100" width="170" height="56" rx="5" class="box"/>
+        <text x="395" y="123" text-anchor="middle" class="t-b">Spannungsteiler</text>
+        <text x="395" y="143" text-anchor="middle" class="t-s">100 kΩ / 4,7 kΩ</text>
+        <line x1="395" y1="156" x2="395" y2="188" class="ln" marker-end="url(#m2)"/>
+        <rect x="310" y="190" width="170" height="56" rx="5" class="box"/>
+        <text x="395" y="213" text-anchor="middle" class="t-b">Komparator LM393</text>
+        <text x="395" y="233" text-anchor="middle" class="t-s">erkennt die 35-µs-Pulse</text>
+        <line x1="480" y1="218" x2="518" y2="218" class="ln" marker-end="url(#m2)"/>
+        <text x="499" y="210" text-anchor="middle" class="t-s">RX</text>
+
+        <!-- ESP -->
+        <rect x="520" y="150" width="180" height="180" rx="6" class="mod"/>
+        <text x="610" y="182" text-anchor="middle" class="t-b t-acc">ESP32</text>
+        <text x="610" y="200" text-anchor="middle" class="t-s">Joy-IT NodeMCU</text>
+        <text x="610" y="232" text-anchor="middle">ESPHome</text>
+        <text x="610" y="250" text-anchor="middle" class="t-mono">scs_bticino</text>
+        <text x="610" y="280" text-anchor="middle" class="t-wifi">WLAN → Home Assistant</text>
+        <text x="528" y="222" class="t-xs">RX</text>
+        <text x="528" y="312" class="t-xs">3V3</text>
+        <text x="692" y="232" text-anchor="end" class="t-xs">TX</text>
+        <text x="610" y="324" text-anchor="middle" class="t-xs">GND</text>
+        <line x1="610" y1="330" x2="610" y2="390" class="ln"/>
+        <circle cx="610" cy="390" r="4.5" class="dot-minus"/>
+
+        <!-- Senden -->
+        <line x1="700" y1="228" x2="758" y2="228" class="ln" marker-end="url(#m2)"/>
+        <text x="729" y="220" text-anchor="middle" class="t-s">1 kΩ</text>
+        <circle cx="845" cy="50" r="4.5" class="dot-plus"/>
+        <line x1="845" y1="50" x2="845" y2="190" class="ln"/>
+        <text x="853" y="120" class="t-s" style="fill:var(--fg)">R_TX</text>
+        <text x="853" y="136" class="t-xs">Wert nach Messung</text>
+        <rect x="760" y="190" width="170" height="76" rx="5" class="box"/>
+        <text x="845" y="213" text-anchor="middle" class="t-b">Sendestufe</text>
+        <text x="845" y="233" text-anchor="middle" class="t-s">BC337 + R_TX</text>
+        <text x="845" y="251" text-anchor="middle" class="t-s">zieht den Bus kurz herunter</text>
+        <line x1="845" y1="266" x2="845" y2="390" class="ln"/>
+        <circle cx="845" cy="390" r="4.5" class="dot-minus"/>
+        <text x="853" y="332" class="t-xs">Puls 35 µs je 0-Bit</text>
+      </svg>
+    </div>
+    <figcaption>Die Versorgung zieht einen konstanten Strom, damit sie die Datenpulse nicht schluckt. Der Empfänger wandelt die Spannungseinbrüche in Logikpegel für den RX-Pin. Die Sendestufe erzeugt dieselben Einbrüche selbst. R_TX und die Komparatorschwelle legen wir nach der Messung in Phase 1 fest.</figcaption>
+  </figure>
+</section>
+
+<!-- 3 · Einbau -->
+<section>
+  <h2><small>Einbau</small>Wo das Modul in der Sprint sitzt</h2>
+  <figure>
+    <div class="sheet narrow">
+      <svg viewBox="0 0 640 690" role="img" aria-label="Draufsicht auf die geöffnete Sprint: oben die Platine mit Klemmleiste, rechts die Tasterleiste P5 bis P1, unten links das freie Fach mit ESP32-Board und Interface. Zwei neue Leitungen laufen am linken Rand hoch zu den BUS-Klemmen.">
+        <!-- Gehäuse -->
+        <rect x="40" y="20" width="260" height="600" rx="26" class="housing"/>
+
+        <!-- Kabeleinführung + bestehende Adern -->
+        <rect x="186" y="58" width="80" height="28" rx="5" class="box-dash"/>
+        <line x1="198" y1="86" x2="194" y2="165" class="ln-muted"/>
+        <line x1="210" y1="86" x2="216" y2="165" class="ln-muted"/>
+        <line x1="236" y1="86" x2="237" y2="165" class="ln-muted"/>
+        <line x1="252" y1="86" x2="259" y2="165" class="ln-muted"/>
+
+        <!-- Platine -->
+        <rect x="70" y="150" width="210" height="190" rx="4" class="pcb"/>
+        <rect x="140" y="160" width="130" height="22" rx="2" class="term"/>
+        <circle cx="151" cy="171" r="6" class="screw"/>
+        <circle cx="172.6" cy="171" r="6" class="screw"/>
+        <circle cx="194.2" cy="171" r="6" class="screw"/>
+        <circle cx="215.8" cy="171" r="6" class="screw"/>
+        <circle cx="237.4" cy="171" r="6" class="screw"/>
+        <circle cx="259" cy="171" r="6" class="screw"/>
+        <text x="151" y="197" text-anchor="middle" class="t-xs">5</text>
+        <text x="172.6" y="197" text-anchor="middle" class="t-xs">1</text>
+        <text x="194.2" y="197" text-anchor="middle" class="t-xs">⊥</text>
+        <text x="215.8" y="197" text-anchor="middle" class="t-xs">E</text>
+        <text x="237.4" y="197" text-anchor="middle" class="t-plus" style="font-size:12px">+</text>
+        <text x="259" y="197" text-anchor="middle" style="font-size:12px;font-weight:600">−</text>
+        <text x="248" y="212" text-anchor="middle" class="t-xs">BUS</text>
+        <text x="90" y="248" class="t-xs">Platine</text>
+
+        <rect x="150" y="268" width="14" height="32" rx="2" class="cfg"/>
+        <rect x="170" y="268" width="14" height="32" rx="2" class="cfg"/>
+        <rect x="190" y="268" width="14" height="32" rx="2" class="box"/>
+
+        <!-- Tasterleiste -->
+        <rect x="236" y="345" width="48" height="230" rx="3" class="pcb"/>
+        <rect x="248" y="356" width="24" height="24" rx="3" class="btn"/>
+        <rect x="248" y="400" width="24" height="24" rx="3" class="btn"/>
+        <rect x="248" y="444" width="24" height="24" rx="3" class="btn"/>
+        <rect x="248" y="488" width="24" height="24" rx="3" class="btn"/>
+        <rect x="248" y="532" width="24" height="24" rx="3" class="btn"/>
+        <text x="260" y="372" text-anchor="middle" class="t-xs">P5</text>
+        <text x="260" y="416" text-anchor="middle" class="t-xs">P4</text>
+        <text x="260" y="460" text-anchor="middle" class="t-xs">P3</text>
+        <text x="260" y="504" text-anchor="middle" class="t-xs">P2</text>
+        <text x="260" y="548" text-anchor="middle" class="t-xs" style="fill:var(--fg);font-weight:600">P1</text>
+        <rect x="252" y="582" width="16" height="26" rx="2" class="box"/>
+
+        <!-- freies Fach + Modul (4,5 × 7 cm) -->
+        <rect x="68" y="362" width="136" height="206" rx="4" class="box-dash"/>
+        <rect x="76" y="372" width="78" height="160" rx="4" class="mod"/>
+        <text x="115" y="452" transform="rotate(-90 115 452)" text-anchor="middle" class="t-acc" style="font-size:12px">ESP32 (Joy-IT)</text>
+        <rect x="160" y="372" width="38" height="124" rx="3" class="mod"/>
+        <text x="179" y="434" transform="rotate(-90 179 434)" text-anchor="middle" class="t-acc" style="font-size:11px">Interface</text>
+
+        <!-- neue Leitungen -->
+        <polyline points="168,372 168,356 56,356 56,128 259,128 259,163" class="minus" style="stroke-width:2.6"/>
+        <polyline points="186,372 186,348 62,348 62,134 237.4,134 237.4,163" class="plus" style="stroke-width:2.6"/>
+
+        <!-- Beschriftungen -->
+        <line x1="268" y1="72" x2="336" y2="72" class="ln-muted"/>
+        <text x="342" y="68">Kabel aus der Wand</text>
+        <text x="342" y="85" class="t-s">Bus (rot/schwarz) · Etagenruf (weiß/gelb)</text>
+
+        <line x1="272" y1="152" x2="336" y2="152" class="ln-muted"/>
+        <circle cx="268" cy="156" r="3" class="dot"/>
+        <text x="342" y="148">Modul an BUS+ und BUS−</text>
+        <text x="342" y="165" class="t-s">zusätzlich mit in die Klemmen, nicht löten</text>
+
+        <line x1="206" y1="284" x2="336" y2="284" class="ln-muted"/>
+        <text x="342" y="280">Konfiguratoren „2“ · „1“ · MOD</text>
+        <text x="342" y="297" class="t-s">Adresse der Wohnung, nicht anfassen</text>
+
+        <line x1="276" y1="544" x2="336" y2="544" class="ln-muted"/>
+        <text x="342" y="540">P1 = Türöffner</text>
+        <text x="342" y="557" class="t-s">bleibt unberührt, das Modul öffnet über den Bus</text>
+
+        <line x1="103" y1="568" x2="103" y2="644" class="ln-muted"/>
+        <text x="110" y="646">Freies Fach unten links: ca. 4,5 × 7 cm, 1,5 cm tief</text>
+        <text x="110" y="663" class="t-s">ESP32-Board und Interface nebeneinander, Elko liegend</text>
+      </svg>
+    </div>
+    <figcaption>Draufsicht auf die geöffnete Sprint, ohne Deckel. Die dicken Linien sind die beiden neuen Leitungen vom Modul. Sie laufen am linken Rand hoch und kommen zusätzlich in die BUS-Klemmen.</figcaption>
+  </figure>
+</section>
+
+<!-- 3b · Platine -->
+<section>
+  <h2><small>Platine</small>Stromversorgung aus dem Bus</h2>
+  <p>Die Versorgung ist der heikelste Teil, weil sie die Datenpulse nicht verschlucken darf. Deshalb zieht sie einen festen Strom aus dem Bus, egal was das ESP gerade braucht. Den Rest regeln der Puffer-Elko und die Z-Diode.</p>
+  <figure>
+    <div class="sheet">
+      <svg viewBox="0 0 1010 300" role="img" aria-label="Schaltplan der Versorgung: BUS+ über Verpolschutzdiode D1 an LM317L als Konstantstromquelle mit R1 47,5 Ohm, etwa 26 mA. Danach Puffer C1 1000 µF und Z-Diode Z1 18 V gegen Masse, dann Schaltregler R-78E3.3 mit C2 und C3 auf 3,3 V für das ESP32.">
+        <!-- Eingang -->
+        <circle cx="40" cy="80" r="5" class="term-plus"/>
+        <text x="40" y="60" text-anchor="middle" class="t-plus">BUS+</text>
+        <line x1="45" y1="80" x2="95" y2="80" class="plus" style="stroke-width:2.2"/>
+        <polygon points="95,68 95,92 117,80" class="sym"/>
+        <line x1="117" y1="68" x2="117" y2="92" class="sym-ln"/>
+        <text x="106" y="56" text-anchor="middle" class="t-b" style="font-size:12px">D1</text>
+        <text x="106" y="112" text-anchor="middle" class="t-s">1N4007</text>
+        <line x1="117" y1="80" x2="170" y2="80" class="ln"/>
+
+        <!-- LM317L -->
+        <rect x="170" y="56" width="84" height="48" rx="4" class="box"/>
+        <text x="212" y="85" text-anchor="middle" class="t-b">LM317L</text>
+        <text x="176" y="72" class="t-xs">IN</text>
+        <text x="248" y="72" text-anchor="end" class="t-xs">OUT</text>
+        <text x="212" y="100" text-anchor="middle" class="t-xs">ADJ</text>
+        <polyline points="254,80 300,80 300,96" class="ln"/>
+        <rect x="293" y="96" width="14" height="40" class="part"/>
+        <text x="316" y="112" class="t-b" style="font-size:12px">R1</text>
+        <text x="316" y="128" class="t-s">47,5 Ω</text>
+        <line x1="300" y1="136" x2="300" y2="150" class="ln"/>
+        <polyline points="212,104 212,150 300,150" class="ln"/>
+        <circle cx="300" cy="150" r="3.5" class="dot"/>
+        <text x="212" y="184" text-anchor="middle" class="t-s">Konstantstrom</text>
+        <text x="212" y="200" text-anchor="middle" class="t-s">1,25 V / 47,5 Ω ≈ 26 mA</text>
+
+        <!-- Pufferschiene -->
+        <line x1="300" y1="150" x2="640" y2="150" class="ln"/>
+        <text x="455" y="140" text-anchor="middle" class="t-s">≈ 18 V gepuffert</text>
+
+        <!-- C1 -->
+        <circle cx="390" cy="150" r="3.5" class="dot"/>
+        <line x1="390" y1="150" x2="390" y2="196" class="ln"/>
+        <line x1="374" y1="196" x2="406" y2="196" class="sym-ln"/>
+        <rect x="374" y="203" width="32" height="5" class="sym"/>
+        <line x1="390" y1="208" x2="390" y2="260" class="ln"/>
+        <text x="410" y="192" class="t-xs">+</text>
+        <text x="414" y="218" class="t-b" style="font-size:12px">C1</text>
+        <text x="414" y="234" class="t-s">1000 µF / 25 V</text>
+
+        <!-- Z1 -->
+        <circle cx="520" cy="150" r="3.5" class="dot"/>
+        <line x1="520" y1="150" x2="520" y2="194" class="ln"/>
+        <polyline points="504,190 508,194 532,194 536,198" class="sym-ln" style="stroke-width:2"/>
+        <polygon points="508,214 532,214 520,195" class="sym"/>
+        <line x1="520" y1="214" x2="520" y2="260" class="ln"/>
+        <text x="544" y="204" class="t-b" style="font-size:12px">Z1</text>
+        <text x="544" y="220" class="t-s">18 V / 1,3 W</text>
+        <text x="544" y="236" class="t-xs">nimmt den Überschuss</text>
+
+        <!-- C2 -->
+        <circle cx="610" cy="150" r="3.5" class="dot"/>
+        <line x1="610" y1="150" x2="610" y2="196" class="ln"/>
+        <line x1="596" y1="196" x2="624" y2="196" class="sym-ln"/>
+        <line x1="596" y1="205" x2="624" y2="205" class="sym-ln"/>
+        <line x1="610" y1="205" x2="610" y2="260" class="ln"/>
+        <text x="618" y="248" class="t-xs">C2 10 µF</text>
+
+        <!-- Regler -->
+        <rect x="640" y="126" width="100" height="48" rx="4" class="box"/>
+        <text x="690" y="148" text-anchor="middle" class="t-b">R-78E3.3</text>
+        <text x="690" y="164" text-anchor="middle" class="t-xs">Schaltregler 0,5 A</text>
+        <line x1="690" y1="174" x2="690" y2="260" class="ln"/>
+        <line x1="740" y1="150" x2="895" y2="150" class="out"/>
+
+        <!-- C3 -->
+        <circle cx="800" cy="150" r="3.5" class="dot"/>
+        <line x1="800" y1="150" x2="800" y2="196" class="ln"/>
+        <line x1="786" y1="196" x2="814" y2="196" class="sym-ln"/>
+        <line x1="786" y1="205" x2="814" y2="205" class="sym-ln"/>
+        <line x1="800" y1="205" x2="800" y2="260" class="ln"/>
+        <text x="808" y="248" class="t-xs">C3 10 µF</text>
+
+        <!-- Ausgänge -->
+        <circle cx="900" cy="150" r="5" class="term-out"/>
+        <text x="912" y="146" class="t-acc" style="font-size:12.5px">3,3 V</text>
+        <text x="912" y="162" class="t-xs">→ ESP32 3V3</text>
+
+        <line x1="45" y1="260" x2="895" y2="260" class="minus" style="stroke-width:2.2"/>
+        <circle cx="40" cy="260" r="5" class="term-minus"/>
+        <text x="40" y="286" text-anchor="middle" style="font-size:12px;font-weight:600">BUS−</text>
+        <circle cx="900" cy="260" r="5" class="term-minus"/>
+        <text x="912" y="256" style="font-size:12.5px;font-weight:600">GND</text>
+        <text x="912" y="272" class="t-xs">→ ESP32 GND</text>
+        <circle cx="390" cy="260" r="3.5" class="dot"/>
+        <circle cx="520" cy="260" r="3.5" class="dot"/>
+        <circle cx="610" cy="260" r="3.5" class="dot"/>
+        <circle cx="690" cy="260" r="3.5" class="dot"/>
+        <circle cx="800" cy="260" r="3.5" class="dot"/>
+      </svg>
+    </div>
+    <figcaption>Der LM317L arbeitet als Stromquelle, nicht als Spannungsregler. Für den Bus sieht er deshalb fast unsichtbar aus. Die Z-Diode hält die Pufferspannung bei 18 V, damit die Stromquelle immer genug Luft hat, auch wenn der Bus beim Senden kurz einbricht. Rechnerisch stehen dem ESP32 im Mittel gut 100 mA bei 3,3 V zur Verfügung. Mit WLAN-Stromsparen braucht es etwa 40–60 mA, kurze Spitzen liefert C1.</figcaption>
+  </figure>
+
+
+  <h3 style="font-family:var(--f-display);font-weight:600;font-size:21px;margin:12px 0 0">Lochraster Loch für Loch</h3>
+  <p>Raster 2,54 mm, 17 Spalten (A–Q) × 27 Reihen, Ansicht von der Bauteilseite. Die farbigen Lötaugen gehören zum jeweiligen Netz. Dicke Linien sind Lötbrücken zwischen Nachbarlöchern. Die dünneren Linien sind isolierte Drähte auf der Unterseite, rechtwinklig über freie Löcher geführt. Wo sich zwei Drähte kreuzen, sind sie nicht verbunden. Eine Verbindung besteht nur dort, wo ein Punkt sitzt.</p>
+  <figure>
+    <div class="sheet" style="max-width:900px">
+<svg viewBox="0 0 900 700" role="img" aria-label="Lochrasterplan 17 mal 27 Löcher mit rechtwinklig verlegten Drahtverbindungen: oben die Stromversorgung, links das ESP32-Board in den Spalten A bis K, rechts Komparator, Teiler und Sendestufe. Farbige Lötaugen und Drähte zeigen die Netze.">
+<rect x="56" y="46" width="380" height="600" rx="3" class="board"/>
+<text x="70" y="38" text-anchor="middle" class="t-xs">A</text>
+<text x="92" y="38" text-anchor="middle" class="t-xs">B</text>
+<text x="114" y="38" text-anchor="middle" class="t-xs">C</text>
+<text x="136" y="38" text-anchor="middle" class="t-xs">D</text>
+<text x="158" y="38" text-anchor="middle" class="t-xs">E</text>
+<text x="180" y="38" text-anchor="middle" class="t-xs">F</text>
+<text x="202" y="38" text-anchor="middle" class="t-xs">G</text>
+<text x="224" y="38" text-anchor="middle" class="t-xs">H</text>
+<text x="246" y="38" text-anchor="middle" class="t-xs">I</text>
+<text x="268" y="38" text-anchor="middle" class="t-xs">J</text>
+<text x="290" y="38" text-anchor="middle" class="t-xs">K</text>
+<text x="312" y="38" text-anchor="middle" class="t-xs">L</text>
+<text x="334" y="38" text-anchor="middle" class="t-xs">M</text>
+<text x="356" y="38" text-anchor="middle" class="t-xs">N</text>
+<text x="378" y="38" text-anchor="middle" class="t-xs">O</text>
+<text x="400" y="38" text-anchor="middle" class="t-xs">P</text>
+<text x="422" y="38" text-anchor="middle" class="t-xs">Q</text>
+<text x="50" y="63.5" text-anchor="end" class="t-xs">1</text>
+<text x="50" y="85.5" text-anchor="end" class="t-xs">2</text>
+<text x="50" y="107.5" text-anchor="end" class="t-xs">3</text>
+<text x="50" y="129.5" text-anchor="end" class="t-xs">4</text>
+<text x="50" y="151.5" text-anchor="end" class="t-xs">5</text>
+<text x="50" y="173.5" text-anchor="end" class="t-xs">6</text>
+<text x="50" y="195.5" text-anchor="end" class="t-xs">7</text>
+<text x="50" y="217.5" text-anchor="end" class="t-xs">8</text>
+<text x="50" y="239.5" text-anchor="end" class="t-xs">9</text>
+<text x="50" y="261.5" text-anchor="end" class="t-xs">10</text>
+<text x="50" y="283.5" text-anchor="end" class="t-xs">11</text>
+<text x="50" y="305.5" text-anchor="end" class="t-xs">12</text>
+<text x="50" y="327.5" text-anchor="end" class="t-xs">13</text>
+<text x="50" y="349.5" text-anchor="end" class="t-xs">14</text>
+<text x="50" y="371.5" text-anchor="end" class="t-xs">15</text>
+<text x="50" y="393.5" text-anchor="end" class="t-xs">16</text>
+<text x="50" y="415.5" text-anchor="end" class="t-xs">17</text>
+<text x="50" y="437.5" text-anchor="end" class="t-xs">18</text>
+<text x="50" y="459.5" text-anchor="end" class="t-xs">19</text>
+<text x="50" y="481.5" text-anchor="end" class="t-xs">20</text>
+<text x="50" y="503.5" text-anchor="end" class="t-xs">21</text>
+<text x="50" y="525.5" text-anchor="end" class="t-xs">22</text>
+<text x="50" y="547.5" text-anchor="end" class="t-xs">23</text>
+<text x="50" y="569.5" text-anchor="end" class="t-xs">24</text>
+<text x="50" y="591.5" text-anchor="end" class="t-xs">25</text>
+<text x="50" y="613.5" text-anchor="end" class="t-xs">26</text>
+<text x="50" y="635.5" text-anchor="end" class="t-xs">27</text>
+<rect x="55" y="178.8" width="250" height="466.4" rx="5" class="esp-outline"/>
+<circle cx="70" cy="82" r="2.4" class="hole"/>
+<circle cx="70" cy="104" r="2.4" class="hole"/>
+<circle cx="70" cy="126" r="2.4" class="hole"/>
+<circle cx="70" cy="148" r="2.4" class="hole"/>
+<circle cx="70" cy="170" r="2.4" class="hole"/>
+<circle cx="70" cy="192" r="2.4" class="hole"/>
+<circle cx="70" cy="214" r="2.4" class="hole"/>
+<circle cx="70" cy="236" r="2.4" class="hole"/>
+<circle cx="70" cy="258" r="2.4" class="hole"/>
+<circle cx="70" cy="280" r="2.4" class="hole"/>
+<circle cx="70" cy="302" r="2.4" class="hole"/>
+<circle cx="70" cy="324" r="2.4" class="hole"/>
+<circle cx="70" cy="346" r="2.4" class="hole"/>
+<circle cx="70" cy="368" r="2.4" class="hole"/>
+<circle cx="70" cy="390" r="2.4" class="hole"/>
+<circle cx="70" cy="412" r="2.4" class="hole"/>
+<circle cx="70" cy="434" r="2.4" class="hole"/>
+<circle cx="70" cy="456" r="2.4" class="hole"/>
+<circle cx="70" cy="478" r="2.4" class="hole"/>
+<circle cx="70" cy="500" r="2.4" class="hole"/>
+<circle cx="70" cy="522" r="2.4" class="hole"/>
+<circle cx="70" cy="544" r="2.4" class="hole"/>
+<circle cx="70" cy="566" r="2.4" class="hole"/>
+<circle cx="70" cy="588" r="2.4" class="hole"/>
+<circle cx="70" cy="610" r="2.4" class="hole"/>
+<circle cx="70" cy="632" r="2.4" class="hole"/>
+<circle cx="92" cy="82" r="2.4" class="hole"/>
+<circle cx="92" cy="104" r="2.4" class="hole"/>
+<circle cx="92" cy="126" r="2.4" class="hole"/>
+<circle cx="92" cy="148" r="2.4" class="hole"/>
+<circle cx="92" cy="170" r="2.4" class="hole"/>
+<circle cx="92" cy="192" r="2.4" class="hole"/>
+<circle cx="92" cy="214" r="2.4" class="hole"/>
+<circle cx="92" cy="236" r="2.4" class="hole"/>
+<circle cx="92" cy="258" r="2.4" class="hole"/>
+<circle cx="92" cy="280" r="2.4" class="hole"/>
+<circle cx="92" cy="302" r="2.4" class="hole"/>
+<circle cx="92" cy="324" r="2.4" class="hole"/>
+<circle cx="92" cy="346" r="2.4" class="hole"/>
+<circle cx="92" cy="368" r="2.4" class="hole"/>
+<circle cx="92" cy="390" r="2.4" class="hole"/>
+<circle cx="92" cy="412" r="2.4" class="hole"/>
+<circle cx="92" cy="434" r="2.4" class="hole"/>
+<circle cx="92" cy="456" r="2.4" class="hole"/>
+<circle cx="92" cy="478" r="2.4" class="hole"/>
+<circle cx="92" cy="500" r="2.4" class="hole"/>
+<circle cx="92" cy="522" r="2.4" class="hole"/>
+<circle cx="92" cy="544" r="2.4" class="hole"/>
+<circle cx="92" cy="566" r="2.4" class="hole"/>
+<circle cx="92" cy="588" r="2.4" class="hole"/>
+<circle cx="92" cy="610" r="2.4" class="hole"/>
+<circle cx="92" cy="632" r="2.4" class="hole"/>
+<circle cx="114" cy="60" r="2.4" class="hole"/>
+<circle cx="114" cy="82" r="2.4" class="hole"/>
+<circle cx="114" cy="104" r="2.4" class="hole"/>
+<circle cx="114" cy="148" r="2.4" class="hole"/>
+<circle cx="114" cy="170" r="2.4" class="hole"/>
+<circle cx="114" cy="192" r="2.4" class="hole"/>
+<circle cx="114" cy="214" r="2.4" class="hole"/>
+<circle cx="114" cy="236" r="2.4" class="hole"/>
+<circle cx="114" cy="258" r="2.4" class="hole"/>
+<circle cx="114" cy="280" r="2.4" class="hole"/>
+<circle cx="114" cy="302" r="2.4" class="hole"/>
+<circle cx="114" cy="324" r="2.4" class="hole"/>
+<circle cx="114" cy="346" r="2.4" class="hole"/>
+<circle cx="114" cy="368" r="2.4" class="hole"/>
+<circle cx="114" cy="390" r="2.4" class="hole"/>
+<circle cx="114" cy="412" r="2.4" class="hole"/>
+<circle cx="114" cy="434" r="2.4" class="hole"/>
+<circle cx="114" cy="456" r="2.4" class="hole"/>
+<circle cx="114" cy="478" r="2.4" class="hole"/>
+<circle cx="114" cy="500" r="2.4" class="hole"/>
+<circle cx="114" cy="522" r="2.4" class="hole"/>
+<circle cx="114" cy="544" r="2.4" class="hole"/>
+<circle cx="114" cy="566" r="2.4" class="hole"/>
+<circle cx="114" cy="588" r="2.4" class="hole"/>
+<circle cx="114" cy="610" r="2.4" class="hole"/>
+<circle cx="114" cy="632" r="2.4" class="hole"/>
+<circle cx="136" cy="60" r="2.4" class="hole"/>
+<circle cx="136" cy="82" r="2.4" class="hole"/>
+<circle cx="136" cy="104" r="2.4" class="hole"/>
+<circle cx="136" cy="126" r="2.4" class="hole"/>
+<circle cx="136" cy="148" r="2.4" class="hole"/>
+<circle cx="136" cy="170" r="2.4" class="hole"/>
+<circle cx="136" cy="192" r="2.4" class="hole"/>
+<circle cx="136" cy="214" r="2.4" class="hole"/>
+<circle cx="136" cy="236" r="2.4" class="hole"/>
+<circle cx="136" cy="258" r="2.4" class="hole"/>
+<circle cx="136" cy="280" r="2.4" class="hole"/>
+<circle cx="136" cy="302" r="2.4" class="hole"/>
+<circle cx="136" cy="324" r="2.4" class="hole"/>
+<circle cx="136" cy="346" r="2.4" class="hole"/>
+<circle cx="136" cy="368" r="2.4" class="hole"/>
+<circle cx="136" cy="390" r="2.4" class="hole"/>
+<circle cx="136" cy="412" r="2.4" class="hole"/>
+<circle cx="136" cy="434" r="2.4" class="hole"/>
+<circle cx="136" cy="456" r="2.4" class="hole"/>
+<circle cx="136" cy="478" r="2.4" class="hole"/>
+<circle cx="136" cy="500" r="2.4" class="hole"/>
+<circle cx="136" cy="522" r="2.4" class="hole"/>
+<circle cx="136" cy="544" r="2.4" class="hole"/>
+<circle cx="136" cy="566" r="2.4" class="hole"/>
+<circle cx="136" cy="588" r="2.4" class="hole"/>
+<circle cx="136" cy="610" r="2.4" class="hole"/>
+<circle cx="136" cy="632" r="2.4" class="hole"/>
+<circle cx="158" cy="60" r="2.4" class="hole"/>
+<circle cx="158" cy="82" r="2.4" class="hole"/>
+<circle cx="158" cy="104" r="2.4" class="hole"/>
+<circle cx="158" cy="148" r="2.4" class="hole"/>
+<circle cx="158" cy="170" r="2.4" class="hole"/>
+<circle cx="158" cy="192" r="2.4" class="hole"/>
+<circle cx="158" cy="214" r="2.4" class="hole"/>
+<circle cx="158" cy="236" r="2.4" class="hole"/>
+<circle cx="158" cy="258" r="2.4" class="hole"/>
+<circle cx="158" cy="280" r="2.4" class="hole"/>
+<circle cx="158" cy="302" r="2.4" class="hole"/>
+<circle cx="158" cy="324" r="2.4" class="hole"/>
+<circle cx="158" cy="346" r="2.4" class="hole"/>
+<circle cx="158" cy="368" r="2.4" class="hole"/>
+<circle cx="158" cy="390" r="2.4" class="hole"/>
+<circle cx="158" cy="412" r="2.4" class="hole"/>
+<circle cx="158" cy="434" r="2.4" class="hole"/>
+<circle cx="158" cy="456" r="2.4" class="hole"/>
+<circle cx="158" cy="478" r="2.4" class="hole"/>
+<circle cx="158" cy="500" r="2.4" class="hole"/>
+<circle cx="158" cy="522" r="2.4" class="hole"/>
+<circle cx="158" cy="544" r="2.4" class="hole"/>
+<circle cx="158" cy="566" r="2.4" class="hole"/>
+<circle cx="158" cy="588" r="2.4" class="hole"/>
+<circle cx="158" cy="610" r="2.4" class="hole"/>
+<circle cx="158" cy="632" r="2.4" class="hole"/>
+<circle cx="180" cy="82" r="2.4" class="hole"/>
+<circle cx="180" cy="104" r="2.4" class="hole"/>
+<circle cx="180" cy="126" r="2.4" class="hole"/>
+<circle cx="180" cy="148" r="2.4" class="hole"/>
+<circle cx="180" cy="170" r="2.4" class="hole"/>
+<circle cx="180" cy="192" r="2.4" class="hole"/>
+<circle cx="180" cy="214" r="2.4" class="hole"/>
+<circle cx="180" cy="236" r="2.4" class="hole"/>
+<circle cx="180" cy="258" r="2.4" class="hole"/>
+<circle cx="180" cy="280" r="2.4" class="hole"/>
+<circle cx="180" cy="302" r="2.4" class="hole"/>
+<circle cx="180" cy="324" r="2.4" class="hole"/>
+<circle cx="180" cy="346" r="2.4" class="hole"/>
+<circle cx="180" cy="368" r="2.4" class="hole"/>
+<circle cx="180" cy="390" r="2.4" class="hole"/>
+<circle cx="180" cy="412" r="2.4" class="hole"/>
+<circle cx="180" cy="434" r="2.4" class="hole"/>
+<circle cx="180" cy="456" r="2.4" class="hole"/>
+<circle cx="180" cy="478" r="2.4" class="hole"/>
+<circle cx="180" cy="500" r="2.4" class="hole"/>
+<circle cx="180" cy="522" r="2.4" class="hole"/>
+<circle cx="180" cy="544" r="2.4" class="hole"/>
+<circle cx="180" cy="566" r="2.4" class="hole"/>
+<circle cx="180" cy="588" r="2.4" class="hole"/>
+<circle cx="180" cy="610" r="2.4" class="hole"/>
+<circle cx="180" cy="632" r="2.4" class="hole"/>
+<circle cx="202" cy="82" r="2.4" class="hole"/>
+<circle cx="202" cy="104" r="2.4" class="hole"/>
+<circle cx="202" cy="126" r="2.4" class="hole"/>
+<circle cx="202" cy="148" r="2.4" class="hole"/>
+<circle cx="202" cy="170" r="2.4" class="hole"/>
+<circle cx="202" cy="192" r="2.4" class="hole"/>
+<circle cx="202" cy="214" r="2.4" class="hole"/>
+<circle cx="202" cy="236" r="2.4" class="hole"/>
+<circle cx="202" cy="258" r="2.4" class="hole"/>
+<circle cx="202" cy="280" r="2.4" class="hole"/>
+<circle cx="202" cy="302" r="2.4" class="hole"/>
+<circle cx="202" cy="324" r="2.4" class="hole"/>
+<circle cx="202" cy="346" r="2.4" class="hole"/>
+<circle cx="202" cy="368" r="2.4" class="hole"/>
+<circle cx="202" cy="390" r="2.4" class="hole"/>
+<circle cx="202" cy="412" r="2.4" class="hole"/>
+<circle cx="202" cy="434" r="2.4" class="hole"/>
+<circle cx="202" cy="456" r="2.4" class="hole"/>
+<circle cx="202" cy="478" r="2.4" class="hole"/>
+<circle cx="202" cy="500" r="2.4" class="hole"/>
+<circle cx="202" cy="522" r="2.4" class="hole"/>
+<circle cx="202" cy="544" r="2.4" class="hole"/>
+<circle cx="202" cy="566" r="2.4" class="hole"/>
+<circle cx="202" cy="588" r="2.4" class="hole"/>
+<circle cx="202" cy="610" r="2.4" class="hole"/>
+<circle cx="202" cy="632" r="2.4" class="hole"/>
+<circle cx="224" cy="104" r="2.4" class="hole"/>
+<circle cx="224" cy="126" r="2.4" class="hole"/>
+<circle cx="224" cy="148" r="2.4" class="hole"/>
+<circle cx="224" cy="170" r="2.4" class="hole"/>
+<circle cx="224" cy="192" r="2.4" class="hole"/>
+<circle cx="224" cy="214" r="2.4" class="hole"/>
+<circle cx="224" cy="236" r="2.4" class="hole"/>
+<circle cx="224" cy="258" r="2.4" class="hole"/>
+<circle cx="224" cy="280" r="2.4" class="hole"/>
+<circle cx="224" cy="302" r="2.4" class="hole"/>
+<circle cx="224" cy="324" r="2.4" class="hole"/>
+<circle cx="224" cy="346" r="2.4" class="hole"/>
+<circle cx="224" cy="368" r="2.4" class="hole"/>
+<circle cx="224" cy="390" r="2.4" class="hole"/>
+<circle cx="224" cy="412" r="2.4" class="hole"/>
+<circle cx="224" cy="434" r="2.4" class="hole"/>
+<circle cx="224" cy="456" r="2.4" class="hole"/>
+<circle cx="224" cy="478" r="2.4" class="hole"/>
+<circle cx="224" cy="500" r="2.4" class="hole"/>
+<circle cx="224" cy="522" r="2.4" class="hole"/>
+<circle cx="224" cy="544" r="2.4" class="hole"/>
+<circle cx="224" cy="566" r="2.4" class="hole"/>
+<circle cx="224" cy="588" r="2.4" class="hole"/>
+<circle cx="224" cy="610" r="2.4" class="hole"/>
+<circle cx="224" cy="632" r="2.4" class="hole"/>
+<circle cx="246" cy="126" r="2.4" class="hole"/>
+<circle cx="246" cy="148" r="2.4" class="hole"/>
+<circle cx="246" cy="170" r="2.4" class="hole"/>
+<circle cx="246" cy="192" r="2.4" class="hole"/>
+<circle cx="246" cy="214" r="2.4" class="hole"/>
+<circle cx="246" cy="236" r="2.4" class="hole"/>
+<circle cx="246" cy="258" r="2.4" class="hole"/>
+<circle cx="246" cy="280" r="2.4" class="hole"/>
+<circle cx="246" cy="302" r="2.4" class="hole"/>
+<circle cx="246" cy="324" r="2.4" class="hole"/>
+<circle cx="246" cy="346" r="2.4" class="hole"/>
+<circle cx="246" cy="368" r="2.4" class="hole"/>
+<circle cx="246" cy="390" r="2.4" class="hole"/>
+<circle cx="246" cy="412" r="2.4" class="hole"/>
+<circle cx="246" cy="434" r="2.4" class="hole"/>
+<circle cx="246" cy="456" r="2.4" class="hole"/>
+<circle cx="246" cy="478" r="2.4" class="hole"/>
+<circle cx="246" cy="500" r="2.4" class="hole"/>
+<circle cx="246" cy="522" r="2.4" class="hole"/>
+<circle cx="246" cy="544" r="2.4" class="hole"/>
+<circle cx="246" cy="566" r="2.4" class="hole"/>
+<circle cx="246" cy="588" r="2.4" class="hole"/>
+<circle cx="246" cy="610" r="2.4" class="hole"/>
+<circle cx="246" cy="632" r="2.4" class="hole"/>
+<circle cx="268" cy="82" r="2.4" class="hole"/>
+<circle cx="268" cy="104" r="2.4" class="hole"/>
+<circle cx="268" cy="126" r="2.4" class="hole"/>
+<circle cx="268" cy="148" r="2.4" class="hole"/>
+<circle cx="268" cy="170" r="2.4" class="hole"/>
+<circle cx="268" cy="192" r="2.4" class="hole"/>
+<circle cx="268" cy="214" r="2.4" class="hole"/>
+<circle cx="268" cy="236" r="2.4" class="hole"/>
+<circle cx="268" cy="258" r="2.4" class="hole"/>
+<circle cx="268" cy="280" r="2.4" class="hole"/>
+<circle cx="268" cy="302" r="2.4" class="hole"/>
+<circle cx="268" cy="324" r="2.4" class="hole"/>
+<circle cx="268" cy="346" r="2.4" class="hole"/>
+<circle cx="268" cy="368" r="2.4" class="hole"/>
+<circle cx="268" cy="390" r="2.4" class="hole"/>
+<circle cx="268" cy="412" r="2.4" class="hole"/>
+<circle cx="268" cy="434" r="2.4" class="hole"/>
+<circle cx="268" cy="456" r="2.4" class="hole"/>
+<circle cx="268" cy="478" r="2.4" class="hole"/>
+<circle cx="268" cy="500" r="2.4" class="hole"/>
+<circle cx="268" cy="522" r="2.4" class="hole"/>
+<circle cx="268" cy="544" r="2.4" class="hole"/>
+<circle cx="268" cy="566" r="2.4" class="hole"/>
+<circle cx="268" cy="588" r="2.4" class="hole"/>
+<circle cx="268" cy="610" r="2.4" class="hole"/>
+<circle cx="268" cy="632" r="2.4" class="hole"/>
+<circle cx="290" cy="82" r="2.4" class="hole"/>
+<circle cx="290" cy="104" r="2.4" class="hole"/>
+<circle cx="290" cy="126" r="2.4" class="hole"/>
+<circle cx="290" cy="148" r="2.4" class="hole"/>
+<circle cx="290" cy="170" r="2.4" class="hole"/>
+<circle cx="290" cy="192" r="2.4" class="hole"/>
+<circle cx="290" cy="214" r="2.4" class="hole"/>
+<circle cx="290" cy="236" r="2.4" class="hole"/>
+<circle cx="290" cy="258" r="2.4" class="hole"/>
+<circle cx="290" cy="280" r="2.4" class="hole"/>
+<circle cx="290" cy="302" r="2.4" class="hole"/>
+<circle cx="290" cy="324" r="2.4" class="hole"/>
+<circle cx="290" cy="346" r="2.4" class="hole"/>
+<circle cx="290" cy="368" r="2.4" class="hole"/>
+<circle cx="290" cy="390" r="2.4" class="hole"/>
+<circle cx="290" cy="412" r="2.4" class="hole"/>
+<circle cx="290" cy="434" r="2.4" class="hole"/>
+<circle cx="290" cy="456" r="2.4" class="hole"/>
+<circle cx="290" cy="478" r="2.4" class="hole"/>
+<circle cx="290" cy="500" r="2.4" class="hole"/>
+<circle cx="290" cy="522" r="2.4" class="hole"/>
+<circle cx="290" cy="544" r="2.4" class="hole"/>
+<circle cx="290" cy="566" r="2.4" class="hole"/>
+<circle cx="290" cy="588" r="2.4" class="hole"/>
+<circle cx="290" cy="610" r="2.4" class="hole"/>
+<circle cx="290" cy="632" r="2.4" class="hole"/>
+<circle cx="312" cy="104" r="2.4" class="hole"/>
+<circle cx="312" cy="126" r="2.4" class="hole"/>
+<circle cx="312" cy="148" r="2.4" class="hole"/>
+<circle cx="312" cy="170" r="2.4" class="hole"/>
+<circle cx="312" cy="192" r="2.4" class="hole"/>
+<circle cx="312" cy="214" r="2.4" class="hole"/>
+<circle cx="312" cy="236" r="2.4" class="hole"/>
+<circle cx="312" cy="258" r="2.4" class="hole"/>
+<circle cx="312" cy="280" r="2.4" class="hole"/>
+<circle cx="312" cy="302" r="2.4" class="hole"/>
+<circle cx="312" cy="324" r="2.4" class="hole"/>
+<circle cx="312" cy="346" r="2.4" class="hole"/>
+<circle cx="312" cy="368" r="2.4" class="hole"/>
+<circle cx="312" cy="390" r="2.4" class="hole"/>
+<circle cx="312" cy="412" r="2.4" class="hole"/>
+<circle cx="312" cy="434" r="2.4" class="hole"/>
+<circle cx="312" cy="456" r="2.4" class="hole"/>
+<circle cx="312" cy="478" r="2.4" class="hole"/>
+<circle cx="312" cy="500" r="2.4" class="hole"/>
+<circle cx="312" cy="522" r="2.4" class="hole"/>
+<circle cx="312" cy="544" r="2.4" class="hole"/>
+<circle cx="312" cy="566" r="2.4" class="hole"/>
+<circle cx="312" cy="588" r="2.4" class="hole"/>
+<circle cx="312" cy="610" r="2.4" class="hole"/>
+<circle cx="312" cy="632" r="2.4" class="hole"/>
+<circle cx="334" cy="126" r="2.4" class="hole"/>
+<circle cx="334" cy="148" r="2.4" class="hole"/>
+<circle cx="334" cy="170" r="2.4" class="hole"/>
+<circle cx="334" cy="280" r="2.4" class="hole"/>
+<circle cx="334" cy="324" r="2.4" class="hole"/>
+<circle cx="334" cy="346" r="2.4" class="hole"/>
+<circle cx="334" cy="368" r="2.4" class="hole"/>
+<circle cx="334" cy="434" r="2.4" class="hole"/>
+<circle cx="334" cy="456" r="2.4" class="hole"/>
+<circle cx="334" cy="478" r="2.4" class="hole"/>
+<circle cx="334" cy="522" r="2.4" class="hole"/>
+<circle cx="334" cy="544" r="2.4" class="hole"/>
+<circle cx="334" cy="566" r="2.4" class="hole"/>
+<circle cx="334" cy="588" r="2.4" class="hole"/>
+<circle cx="334" cy="610" r="2.4" class="hole"/>
+<circle cx="334" cy="632" r="2.4" class="hole"/>
+<circle cx="356" cy="148" r="2.4" class="hole"/>
+<circle cx="356" cy="170" r="2.4" class="hole"/>
+<circle cx="356" cy="192" r="2.4" class="hole"/>
+<circle cx="356" cy="214" r="2.4" class="hole"/>
+<circle cx="356" cy="236" r="2.4" class="hole"/>
+<circle cx="356" cy="258" r="2.4" class="hole"/>
+<circle cx="356" cy="280" r="2.4" class="hole"/>
+<circle cx="356" cy="302" r="2.4" class="hole"/>
+<circle cx="356" cy="324" r="2.4" class="hole"/>
+<circle cx="356" cy="346" r="2.4" class="hole"/>
+<circle cx="356" cy="368" r="2.4" class="hole"/>
+<circle cx="356" cy="412" r="2.4" class="hole"/>
+<circle cx="356" cy="434" r="2.4" class="hole"/>
+<circle cx="356" cy="456" r="2.4" class="hole"/>
+<circle cx="356" cy="522" r="2.4" class="hole"/>
+<circle cx="356" cy="544" r="2.4" class="hole"/>
+<circle cx="356" cy="566" r="2.4" class="hole"/>
+<circle cx="356" cy="588" r="2.4" class="hole"/>
+<circle cx="356" cy="610" r="2.4" class="hole"/>
+<circle cx="356" cy="632" r="2.4" class="hole"/>
+<circle cx="378" cy="126" r="2.4" class="hole"/>
+<circle cx="378" cy="148" r="2.4" class="hole"/>
+<circle cx="378" cy="170" r="2.4" class="hole"/>
+<circle cx="378" cy="192" r="2.4" class="hole"/>
+<circle cx="378" cy="214" r="2.4" class="hole"/>
+<circle cx="378" cy="236" r="2.4" class="hole"/>
+<circle cx="378" cy="258" r="2.4" class="hole"/>
+<circle cx="378" cy="280" r="2.4" class="hole"/>
+<circle cx="378" cy="302" r="2.4" class="hole"/>
+<circle cx="378" cy="324" r="2.4" class="hole"/>
+<circle cx="378" cy="346" r="2.4" class="hole"/>
+<circle cx="378" cy="368" r="2.4" class="hole"/>
+<circle cx="378" cy="412" r="2.4" class="hole"/>
+<circle cx="378" cy="434" r="2.4" class="hole"/>
+<circle cx="378" cy="456" r="2.4" class="hole"/>
+<circle cx="378" cy="522" r="2.4" class="hole"/>
+<circle cx="378" cy="566" r="2.4" class="hole"/>
+<circle cx="378" cy="588" r="2.4" class="hole"/>
+<circle cx="378" cy="610" r="2.4" class="hole"/>
+<circle cx="400" cy="60" r="2.4" class="hole"/>
+<circle cx="400" cy="82" r="2.4" class="hole"/>
+<circle cx="400" cy="104" r="2.4" class="hole"/>
+<circle cx="400" cy="126" r="2.4" class="hole"/>
+<circle cx="400" cy="148" r="2.4" class="hole"/>
+<circle cx="400" cy="170" r="2.4" class="hole"/>
+<circle cx="400" cy="280" r="2.4" class="hole"/>
+<circle cx="400" cy="324" r="2.4" class="hole"/>
+<circle cx="400" cy="346" r="2.4" class="hole"/>
+<circle cx="400" cy="368" r="2.4" class="hole"/>
+<circle cx="400" cy="434" r="2.4" class="hole"/>
+<circle cx="400" cy="456" r="2.4" class="hole"/>
+<circle cx="400" cy="478" r="2.4" class="hole"/>
+<circle cx="400" cy="500" r="2.4" class="hole"/>
+<circle cx="400" cy="522" r="2.4" class="hole"/>
+<circle cx="400" cy="566" r="2.4" class="hole"/>
+<circle cx="400" cy="588" r="2.4" class="hole"/>
+<circle cx="400" cy="610" r="2.4" class="hole"/>
+<circle cx="422" cy="60" r="2.4" class="hole"/>
+<circle cx="422" cy="82" r="2.4" class="hole"/>
+<circle cx="422" cy="104" r="2.4" class="hole"/>
+<circle cx="422" cy="126" r="2.4" class="hole"/>
+<circle cx="422" cy="148" r="2.4" class="hole"/>
+<circle cx="422" cy="214" r="2.4" class="hole"/>
+<circle cx="422" cy="302" r="2.4" class="hole"/>
+<circle cx="422" cy="324" r="2.4" class="hole"/>
+<circle cx="422" cy="346" r="2.4" class="hole"/>
+<circle cx="422" cy="368" r="2.4" class="hole"/>
+<circle cx="422" cy="390" r="2.4" class="hole"/>
+<circle cx="422" cy="434" r="2.4" class="hole"/>
+<circle cx="422" cy="456" r="2.4" class="hole"/>
+<circle cx="422" cy="478" r="2.4" class="hole"/>
+<circle cx="422" cy="588" r="2.4" class="hole"/>
+<circle cx="422" cy="610" r="2.4" class="hole"/>
+<polyline points="400,192 400,82 378,82" class="wire-case"/>
+<polyline points="400,192 400,82 378,82" class="wr s-v33"/>
+<polyline points="400,236 378,236 378,192 400,192" class="wire-case"/>
+<polyline points="400,236 378,236 378,192 400,192" class="wr s-v33"/>
+<polyline points="400,302 378,302 378,236" class="wire-case"/>
+<polyline points="400,302 378,302 378,236" class="wr s-v33"/>
+<polyline points="158,126 356,126" class="wire-case"/>
+<polyline points="158,126 356,126" class="wr s-gnd"/>
+<polyline points="422,280 422,324 356,324 356,126" class="wire-case"/>
+<polyline points="422,280 422,324 356,324 356,126" class="wr s-gnd"/>
+<polyline points="334,258 356,258" class="wire-case"/>
+<polyline points="334,258 356,258" class="wr s-gnd"/>
+<polyline points="378,390 378,324" class="wire-case"/>
+<polyline points="378,390 378,324" class="wr s-gnd"/>
+<polyline points="334,500 334,434 378,434 378,390" class="wire-case"/>
+<polyline points="334,500 334,434 378,434 378,390" class="wr s-gnd"/>
+<polyline points="378,500 378,522 334,522 334,500" class="wire-case"/>
+<polyline points="378,500 378,522 334,522 334,500" class="wr s-gnd"/>
+<polyline points="422,566 356,566 356,522" class="wire-case"/>
+<polyline points="422,566 356,566 356,522" class="wr s-gnd"/>
+<polyline points="378,632 378,566" class="wire-case"/>
+<polyline points="378,632 378,566" class="wr s-gnd"/>
+<polyline points="334,302 92,302 92,60" class="wire-case"/>
+<polyline points="334,302 92,302 92,60" class="wr s-bus"/>
+<polyline points="422,412 422,346 334,346 334,302" class="wire-case"/>
+<polyline points="422,412 422,346 334,346 334,302" class="wr s-bus"/>
+<polyline points="114,126 114,104 246,104" class="wire-case"/>
+<polyline points="114,126 114,104 246,104" class="wr s-vbuf"/>
+<polyline points="334,390 312,390 312,236 334,236" class="wire-case"/>
+<polyline points="334,390 312,390 312,236 334,236" class="wr s-sig"/>
+<polyline points="356,478 312,478 312,412 290,412 290,214 334,214" class="wire-case"/>
+<polyline points="356,478 312,478 312,412 290,412 290,214 334,214" class="wr s-sig"/>
+<polyline points="400,412 400,456 268,456 268,192 334,192" class="wire-case"/>
+<polyline points="400,412 400,456 268,456 268,192 334,192" class="wr s-sig"/>
+<circle cx="378" cy="236" r="4.5" class="f-v33"/>
+<circle cx="356" cy="258" r="4.5" class="f-gnd"/>
+<circle cx="378" cy="324" r="4.5" class="f-gnd"/>
+<circle cx="356" cy="522" r="4.5" class="f-gnd"/>
+<circle cx="378" cy="566" r="4.5" class="f-gnd"/>
+<polyline points="70,60 92,60" class="br s-bus"/>
+<polyline points="180,60 202,60" class="br s-int"/>
+<polyline points="224,60 224,82" class="br s-int"/>
+<polyline points="246,60 246,82 246,104" class="br s-vbuf"/>
+<polyline points="246,60 268,60 290,60 312,60 334,60" class="br s-vbuf"/>
+<polyline points="378,60 378,82" class="br s-v33"/>
+<polyline points="422,170 422,192 400,192" class="br s-v33"/>
+<polyline points="312,82 334,82 356,82" class="br s-gnd"/>
+<polyline points="356,60 356,82 356,104 356,126" class="br s-gnd"/>
+<polyline points="334,82 334,104" class="br s-gnd"/>
+<polyline points="356,104 378,104" class="br s-gnd"/>
+<polyline points="400,258 422,258 422,236" class="br s-gnd"/>
+<polyline points="422,258 422,280" class="br s-gnd"/>
+<polyline points="334,390 334,412" class="br s-sig"/>
+<polyline points="334,390 356,390" class="br s-sig"/>
+<polyline points="356,478 378,478" class="br s-sig"/>
+<polyline points="356,478 356,500" class="br s-sig"/>
+<polyline points="422,500 422,522" class="br s-sig"/>
+<polyline points="378,544 400,544 422,544" class="br s-sig"/>
+<polyline points="400,390 400,412" class="br s-sig"/>
+<polyline points="400,632 422,632" class="br s-sig"/>
+<circle cx="158" cy="126" r="6.5" class="pad f-gnd"/>
+<circle cx="334" cy="104" r="6.5" class="pad f-gnd"/>
+<circle cx="334" cy="82" r="6.5" class="pad f-gnd"/>
+<circle cx="312" cy="82" r="6.5" class="pad f-gnd"/>
+<circle cx="356" cy="60" r="6.5" class="pad f-gnd"/>
+<circle cx="356" cy="82" r="6.5" class="pad f-gnd"/>
+<circle cx="356" cy="104" r="6.5" class="pad f-gnd"/>
+<circle cx="378" cy="104" r="6.5" class="pad f-gnd"/>
+<circle cx="356" cy="126" r="6.5" class="pad f-gnd"/>
+<circle cx="334" cy="258" r="6.5" class="pad f-gnd"/>
+<circle cx="400" cy="258" r="6.5" class="pad f-gnd"/>
+<circle cx="422" cy="258" r="6.5" class="pad f-gnd"/>
+<circle cx="422" cy="236" r="6.5" class="pad f-gnd"/>
+<circle cx="378" cy="390" r="6.5" class="pad f-gnd"/>
+<circle cx="334" cy="500" r="6.5" class="pad f-gnd"/>
+<circle cx="378" cy="500" r="6.5" class="pad f-gnd"/>
+<circle cx="422" cy="566" r="6.5" class="pad f-gnd"/>
+<circle cx="378" cy="632" r="6.5" class="pad f-gnd"/>
+<circle cx="422" cy="280" r="6.5" class="pad f-gnd"/>
+<circle cx="70" cy="60" r="6.5" class="pad f-bus"/>
+<circle cx="92" cy="60" r="6.5" class="pad f-bus"/>
+<circle cx="334" cy="302" r="6.5" class="pad f-bus"/>
+<circle cx="422" cy="412" r="6.5" class="pad f-bus"/>
+<circle cx="378" cy="60" r="6.5" class="pad f-v33"/>
+<circle cx="378" cy="82" r="6.5" class="pad f-v33"/>
+<circle cx="400" cy="192" r="6.5" class="pad f-v33"/>
+<circle cx="422" cy="192" r="6.5" class="pad f-v33"/>
+<circle cx="422" cy="170" r="6.5" class="pad f-v33"/>
+<circle cx="400" cy="236" r="6.5" class="pad f-v33"/>
+<circle cx="400" cy="302" r="6.5" class="pad f-v33"/>
+<circle cx="246" cy="60" r="6.5" class="pad f-vbuf"/>
+<circle cx="246" cy="82" r="6.5" class="pad f-vbuf"/>
+<circle cx="246" cy="104" r="6.5" class="pad f-vbuf"/>
+<circle cx="268" cy="60" r="6.5" class="pad f-vbuf"/>
+<circle cx="290" cy="60" r="6.5" class="pad f-vbuf"/>
+<circle cx="312" cy="60" r="6.5" class="pad f-vbuf"/>
+<circle cx="334" cy="60" r="6.5" class="pad f-vbuf"/>
+<circle cx="114" cy="126" r="6.5" class="pad f-vbuf"/>
+<circle cx="334" cy="390" r="6.5" class="pad f-sig"/>
+<circle cx="334" cy="412" r="6.5" class="pad f-sig"/>
+<circle cx="356" cy="390" r="6.5" class="pad f-sig"/>
+<circle cx="334" cy="236" r="6.5" class="pad f-sig"/>
+<circle cx="356" cy="478" r="6.5" class="pad f-sig"/>
+<circle cx="378" cy="478" r="6.5" class="pad f-sig"/>
+<circle cx="356" cy="500" r="6.5" class="pad f-sig"/>
+<circle cx="334" cy="214" r="6.5" class="pad f-sig"/>
+<circle cx="334" cy="192" r="6.5" class="pad f-sig"/>
+<circle cx="400" cy="390" r="6.5" class="pad f-sig"/>
+<circle cx="400" cy="412" r="6.5" class="pad f-sig"/>
+<circle cx="400" cy="632" r="6.5" class="pad f-sig"/>
+<circle cx="422" cy="632" r="6.5" class="pad f-sig"/>
+<circle cx="378" cy="544" r="6.5" class="pad f-sig"/>
+<circle cx="400" cy="544" r="6.5" class="pad f-sig"/>
+<circle cx="422" cy="544" r="6.5" class="pad f-sig"/>
+<circle cx="422" cy="500" r="6.5" class="pad f-sig"/>
+<circle cx="422" cy="522" r="6.5" class="pad f-sig"/>
+<circle cx="180" cy="60" r="6.5" class="pad f-int"/>
+<circle cx="202" cy="60" r="6.5" class="pad f-int"/>
+<circle cx="224" cy="60" r="6.5" class="pad f-int"/>
+<circle cx="224" cy="82" r="6.5" class="pad f-int"/>
+<circle cx="400" cy="214" r="6.5" class="pad f-nc"/>
+<rect x="101" y="54" width="70" height="12" rx="3" class="cb"/>
+<rect x="163" y="54" width="4" height="12" class="band"/>
+<text x="136.0" y="50" text-anchor="middle" class="t-ref">D1</text>
+<rect x="255" y="98" width="70" height="12" rx="3" class="cb"/>
+<rect x="259" y="98" width="4" height="12" class="band"/>
+<text x="290.0" y="124" text-anchor="middle" class="t-ref">Z1</text>
+<path d="M193,68 L193,58 Q224.0,44 255,58 L255,68 Z" class="cb-dark"/>
+<text x="224" y="84" text-anchor="middle" class="t-ref">U1</text>
+<circle cx="224" cy="82" r="8" class="cb"/>
+<line x1="224" y1="82" x2="246" y2="82" class="lead"/>
+<text x="210" y="86" text-anchor="end" class="t-ref">R1</text>
+<circle cx="136" cy="126" r="43.3" class="cb"/>
+<text x="136" y="110" text-anchor="middle" class="t-ref">C1</text>
+<text x="114" y="146" text-anchor="middle" class="t-ref">+</text>
+<circle cx="312" cy="71.0" r="13" class="cb"/>
+<circle cx="378" cy="93.0" r="13" class="cb"/>
+<text x="296" y="86" text-anchor="end" class="t-ref">C2</text>
+<text x="394" y="97.0" class="t-ref">C3</text>
+<rect x="324" y="50" width="64" height="14" rx="2" class="cb-dark"/>
+<text x="356" y="61" text-anchor="middle" class="t-ic2" style="font-size:9.5px">U2</text>
+<rect x="342" y="182" width="50" height="86" rx="2" class="cb-dark"/>
+<path d="M361.0,182 A6,6 0 0 0 373.0,182" class="notch"/>
+<text x="367.0" y="229.0" text-anchor="middle" class="t-ic2">U3</text>
+<rect x="416" y="200" width="12" height="28" rx="3" class="cb"/>
+<text x="434" y="218" class="t-ref">C5</text>
+<rect x="328" y="311" width="12" height="70" rx="3" class="cb"/>
+<text x="334" y="349.5" text-anchor="middle" class="t-ref" transform="rotate(-90 334 346.0)">Ra</text>
+<rect x="328" y="421" width="12" height="70" rx="3" class="cb"/>
+<text x="334" y="459.5" text-anchor="middle" class="t-ref" transform="rotate(-90 334 456.0)">Rb</text>
+<rect x="350" y="399" width="12" height="70" rx="3" class="cb"/>
+<text x="356" y="437.5" text-anchor="middle" class="t-ref" transform="rotate(-90 356 434.0)">Rc</text>
+<rect x="372" y="399" width="12" height="70" rx="3" class="cb"/>
+<text x="378" y="437.5" text-anchor="middle" class="t-ref" transform="rotate(-90 378 434.0)">Rd</text>
+<rect x="394" y="311" width="12" height="70" rx="3" class="cb"/>
+<text x="400" y="349.5" text-anchor="middle" class="t-ref" transform="rotate(-90 400 346.0)">Rpu</text>
+<rect x="416" y="421" width="12" height="70" rx="3" class="cb"/>
+<text x="422" y="459.5" text-anchor="middle" class="t-ref" transform="rotate(-90 422 456.0)">R_TX</text>
+<rect x="394" y="553" width="12" height="70" rx="3" class="cb"/>
+<text x="400" y="591.5" text-anchor="middle" class="t-ref" transform="rotate(-90 400 588.0)">Rt</text>
+<rect x="372" y="553" width="12" height="70" rx="3" class="cb"/>
+<text x="378" y="591.5" text-anchor="middle" class="t-ref" transform="rotate(-90 378 588.0)">Rpd</text>
+<circle cx="367.0" cy="500" r="14" class="cb"/>
+<text x="367.0" y="536" text-anchor="middle" class="t-ref">C4</text>
+<path d="M414,513 L414,575 L424,575 Q438,544.0 424,513 Z" class="cb-dark"/>
+<text x="436" y="548" class="t-ref">T1</text>
+<text x="180.0" y="368" text-anchor="middle" class="t-esp">ESP32-Board</text>
+<text x="180.0" y="386" text-anchor="middle" class="t-xs">mit Schaumklebeband aufgeklebt</text>
+<circle cx="422" cy="170" r="9.5" class="esp-pt"/>
+<text x="444" y="174" class="t-tag">Q6 → ESP 3V3</text>
+<circle cx="422" cy="280" r="9.5" class="esp-pt"/>
+<text x="444" y="284" class="t-tag">Q11 → ESP GND</text>
+<circle cx="400" cy="412" r="9.5" class="esp-pt"/>
+<text x="444" y="416" class="t-tag">P17 → ESP G26 (RX)</text>
+<circle cx="422" cy="632" r="9.5" class="esp-pt"/>
+<text x="444" y="636" class="t-tag">Q27 → ESP G27 (TX)</text>
+<text x="70" y="64" text-anchor="middle" class="t-padsym">+</text>
+<text x="356" y="130" text-anchor="middle" class="t-padsym">−</text>
+<text x="590" y="70" class="t-eye">NETZE</text>
+<circle cx="597" cy="90" r="6.5" class="pad f-bus"/>
+<text x="612" y="94">BUS+ · rote Litze an A1</text>
+<circle cx="597" cy="112" r="6.5" class="pad f-gnd"/>
+<text x="612" y="116">GND = BUS− · schwarze Litze an N4</text>
+<circle cx="597" cy="134" r="6.5" class="pad f-vbuf"/>
+<text x="612" y="138">18 V Puffer</text>
+<circle cx="597" cy="156" r="6.5" class="pad f-v33"/>
+<text x="612" y="160">3,3 V</text>
+<circle cx="597" cy="178" r="6.5" class="pad f-sig"/>
+<text x="612" y="182">Signale (Teiler, RX, TX, Basis)</text>
+<circle cx="597" cy="200" r="6.5" class="pad f-int"/>
+<text x="612" y="204">intern Versorgung (D1 → U1 → R1)</text>
+<text x="590" y="244" class="t-eye">VERBINDUNGEN (UNTERSEITE)</text>
+<line x1="590" y1="264" x2="620" y2="264" class="br s-gnd"/>
+<text x="630" y="268">Lötbrücke zum Nachbarloch</text>
+<line x1="590" y1="288" x2="620" y2="288" class="wire-case"/>
+<line x1="590" y1="288" x2="620" y2="288" class="wr s-gnd"/>
+<text x="630" y="292">isolierter Draht</text>
+<circle cx="605" cy="312" r="4.5" class="f-gnd"/>
+<text x="630" y="316">Abzweig: hier verlöten</text>
+<circle cx="605" cy="335" r="8" class="esp-pt"/>
+<text x="630" y="340">Draht nach oben zum ESP32</text>
+<text x="590" y="376" class="t-eye">BEREICHE</text>
+<text x="590" y="398" class="t-s" style="fill:var(--fg)">Reihe 1–4: Versorgung aus dem Bus</text>
+<text x="590" y="418" class="t-s" style="fill:var(--fg)">Spalten A–K: ESP32 aufgeklebt</text>
+<text x="590" y="438" class="t-s" style="fill:var(--fg)">darunter nur Drähte, keine Bauteile</text>
+<text x="590" y="458" class="t-s" style="fill:var(--fg)">M7–P10: Komparator LM393</text>
+<text x="590" y="478" class="t-s" style="fill:var(--fg)">M12–O21: Teiler und Schwelle</text>
+<text x="590" y="498" class="t-s" style="fill:var(--fg)">O23–Q27: Sendestufe</text>
+</svg>
+    </div>
+    <figcaption>Das ESP32-Board wird zuletzt mit doppelseitigem Schaumklebeband auf die Spalten A–K geklebt. Kürze vorher seine Stiftleisten auf etwa 2 mm. Zieh zuerst alle Drähte auf der Unterseite, auch die unter dem ESP-Bereich. Die vier orange umrandeten Punkte Q6, Q11, P17 und Q27 verbindest du oben mit kurzem Draht mit den Pin-Stummeln 3V3, GND, G26 und G27 am Board. Die Pinfolge des LM317L ist je nach Hersteller verschieden, prüf sie im Datenblatt und biege die Beine notfalls passend.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="parts">
+      <thead><tr><th>Bauteil</th><th>Wert</th><th>Löcher</th></tr></thead>
+      <tbody>
+        <tr><td>Bus-Anschluss</td><td>rote / schwarze Litze</td><td>A1 = BUS+ · N4 = BUS−</td></tr>
+        <tr><td>D1</td><td>1N4007</td><td>B1 Anode – F1 Kathode (Ring)</td></tr>
+        <tr><td>U1</td><td>LM317L (TO-92)</td><td>G1 IN · H1 OUT · I1 ADJ</td></tr>
+        <tr><td>R1</td><td>47,5 Ω, stehend</td><td>H2 – I2</td></tr>
+        <tr><td>Z1</td><td>18 V / 1,3 W</td><td>I3 Kathode (Ring) – M3</td></tr>
+        <tr><td>C1</td><td>1000 µF / 25 V, stehend, Ø 10 × max. 12,5 mm</td><td>C4 (+) – E4 (−)</td></tr>
+        <tr><td>C2</td><td>10 µF / 35 V</td><td>L1 (+) – L2 (−)</td></tr>
+        <tr><td>U2</td><td>R-78E3.3-0.5</td><td>M1 Vin · N1 GND · O1 Vout</td></tr>
+        <tr><td>C3</td><td>10 µF / 35 V</td><td>O2 (+) – O3 (−)</td></tr>
+        <tr><td>U3</td><td>LM393 (DIP-8, Kerbe oben)</td><td>M7 = Pin 1 … M10 = Pin 4 · P10 = Pin 5 … P7 = Pin 8</td></tr>
+        <tr><td>C5</td><td>100 nF</td><td>Q7 – Q9</td></tr>
+        <tr><td>Ra</td><td>100 kΩ</td><td>M12 – M16</td></tr>
+        <tr><td>Rb</td><td>4,7 kΩ</td><td>M17 – M21</td></tr>
+        <tr><td>Rc</td><td>10 kΩ</td><td>N16 – N20</td></tr>
+        <tr><td>Rd</td><td>100 kΩ</td><td>O16 – O20</td></tr>
+        <tr><td>C4</td><td>10 µF / 35 V</td><td>N21 (+) – O21 (−)</td></tr>
+        <tr><td>Rpu</td><td>10 kΩ</td><td>P12 – P16</td></tr>
+        <tr><td>R_TX</td><td>Wert nach Messung</td><td>Q17 – Q21</td></tr>
+        <tr><td>T1</td><td>BC337 (flache Seite nach links)</td><td>Q22 C · Q23 B · Q24 E</td></tr>
+        <tr><td>Rt</td><td>1 kΩ</td><td>P23 – P27</td></tr>
+        <tr><td>Rpd</td><td>10 kΩ</td><td>O23 – O27</td></tr>
+        <tr><td>ESP-Anschlüsse</td><td>kurze Drähte zum ESP32</td><td>Q6 3V3 · Q11 GND · P17 → G26 (RX) · Q27 → G27 (TX)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Lötbrücken: A1–B1 · F1–G1 · H1–H2 · I1–I2–I3 · I1–J1–K1–L1–M1 · O1–O2 · L2–M2–N2 · N1–N2–N3–N4 · M2–M3 · N3–O3 · Q6–Q7–P7 · P10–Q10–Q9 · Q10–Q11 · M16–M17 · M16–N16 · N20–O20 · N20–N21 · P16–P17 · Q21–Q22 · O23–P23–Q23 · P27–Q27. LM393 Pin 7 (P8) bleibt frei.</p>
+  <p class="note">Bauhöhe im 15-mm-Fach: Das aufgeklebte ESP32 kommt mit Platine auf etwa 8 mm. C1 stehend (Ø 10 × 12,5 mm) plus Platine kommt auf etwa 14 mm, das wird knapp, passt aber. Knips die Beinchen auf der Unterseite kurz ab und kleb eine Isolierfolie unter die Platine.</p>
+
+  <h3 style="font-family:var(--f-display);font-weight:600;font-size:21px;margin:8px 0 0">Für die Versorgung noch zu bestellen</h3>
+  <div class="table-wrap">
+    <table class="parts">
+      <thead><tr><th>Teil</th><th>Suchbegriff bei Reichelt</th><th>Menge</th></tr></thead>
+      <tbody>
+        <tr><td>Konstantstromquelle</td><td>LM317L im TO-92-Gehäuse</td><td>2</td></tr>
+        <tr><td>Z-Diode 18 V, 1,3 W</td><td>BZX85C18 bzw. Z-Diode 1,3 W 18 V</td><td>2</td></tr>
+        <tr><td>Elko 1000 µF / 25 V, radial, Ø max. 10 mm</td><td>Elko 1000 µF 25 V radial</td><td>2</td></tr>
+        <tr><td>Schaltregler 3,3 V, 0,5 A</td><td>Recom R-78E3.3-0.5</td><td>1</td></tr>
+        <tr><td>Elko 10 µF / 35 V</td><td>Elko 10 µF 35 V radial</td><td>4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Bestell die Versorgungsteile erst nach dem Test in Phase 1. Den Messteiler 100 kΩ / 10 kΩ an GPIO34 brauchen wir nur für die Messung, auf der fertigen Platine sitzt er nicht.</p>
+</section>
+
+<!-- 4 · Ablauf -->
+<section>
+  <h2><small>Im Betrieb</small>Was auf dem Bus passiert</h2>
+  <div class="flows">
+    <div class="flow">
+      <h3>Tür öffnen</h3>
+      <ol>
+        <li>Du tippst auf „Haustür öffnen“: im Dashboard, in der Push oder per Siri.</li>
+        <li>Home Assistant drückt den Button im ESP über die ESPHome-API.</li>
+        <li>Das ESP sendet das Türöffner-Telegramm dreimal auf den Bus, 250 ms später das „Loslassen“.</li>
+        <li>Die Außenstation erkennt ihre Adresse und schaltet den Türöffner. Die Tür summt.</li>
+      </ol>
+      <div class="telegram">
+        <div class="bytes" aria-label="Telegramm A8 96 A0 6F A4 FD A3">
+          <div class="byte"><b>A8</b><span>Start</span></div>
+          <div class="byte pay"><b>96</b><span>Öffnen</span></div>
+          <div class="byte pay"><b>A0</b><span>Adr. 20</span></div>
+          <div class="byte pay"><b>6F</b><span>·</span></div>
+          <div class="byte pay"><b>A4</b><span>drücken</span></div>
+          <div class="byte"><b>FD</b><span>XOR</span></div>
+          <div class="byte"><b>A3</b><span>Ende</span></div>
+        </div>
+        <p class="note">Beispiel aus bekannten Mitschnitten anderer Anlagen. Die Bytes deiner Anlage ermitteln wir in Phase 1 durch Mitlesen.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <h3>Es klingelt</h3>
+      <ol>
+        <li>Ein Besucher drückt an der Haustür deine Klingel.</li>
+        <li>Die Außenstation sendet ein Ruf-Telegramm an die Adresse deiner Sprint (bekanntes Muster <code>91 aa 60 08</code>).</li>
+        <li>Die Sprint klingelt wie bisher. Das ESP liest das Telegramm mit.</li>
+        <li>Home Assistant schickt dir eine Push mit dem Knopf „Tür öffnen“, abgesichert mit Face ID.</li>
+      </ol>
+      <p class="note">Den Etagenruf an der Wohnungstür und die Tasten 0–3 sehen wir ebenfalls auf dem Bus, sobald wir ihre Telegramme kennen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Stand -->
+<section>
+  <h2><small>Stand</small>Was erledigt ist, was noch kommt</h2>
+  <ul class="status">
+    <li><span class="pill ok">erledigt</span><span>Bus gemessen: 28 V DC, rot = +, schwarz = −</span></li>
+    <li><span class="pill ok">erledigt</span><span>6 Wohnungen: zusätzliche ~25 mA sind für das Netzteil unkritisch</span></li>
+    <li><span class="pill ok">erledigt</span><span>Teile für Messung und Sendestufe bei Reichelt bestellt</span></li>
+    <li><span class="pill open">Phase 1</span><span>Pulstiefe mit dem ESP32 als Mini-Oszi messen</span></li>
+    <li><span class="pill open">Phase 1</span><span>Telegramme mitschneiden: P1, Klingel, Etagenruf, Tasten</span></li>
+    <li><span class="pill open">Phase 1</span><span>Versorgung aus dem Bus testen: Pulse mit und ohne Last vergleichen</span></li>
+    <li><span class="pill open">Phase 2</span><span>R_TX festlegen, Sendestufe aufbauen, Türöffner testen</span></li>
+    <li><span class="pill open">Phase 2</span><span>Versorgungsteile bestellen (LM317L, Z-Diode 18 V, Elkos, R-78E3.3)</span></li>
+    <li><span class="pill open">Phase 2</span><span>Modul auf Lochraster bauen und ins Fach (4,5 × 7 × 1,5 cm) setzen</span></li>
+  </ul>
+</section>
+
+</div>
+
+</body>
+</html>
