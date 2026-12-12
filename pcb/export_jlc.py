@@ -18,7 +18,7 @@ LCSC = {
     "D1": ("M7 1000V 1A", "C95872"),
     "U1": ("LM317DCYR", "C3014305"),
     "R1": ("30R 5% 1206", "C25373"),
-    "Z1": ("1SMA4746A 18V 1W", "C382821"),
+    "Z1": ("1SMB5931BT3G 18V 3W SMB", "C146740"),
     "C1": ("470uF 35V 10x10.2", "C3350"),
     "C2": ("470uF 35V 10x10.2", "C3350"),
     "R10": ("270R 1W 2512", "C25477"),
@@ -50,6 +50,17 @@ LCSC = {
     "JL": ("Ckmtw B-2100S15P-A110 1x15 2.54 straight", "C124373"),
     "JR": ("Ckmtw B-2100S15P-A110 1x15 2.54 straight", "C124373"),
     "J1": ("Screw terminal 2P 3.5mm KF350-3.5-2P", "C474892"),
+    # v2 (2026-12-12, JLC part search: stock/library type checked then): current switch + VBUF sense
+    "R17": ("15R 1% 0603", "C22810"),
+    "Q2": ("AO3400A", "C20917"),
+    "R18": ("1M 1% 0603", "C22935"),
+    "R19": ("470k 1% 0603", "C23178"),
+    "R20": ("330k 1% 0603", "C23137"),
+    "Q3": ("2N7002", "C8545"),
+    "R21": ("100k 1% 0603", "C25803"),
+    "R22": ("470k 1% 0603", "C23178"),
+    "R23": ("33k 1% 0603", "C4216"),
+    "C11": ("100nF 50V 0603", "C14663"),
 }
 
 def run(*args):
@@ -75,13 +86,37 @@ expected = {
     "C10": ("100nF", {"1": "TX_AC", "2": "BASE"}),
     "C1": ("470uF 35V", {"1": "VBUF", "2": "GND"}),
     "C2": ("470uF 35V", {"1": "VBUF", "2": "GND"}),
+    # v2
+    "R1": ("30R", {"1": "LMOUT", "2": "MID"}),
+    "R17": ("15R", {"1": "MID", "2": "VBUF"}),
+    "Z1": ("18V 3W", {"1": "VBUF", "2": "GND"}),
+    "Q2": ("AO3400A", {"1": "SWG", "2": "VBUF", "3": "MID"}),
+    "R18": ("1M", {"1": "BUS+", "2": "SWG"}),
+    "R19": ("470k", {"1": "SWG", "2": "VBUF"}),
+    "R20": ("330k", {"1": "SWG", "2": "SWD"}),
+    "Q3": ("2N7002", {"1": "ISET", "2": "GND", "3": "SWD"}),
+    "R21": ("100k", {"1": "ISET", "2": "GND"}),
+    "R22": ("470k", {"1": "VBUF", "2": "ADC"}),
+    "R23": ("33k", {"1": "ADC", "2": "GND"}),
+    "C11": ("100nF", {"1": "ADC", "2": "GND"}),
 }
 footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
 for ref, (value, pin_nets) in expected.items():
     fp = footprints.get(ref)
     if fp is None or fp.GetValue() != value or {p.GetNumber(): p.GetNetname() for p in fp.Pads()} != pin_nets:
         sys.exit(f"Stale or mismatched board at {ref}; run gen_pcb.py first")
+jr = {p.GetNumber(): p.GetNetname() for p in footprints["JR"].Pads()}
+if jr.get("8") != "ISET" or jr.get("12") != "ADC":
+    sys.exit("JR8 (GPIO25) / JR12 (GPIO34) not ISET/ADC; run gen_pcb.py first")
+texts = [d.GetText() for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]
+if "Sprint SCS v2" not in texts:
+    sys.exit("Silkscreen revision is not v2; export aborted")
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+sys.path.insert(0, HERE)
+from via_check import via_pad_conflicts
+conf = via_pad_conflicts(board)
+if conf:
+    sys.exit("Via ueberlappt Pad:\n" + "\n".join(conf))
 board.Save(PCB)
 with tempfile.TemporaryDirectory(prefix="drc-", dir=HERE) as tmp:
     report = os.path.join(tmp, "drc.json")
@@ -113,8 +148,7 @@ pos = os.path.join(OUT, "pos-raw.csv")
 run("pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "front", "--exclude-dnp", "-o", pos, PCB)
 rows = list(csv.DictReader(open(pos, encoding="utf-8")))
 
-# HISTORICALLY VERIFIED 2026-11-18 against the previous JLC/EasyEDA parts.
-# U2/L1/JL/JR replacements still need check_rotation.py; ROT_FIX intentionally unchanged.
+# Verified with check_rotation.py against the JLC/EasyEDA footprints (2026-11-18, v2 parts 2026-12-12).
 # (pad geometry fit, pcb/check_rotation.py): SOT-223 +180, TSOT-23-6 +270, SOT-23 +180, SOIC-8 +270,
 # CP_Elec_10x10 0 (plus = pad 1 on both), D_SMA 0 (cathode = pad 1 on both), 1x15 header +270, KF350 0.
 ROT_FIX = [("SOT-223", 180), ("TSOT-23", 270), ("SOT-23", 180), ("SOIC-", 270), ("CP_Elec_10x10", 0),

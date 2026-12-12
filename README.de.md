@@ -2,19 +2,21 @@
 
 # Sprint SCS
 
-Ein ESP32-Modul für die **BTicino Sprint am SCS-Zweidrahtbus**, angeschlossen an deren zwei BUS-Klemmen. Es misst und entschlüsselt den Datenverkehr und bietet einen experimentellen Türöffner über ESPHome und Home Assistant. Die fertige Platine versorgt sich aus dem Bus; der frühere Aufbau zum reinen Mitlesen verwendet eine potentialfreie USB-Versorgung. Dieses Repository enthält Firmware, Messdaten, Platinenquellen und bebilderte Bauanleitungen.
+Ein ESP32-Modul für die **BTicino Sprint am SCS-Zweidrahtbus**, angeschlossen an deren zwei BUS-Klemmen. Es misst und entschlüsselt den Datenverkehr und bietet einen Türöffner über ESPHome und Home Assistant. Die fertige Platine versorgt sich aus dem Bus; der frühere Aufbau zum reinen Mitlesen verwendet eine potentialfreie USB-Versorgung. Dieses Repository enthält Firmware, Messdaten, Platinenquellen und bebilderte Bauanleitungen.
 
 ![Sprint-SCS-Platine ohne aufgesetzten ESP32](pcb/render/3d-iso.png)
 
-*Render aus dem mitgelieferten Hardwarestand; vor einer Bestellung die [Hinweise zum Platinenstand](docs/pcb.de.md) lesen.*
+*Render der Platine v2 (Siebdruck „Sprint SCS v2“). Siehe die [Platinenhinweise](docs/pcb.de.md).*
 
-> **Stand: 12. Dezember 2026.** Phase 1 (Messen und Mitlesen) ist an der Testanlage abgeschlossen. Phase 2 (Senden) läuft. Die Firmware sendet bisher nur den Öffnen-Befehl; ein eigenes Loslassen nach fünf Sekunden fehlt noch. Die Platine hat außerdem ein bekanntes Problem mit Durchkontaktierungen in Lötpads. Dies ist ein Versuchsaufbau ohne abgeschlossene Serienfreigabe.
+> **Stand: 12. Dezember 2026.** Phase 1 (Messen und Mitlesen) ist an der Testanlage abgeschlossen. Phase 2 ist am Bus bestätigt (12. Dezember 2026): Telegramme werden empfangen, der Türöffner-Button öffnet die Tür, Klingeln wird erkannt, und die Versorgung nur aus dem Bus lief eine Stunde ohne Neustart. Die Firmware sendet das Loslassen (`96 A1 6F A0`) fünf Sekunden nach dem Öffnen-Befehl selbst. Platine v2 ist die empfohlene Fassung: keine Vias in SMD-Pads, DRC 0 Fehler, Via-Prüfung 0 Treffer, Drehungsprüfung OK, Simulation OK.
+>
+> Hinweis: Die v2-Neuerungen Stromumschaltung (GPIO25) und Pufferspannungsmessung (GPIO34) sind simuliert, aber noch nicht am Bus gemessen und in der Firmware noch nicht aktiv.
 
 ## Funktionen
 
 - ADC-Sniffer zum reinen Mitlesen: Busspannung, Pulstiefe und -breite, Telegramme, Prüfsummen und Rohdaten.
 - ESPHome-Anbindung an Home Assistant, verschlüsselte API, Weboberfläche mit Anmeldung und Updates über WLAN mit lokalen Zugangsdaten.
-- Experimenteller Türöffner mit dauerhaft gespeichertem Schalter **„Senden freigegeben“**.
+- Türöffner mit automatischem Loslassen nach fünf Sekunden (weiterer Druck wird währenddessen ignoriert) und dauerhaft gespeichertem Schalter **„Senden freigegeben“**.
 - Phase 2 zeigt empfangene Telegramme über die externe Komponente, WLAN-Signal, interne ESP-Temperatur und Laufzeit.
 - Gemessene Muster für Haustür- und Etagenruf als Grundlage eigener Home-Assistant-Automationen. Diese Automationen sind nicht enthalten.
 - KiCad-Projekt, Platinengenerator, Fertigungsdateien, Ansichten und Decoder-Tests für den PC.
@@ -36,9 +38,10 @@ ESP32 ── WLAN / ESPHome-API ── Home Assistant
 
 | Anschluss | Aufgabe |
 |---|---|
-| GPIO34 / ADC1 | Nur analoge Messung in Phase 1, über den Spannungsteiler |
+| GPIO34 / ADC1 | Analoge Messung in Phase 1 über den Spannungsteiler; auf Platine v2 (D34) stattdessen der Teiler für die Pufferspannung (in der Firmware noch nicht konfiguriert) |
 | GPIO26 | Phase 2 RX vom LM393; Ruhe HIGH, Puls LOW |
 | GPIO27 | Phase 2 TX; HIGH treibt über die Kopplung einen Puls |
+| GPIO25 | Nur Platine v2: Umschalter für den Speisestrom (LOW / hochohmig = voll ≈ 41,6 mA, HIGH = sparsam ≈ 27,8 mA); in der Firmware noch nicht konfiguriert |
 | 3V3, GND | Platinenversorgung; GND ist mit BUS− verbunden |
 | VIN | Bei Versorgung über 3V3 frei lassen |
 
@@ -66,7 +69,7 @@ A8 96 A1 6F A4 FC A3
 | Ereignis | Vier Nutzbytes | XOR | Beobachtung |
 |---|---|---|---|
 | P1 / Türöffner | `96 A1 6F A4` | `FC` | Außenstation 21 öffnen |
-| Etwa 5 s später | `96 A1 6F A0` | `F8` | Automatisches Loslassen; Absender unbekannt |
+| Etwa 5 s später | `96 A1 6F A0` | `F8` | Loslassen; in der Aufzeichnung Absender unbekannt, die Firmware sendet es jetzt selbst |
 | Haustürruf, erstes Telegramm | `B0 A1 6F 08` | `76` | Danach Ruf an die Wohnung |
 | Ruf an Wohnung 02 | `91 02 60 08` | `FB` | Grundlage für Klingel-Automation |
 | Während / nach dem Ruf | `B2 A1 6F 08` | `74` | Status der Außenstation |
@@ -78,9 +81,9 @@ P2–P5 wurden nicht näher untersucht. Herkunft und Grenzen der Aufzeichnungen 
 
 ## Schnellstart
 
-1. **Vor der Bestellung den Platinenstand prüfen.** Die [Fertigungshinweise](docs/pcb.de.md) lesen: Die Dateien enthalten die Ersatzteile, für diese Veröffentlichung erfolgte aber keine neue Prüfung von Leiterbahnabständen, Drehungen oder Fertigungsdaten. Vor einer neuen Fertigung das Via-in-Pad-Problem beheben; die Dateien dienen als Referenz.
+1. **Platine v2 bestellen.** Die [Fertigungshinweise](docs/pcb.de.md) lesen: v2 besteht die KiCad-DRC (0 Fehler), die Drehungsprüfung und die Via-Prüfung. Vor der Bestellung die Leistung von Z1 (siehe Hinweise) und die Herstellervorschau prüfen.
 2. **Bestücken und ESP32 aufsetzen.** Kleine Bauteile um U2 auf genügend Lot prüfen. Auf der Platine sitzen **männliche Stiftleisten**: Die offenen Lötaugen des ESP32 werden darübergeschoben und verlötet. Buchsenleisten würden etwa 8,5 mm zusätzliche Höhe ergeben, insgesamt rund 17 mm bei nur 15 mm tiefem Fach. Vor dem Einschalten Polung, Pinbeschriftung und Abstände prüfen.
-3. **Zugangsdaten vorbereiten und ohne Bus flashen.** [firmware/secrets.yaml.example](firmware/secrets.yaml.example) nach `firmware/secrets.yaml` kopieren und alle Platzhalter ersetzen. Für ADC-Messungen [scs-sniffer.yaml](firmware/scs-sniffer.yaml), für die Komparator-/Sendeplatine [sprint-scs.yaml](firmware/sprint-scs.yaml) verwenden. Beide nutzen ESP-IDF. Als funktionierend dokumentiert ist ESPHome 2026.10.2. Befehle und Unterschiede der Verdrahtung stehen in der [Firmware-Anleitung](firmware/ANLEITUNG.md).
+3. **Zugangsdaten vorbereiten und ohne Bus flashen.** [firmware/secrets.yaml.example](firmware/secrets.yaml.example) nach `firmware/secrets.yaml` kopieren und alle Platzhalter ersetzen. Für ADC-Messungen [scs-sniffer.yaml](firmware/scs-sniffer.yaml), für die Komparator-/Sendeplatine [sprint-scs.yaml](firmware/sprint-scs.yaml) verwenden. Beide nutzen ESP-IDF. Getestet ist ESPHome 2026.11.3. Befehle und Unterschiede der Verdrahtung stehen in der [Firmware-Anleitung](firmware/ANLEITUNG.md).
 4. **WLAN und Home Assistant einrichten.** Mit dem geschützten Hotspot `SCS-Sniffer` oder `Sprint-SCS` verbinden, eigenes WLAN eintragen und das erkannte ESPHome-Gerät mit dem API-Schlüssel hinzufügen. Phase 2 unterstützt zusätzlich Improv über USB. Web-Anmeldung und Update-Passwort privat halten.
 5. **Zuerst nur mitlesen.** In Phase 2 ist Senden derzeit standardmäßig erlaubt. Vor Tests **„Senden freigegeben“ ausschalten** und den Zustand nach dem Start prüfen. Erst nach Prüfung der eigenen Adressen und Signalqualität den Türöffner testen. Der Schalter sperrt die Software; er trennt die Hardware nicht.
 
@@ -91,16 +94,17 @@ Bebilderte deutsche Anleitungen: [Phase 1](anleitung-phase1.html), [Lochraster m
 | Bereich | Stand / nächster Schritt |
 |---|---|
 | Phase 1 | Messungen und reines Mitlesen an der Testanlage abgeschlossen |
-| Phase 2 | Firmware geflasht, Start geprüft und Einbindung in Home Assistant dokumentiert; Sendestrom und Einfluss auf den Bus noch messen |
-| Offener Punkt #11: nächste Platine („v2“) | Alle Vias von SMD-Pads fernhalten, automatische Überlappungsprüfung mit Abbruch ergänzen, DRC ausführen, Siebdruck und Fertigungsdaten erneuern |
-| Offener Punkt #12: Loslassen | `96 A1 6F A0` automatisch 5 s nach `96 A1 6F A4` senden; die aktuelle YAML sendet nur A4 |
-| Weitere Arbeit | Busimpedanz / 270-Ω-Sendewiderstand, Pulstiefe unter Last, Wärmeverhalten und Klingel-Automationen prüfen |
+| Phase 2 | Am Bus mit Platine v1 bestätigt (12. Dezember 2026): Telegrammempfang, Türöffnen, Klingelerkennung, eine Stunde Versorgung nur aus dem Bus ohne Neustart |
+| Offener Punkt #11: Platine v2 | In den Dateien erledigt: keine Vias in SMD-Pads, Generator sperrt Via-Positionen an allen Pads, `via_check.py` bricht bei Überlappung ab (v1: 13 Treffer, v2: 0), DRC fehlerfrei, Siebdruck und Fertigungsdaten erneuert. Empfohlene Fassung |
+| Offener Punkt #12: Loslassen | Erledigt: Die Firmware sendet `96 A1 6F A0` fünf Sekunden nach `96 A1 6F A4` (Skript `tuer_oeffnen`, Modus `single`) |
+| Speisestrom und Pufferspannung (v2) | Hardware vorhanden (Schalter an GPIO25, Teiler an GPIO34), simuliert; Firmware-Konfiguration offen. Geplant: nach WLAN-Verbindung sparsam, unter etwa 16 V Pufferspannung zurück auf voll |
+| Weitere Arbeit | Busimpedanz / 270-Ω-Sendewiderstand, Pulstiefe unter Last, Wärmeverhalten (Z-Diode, Regler) und Klingel-Automationen prüfen |
 
 Die Nummern stammen aus der Aufgabenliste des Ursprungsprojekts und bezeichnen keine bereits angelegten Issues dieses öffentlichen Repositories.
 
 ## Erfahrungen und Fehlersuche
 
-Die [Fehlersuche](docs/debugging.de.md) enthält alle dokumentierten Erkenntnisse: Lotverlust durch Vias, CPL-Drehungen und Bauteilmittelpunkte, Stiftleistenersatz **C2932704 → C124373**, niedrige Bauhöhe mit Stiftleisten, interne Temperatur, fehlendes Loslassen nach fünf Sekunden, ADC-Abgleich und Datenlücken, Windows-Buildpfade, Versorgungspuffer und Fallen beider Router.
+Die [Fehlersuche](docs/debugging.de.md) enthält alle dokumentierten Erkenntnisse: Lotverlust durch Vias, CPL-Drehungen und Bauteilmittelpunkte, Stiftleistenersatz **C2932704 → C124373**, niedrige Bauhöhe mit Stiftleisten, interne Temperatur, das Loslassen nach fünf Sekunden, ADC-Abgleich und Datenlücken, Windows-Buildpfade, Versorgungspuffer und Fallen beider Router.
 
 Im Gehäuse wurden intern etwa **61–68 °C** angezeigt. Die Ausgangsnotizen schätzen 20–30 K Unterschied zur Umgebung; das ist weder eine kalibrierte Umgebungsmessung noch ein Nachweis sicherer Bauteiltemperaturen. Regler und Z-Diode getrennt auf Erwärmung prüfen.
 
@@ -121,4 +125,4 @@ Eingriffe in die Sprechanlage erfolgen auf eigene Gefahr und nur mit Erlaubnis f
 
 Danke an [r0bb10/ESPHome-SCS-Bridge](https://github.com/r0bb10/ESPHome-SCS-Bridge) für die Untersuchung des SCS-Protokolls und die externe Komponente für Phase 2, [krahabb/esphome](https://github.com/krahabb/esphome/wiki/scs_bridge) für frühere SCS-Bridge-Arbeit und [Mat931/esp32-doorbell-bus-interface](https://github.com/Mat931/esp32-doorbell-bus-interface) für Schaltungsideen an einem anderen Bus. ESPHome und KiCad ermöglichen Firmware und Platinenentwurf. Genaue Abgrenzung und offene Rechtefragen stehen in den [Drittanbieter-Hinweisen](THIRD_PARTY.md).
 
-Eigene Software, Firmware und Dokumentation: [MIT](LICENSE). Eigener Hardwareentwurf und Fertigungsdateien: [CERN-OHL-P-2.0](pcb/LICENSE). Die Python-Werkzeuge in `pcb/` bleiben MIT-Software. Für Fremdmaterial gelten dessen eigene Bedingungen. **Die Lizenz der externen Sendekomponente am festgelegten Stand und die Weitergaberechte des aus EasyEDA abgeleiteten Klemmen-Footprints sind noch ungeklärt**; dieses Repository vergibt dafür keine MIT-/CERN-Rechte.
+Eigene Software, Firmware und Dokumentation: [MIT](LICENSE). Eigener Hardwareentwurf und Fertigungsdateien: [CERN-OHL-P-2.0](pcb/LICENSE). Die Python-Werkzeuge in `pcb/` bleiben MIT-Software. Für Fremdmaterial gelten dessen eigene Bedingungen. Der Klemmen-Footprint ist jetzt nach Herstellerdatenblatt selbst gezeichnet. **Die Lizenz der externen Sendekomponente am festgelegten Stand ist noch ungeklärt**; dieses Repository vergibt dafür keine MIT-/CERN-Rechte.

@@ -9,7 +9,7 @@
 | `scs-sniffer.yaml` | Klassisches ESP32, Spannungsteiler an GPIO34, potentialfreie USB-Versorgung | Phase 1: messen und mitlesen, sendet nichts |
 | `sprint-scs.yaml` | SCS-Platine mit LM393 an GPIO26 und Sendestufe an GPIO27 | Phase 2: Mitlesen und experimenteller Türöffner |
 
-GPIO34 ist kein Ersatz für den Komparatoreingang GPIO26. Die fertige Platine hat nicht automatisch den separaten ADC-Messanschluss. Beide Konfigurationen verwenden ESP-IDF und ein klassisches ESP32. Als erfolgreich gebaut und geflasht ist ESPHome **2026.10.2** dokumentiert; diese Veröffentlichung führt keinen neuen ESPHome-Build oder Hardwaretest durch.
+GPIO34 ist kein Ersatz für den Komparatoreingang GPIO26. Die fertige Platine hat nicht automatisch den separaten ADC-Messanschluss. Beide Konfigurationen verwenden ESP-IDF und ein klassisches ESP32. Gebaut, per OTA geflasht und am Bus getestet mit ESPHome **2026.11.3**.
 
 Phase 1 nutzt die beiliegende eigene Komponente `components/scs_sniffer/`. Phase 2 lädt `scs_bticino` aus dem externen Repository am in der YAML festgelegten Commit. Dessen Verfügbarkeit und Lizenz an diesem Stand sind hier nicht abschließend geprüft; siehe [Drittanbieter-Hinweise](../THIRD_PARTY.md).
 
@@ -92,7 +92,7 @@ Ein früher vorgeschlagener Zusatzlasttest mit zwei 1-kΩ-Widerständen in Reihe
 
 Mit ausgeschalteter Sendefreigabe zuerst Busruhe, Empfang und eigene Adressen prüfen. Der Empfangssensor „Telegram“ wird von der externen Komponente bereitgestellt. Als Beispiel aus der Testanlage steht `91.02.60.08` für den Ruf an Wohnung 02; eine eigene Klingel-Automation muss Format, Entität und Dreifachwiederholung berücksichtigen.
 
-Der Button **„Türöffner“** sendet in dieser Vorlage `96 A1 6F A4` für Außenstation 21, als Beispiel aus der Testanlage. Vor Tests für die eigene Anlage prüfen. Ein eigenes `96 A1 6F A0` nach fünf Sekunden ist **noch nicht implementiert**. Die Messung an der Testanlage zeigte ein fremdes A0; dessen Absender ist unbekannt. Erst nach elektrischer Prüfung einzelne Sendungen versuchen, ohne die Nutzung der gemeinsamen Anlage zu stören.
+Der Button **„Türöffner“** sendet in dieser Vorlage `96 A1 6F A4` für Außenstation 21, als Beispiel aus der Testanlage. Vor Tests für die eigene Anlage prüfen. Fünf Sekunden später sendet die Firmware selbst `96 A1 6F A0` (Loslassen); ein weiterer Druck in dieser Zeit wird ignoriert. Öffnen und Loslassen sind an der Testanlage bestätigt.
 
 Bei fehlenden Pulsen, falschem XOR, ADC-Lücken, Neustarts oder hoher Temperatur die [Fehlersuche](../docs/debugging.de.md) verwenden. Fehler-/Überlauftelegramme sind ungültig. Die PC-Tests prüfen den Decoder, nicht die angeschlossene Anlage:
 

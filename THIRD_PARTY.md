@@ -12,9 +12,9 @@ The local `scs_sniffer` files carry no third-party copyright or licence headers 
 
 The board embeds standard KiCad footprints. [KiCad's library licence](https://raw.githubusercontent.com/KiCad/kicad-footprints/master/LICENSE.md) is CC-BY-SA-4.0 with a design exception. The exception permits different licensing for designs and generated files using library data; it does not apply to a redistributed library collection. Standard KiCad footprints are not supplied as a separate library here. Preserve embedded source descriptions and do not infer that this project's hardware licence covers the upstream library itself.
 
-## Local terminal footprint — unresolved
+## Local terminal footprint
 
-`pcb/lib/Sprint.pretty/KF350-3.5-2P.kicad_mod` identifies geometry derived from a JLC/EasyEDA footprint for LCSC part **C474892**, `CONN-TH_P3.50_KF350-3.5-2P`. The geometry is also embedded in the board and represented in fabrication/renders. No licence or redistribution permission for that source footprint was supplied or verified. The CERN grant does not settle those rights. Clarify permission or independently redraw it from authorised mechanical data before public release; replacing just the standalone file would not remove its embedded copies.
+`pcb/lib/Sprint.pretty/KF350-3.5-2P.kicad_mod` is an original footprint drawn from the manufacturer's datasheet dimensions (pitch 3.5 mm, drill 1.1 mm, pad 2.2 mm) for LCSC part **C474892**. Its pads coincide with the JLC part's pads, which was verified by comparing pad positions only; no footprint geometry was copied from the JLC/EasyEDA library. It is covered by the hardware licence above. The board v2 sources and fabrication outputs embed this footprint.
 
 ## Other references and assets
 
@@ -28,4 +28,4 @@ No additional licence headers were found in the supplied software, Gerber/job fi
 
 ## Hinweise auf Deutsch
 
-Eigene Software und Dokumentation sind MIT-lizenziert, der eigene Hardwareentwurf CERN-OHL-P-2.0; Python-Werkzeuge bleiben auch unter `pcb/` MIT. Für KiCad-Footprints gilt die Bibliothekslizenz mit Entwurfsausnahme. Offen bleiben die Lizenz der externen Sendekomponente am festgelegten Commit und die Weitergaberechte der aus EasyEDA abgeleiteten Klemme einschließlich ihrer eingebetteten Kopien. Die mitgelieferten Quellen belegen außerdem nicht die gesamte Entstehungsgeschichte möglicher Schaltungsableitungen. Diese Fragen sind vor Veröffentlichung zu klären.
+Eigene Software und Dokumentation sind MIT-lizenziert, der eigene Hardwareentwurf CERN-OHL-P-2.0; Python-Werkzeuge bleiben auch unter `pcb/` MIT. Für KiCad-Footprints gilt die Bibliothekslizenz mit Entwurfsausnahme. Offen bleibt die Lizenz der externen Sendekomponente am festgelegten Commit. Der Klemmen-Footprint ist inzwischen nach Herstellerdatenblatt selbst gezeichnet. Die mitgelieferten Quellen belegen außerdem nicht die gesamte Entstehungsgeschichte möglicher Schaltungsableitungen. Diese Frage ist vor Veröffentlichung zu klären.

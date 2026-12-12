@@ -1,19 +1,17 @@
-# SCS Türöffner – Phase 2: Platine v4 (RX GPIO26, TX GPIO27)
+# SCS Türöffner – Phase 2: Platine v1/v2 (RX GPIO26, TX GPIO27)
 #
-# Hardware: Joy-IT NodeMCU ESP32 (WROOM-32) auf Platine sprint-scs v4.
+# Hardware: Joy-IT NodeMCU ESP32 (WROOM-32) auf Platine Sprint SCS (v1 bewährt, v2 empfohlen).
 #   RX: LM393 + 10k Pull-up -> GPIO26 (Ruhe HIGH, Puls LOW)
 #   TX: GPIO27 -> 330R -> 100nF -> BC817 (HIGH = Puls treiben, AC-gekoppelt)
 # Komponente: scs_bticino (github.com/r0bb10/ESPHome-SCS-Bridge), auf Commit festgenagelt.
 #
 # Beispiel aus der Testanlage (Messung 18.11.2026; siehe docs/telegrams.de.md):
-#   Türöffner Außenstation 21:  96 A1 6F A4  (Freigabe 96 A1 6F A0 kommt ~5 s später von selbst)
+#   Türöffner Außenstation 21:  96 A1 6F A4  (Firmware sendet 5 s später 96 A1 6F A0)
 #   Ruf an Wohnung 02:          91 02 60 08
 #   Etagenruf Wohnung 02:       B5 02 60 08
 #
 # Senden ist in dieser Vorlage standardmäßig FREIGEGEBEN. Schalter „Senden freigegeben“ = Not-Aus,
-# Zustand bleibt über Neustarts erhalten. Vor ersten Tests ausschalten.
-# Bekannte Einschränkung: Es wird nur A4 gesendet, kein eigenes A0 nach 5 s.
-# Siehe README.de.md und docs/debugging.de.md. Erste Tests nicht zur Stoßzeit.
+# Zustand bleibt über Neustarts erhalten. Vor ersten Tests ausschalten. Erste Tests nicht zur Stoßzeit.
 
 esphome:
   name: sprint-scs
@@ -47,7 +45,7 @@ wifi:
   ap:
     ssid: "Sprint-SCS"
     password: !secret ap_password
-  # Platine v4 speist aus dem Bus (~42 mA Stromquelle): Funk sparsam.
+  # Die Platine speist aus dem Bus (~42 mA Stromquelle): Funk sparsam.
   power_save_mode: light
 
 captive_portal:
@@ -74,6 +72,28 @@ switch:
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
 
+# task #12: nach 5 s selbst „Loslassen“ (96 A1 6F A0) senden, wie bei der Messung vom 18.11.;
+# mode single = kein zweites Öffnen, solange der Ablauf läuft.
+script:
+  - id: tuer_oeffnen
+    mode: single
+    then:
+      - logger.log:
+          format: "Tueroeffner: sende 96 A1 6F A4"
+          level: WARN
+      - scs_bticino.send:
+          id: scs
+          type: short
+          payload: [0x96, 0xA1, 0x6F, 0xA4]
+      - delay: 5s
+      - logger.log:
+          format: "Tueroeffner: sende 96 A1 6F A0 (Loslassen)"
+          level: WARN
+      - scs_bticino.send:
+          id: scs
+          type: short
+          payload: [0x96, 0xA1, 0x6F, 0xA0]
+
 button:
   - platform: template
     name: "Türöffner"
@@ -83,13 +103,15 @@ button:
           condition:
             switch.is_on: tx_enable
           then:
-            - logger.log:
-                format: "Tueroeffner: sende 96 A1 6F A4"
-                level: WARN
-            - scs_bticino.send:
-                id: scs
-                type: short
-                payload: [0x96, 0xA1, 0x6F, 0xA4]
+            - if:
+                condition:
+                  script.is_running: tuer_oeffnen
+                then:
+                  - logger.log:
+                      format: "Tueroeffner: laeuft bereits, zweiter Druck ignoriert"
+                      level: WARN
+                else:
+                  - script.execute: tuer_oeffnen
           else:
             - logger.log:
                 format: "Tueroeffner: Senden gesperrt (Schalter 'Senden freigegeben' aus)"

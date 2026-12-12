@@ -4,20 +4,20 @@
 
 Diese Hinweise trennen Messungen an der Testanlage, Berechnungen und offene Arbeit. Die Veröffentlichung der Dateien bedeutet keine neue Hardware-Abnahme.
 
-## Vias in SMD-Pads: offener Punkt #11
+## Vias in SMD-Pads: offener Punkt #11 (in v2 gelöst)
 
-Die Fertigung meldete Durchkontaktierungen in den Lötpads von R12, R13, R16 und weiteren kleinen Bauteilen um U2. Beim Löten floss Lot in die Löcher; an den Bauteilen blieb zu wenig zurück. Für diese Lieferung wurden keine kalten oder offenen Lötstellen gemeldet. Trotzdem ist das ein Entwurfsfehler.
+Die Fertigung meldete Durchkontaktierungen in den Lötpads von R12, R13, R16 und weiteren kleinen Bauteilen um U2. Beim Löten floss Lot in die Löcher; an den Bauteilen blieb zu wenig zurück. Für diese Lieferung wurden keine kalten oder offenen Lötstellen gemeldet. Trotzdem ist das ein Entwurfsfehler: Die Platine v1 mit diesem Fehler funktionierte am Bus (Phase 2 am 12. Dezember 2026 bestätigt).
 
 Der eigene A*-Platinenrouter wechselt die Lage überall dort, wo seine Karte `vblk` dies erlaubt. `blocked_map()` sperrt Kupfer fremder Netze, während Pads des gerade gerouteten Netzes gültige Endpunkte sind. So kann eine Durchkontaktierung mitten im eigenen Lötpad landen. Auch zusätzliche Masse-Vias brauchen diese Sperre.
 
-Für die nächste Platine, in der Aufgabenliste „v2“ genannt:
+Platine v2 (Siebdruck „Sprint SCS v2“) setzt die Korrektur um:
 
-1. Vias über **allen** SMD-Pads sperren, auch beim eigenen Netz. Der Via-Mittelpunkt braucht mindestens Via-Radius plus 0,1 mm Abstand vom Padrand.
-2. Dieselbe Regel auf Masse-Vias anwenden.
-3. Eine automatische Überlappungsprüfung ergänzen, die bei einem Treffer abbricht.
-4. KiCad-DRC ausführen, Siebdruckrevision ändern und sämtliche Fertigungsdateien neu erzeugen.
+1. Der Generator sperrt Via-Positionen an **allen** Pads, auch beim eigenen Netz. Ein Masse-Pad erhält einen kurzen Stich zu einer eigenen Via, verbunden über die Masseflächen beider Lagen.
+2. Dieselbe Regel gilt für Masse-Vias.
+3. Die neue Prüfung `pcb/via_check.py` bricht `gen_pcb.py` und `export_jlc.py` bei jeder Überlappung Via/SMD-Pad ab. v1 hatte 13 Treffer, v2 hat 0.
+4. KiCad-DRC (KiCad 10) meldet 0 Fehler und 0 unverbundene Pads; Siebdruckrevision und alle Fertigungsdateien wurden neu erzeugt.
 
-Gefüllte und gedeckelte Vias sind eine optionale besondere Fertigung, nicht die normale Lösung. R12/R13/R16 und die benachbarten 0603-Teile unter der Lupe prüfen und fehlendes Lot vor dem Einbau ergänzen. `gen_pcb.py` bleibt erhalten; der Routerfehler wurde in dieser Dokumentationsfassung **nicht** behoben. Eine bestandene elektrische Entwurfsprüfung beweist noch keine gute Lötbarkeit.
+Gefüllte und gedeckelte Vias sind für dieses Layout nicht nötig. Wer noch v1-Platinen hat: R12/R13/R16 und die benachbarten 0603-Teile unter der Lupe prüfen und fehlendes Lot ergänzen.
 
 ## CPL-Drehung und Teileersatz
 
@@ -36,29 +36,31 @@ KiCad-Winkel entsprechen nicht unbedingt den Winkeln beim Bestücker. Die histor
 
 Bei der 15-poligen Leiste liegt der Mittelpunkt **7 × 2,54 = 17,78 mm** von Pin 1 entfernt. Der Exporter korrigiert das zusätzlich zum Winkel. Eine Community-Datenbank lieferte für TSOT-23, SOT-23, Elko und Stiftleiste falsche Ergebnisse; der Elko wäre verpolt gewesen. Die tatsächliche Bestückungsvorschau auf Polung prüfen.
 
-Mit USB oben zeigte die historische Vorschau U1-Kühlfahne rechts, Q1-Einzelpin rechts, D1-/Z1-Kathodenmarke links, D2-Marke unten, C1/C2 Plus unten und J1-Kabeleinführung zur Oberkante. U2-/U3-Pin-1-Punkte müssen zur jeweiligen Platinenansicht passen. Diese alte Vorschau ist keine Freigabe für Ersatzteile.
+Mit USB oben zeigte die historische Vorschau U1-Kühlfahne rechts, Q1-Einzelpin rechts, D1-/Z1-Kathodenmarke links, D2-Marke unten, C1/C2 Plus unten und J1-Kabeleinführung zur Oberkante. U2-/U3-Pin-1-Punkte müssen zur jeweiligen Platinenansicht passen. Diese alte Vorschau ist keine Freigabe der Teile; mit der aktuellen Herstellervorschau vergleichen.
 
-Die nicht verfügbare Stiftleiste **C2932704** wurde durch **C124373** (Ckmtw B-2100S15P-A110) ersetzt. U2 wechselte von AP63203WU-7 / C780769 auf **TPS54202DDCR / C191884**, dazu **15 µH / C167837** und **100 kΩ / 22 kΩ** als Rückkopplungsteiler. Ein gleicher Footprintname beweist weder passende Pins noch Drehung. Die alte Prüfung enthält die früheren Teile; `check_rotation.py` für die Ersatzteile erneut ausführen und die Vorschau prüfen. Die Lieferbarkeit wurde für diese Fassung nicht neu geprüft.
+Die nicht verfügbare Stiftleiste **C2932704** wurde durch **C124373** (Ckmtw B-2100S15P-A110) ersetzt. U2 wechselte von AP63203WU-7 / C780769 auf **TPS54202DDCR / C191884**, dazu **15 µH / C167837** und **100 kΩ / 22 kΩ** als Rückkopplungsteiler. `check_rotation.py` wurde für v2 erneut ausgeführt und meldet alle Typen OK, auch für die neuen Q2, Q3, Z1 (SMB) und die KF350-Klemme. Vorschau vor der Bestellung prüfen. Die Lieferbarkeit wurde für diese Fassung nicht neu geprüft.
 
 ## Warum Stiftleisten statt Buchsen?
 
 Das vorgesehene Joy-IT-ESP32 hat zwei Reihen offener Lötaugen. Auf der Trägerplatine sitzen männliche 1×15-Stiftleisten; das ESP32 wird darübergesetzt und verlötet. Es ist danach nicht einfach abziehbar. Buchsenleisten erhöhen den Aufbau um ungefähr 8,5 mm auf rund 17 mm. Das gemessene Fach ist nur 45 × 70 × 15 mm groß. Vor Kauf und Löten die genaue ESP32-Ausführung prüfen.
 
-## Loslassen nach fünf Sekunden: offener Punkt #12
+## Loslassen nach fünf Sekunden: offener Punkt #12 (umgesetzt)
 
-Nach `96 A1 6F A4` erscheint ungefähr fünf Sekunden später `96 A1 6F A0`, unabhängig vom Loslassen der Taste. Die Messung verrät nicht, ob Innen- oder Außenstation das sendet. Die aktuelle `sprint-scs.yaml` sendet **nur A4**; bei einer anderen Anlage darf man sich nicht auf ein fremdes automatisches A0 verlassen.
+Nach `96 A1 6F A4` erscheint ungefähr fünf Sekunden später `96 A1 6F A0`, unabhängig vom Loslassen der Taste. Die Messung verrät nicht, ob Innen- oder Außenstation das sendet.
 
-Geplant ist ein eigenes A0 fünf Sekunden nach A4, wie bei bekannten Gateways. Laut Ausgangsnotizen dürfte doppeltes Loslassen unschädlich sein; diese Veröffentlichung ergänzt weder den Zeitgeber noch eine Hardwarebestätigung. Vor Umsetzung klären, wie die verzögerte Freigabe mit der Sendesperre zusammenspielt. Der vorhandene Schalter verwaltet keine verzögerte Freigabe.
+Die `sprint-scs.yaml` sendet A0 jetzt selbst fünf Sekunden nach A4 (Skript `tuer_oeffnen`, Modus `single`). Weiterer Druck während dieser fünf Sekunden wird ignoriert. Getestete ESPHome-Version ist 2026.11.3. Laut Ausgangsnotizen dürfte doppeltes Loslassen unschädlich sein. Der Schalter „Senden freigegeben“ verwaltet keine verzögerte Freigabe.
 
 ## Interne Temperatur und Versorgung
 
 Der interne ESP32-Fühler zeigte im Gehäuse **61–68 °C**. Die Ausgangsnotizen schätzen 20–30 K Abstand zur Umgebung. Daraus keine feste Korrektur für eine angeblich genaue Raumtemperatur ableiten. Die Notizen stuften die Anzeige als akzeptabel ein; eine unabhängige Wärmeprüfung liegt nicht bei. Regler, Z-Diode, Gehäuse und Versorgung bei längerer WLAN-Nutzung prüfen.
 
-Die frühere Lochrasterversorgung nutzte 47,5 Ω am LM317 für etwa 26 mA. Die Platine verwendet **30 Ω** für etwa **41,7 mA**, zwei 470-µF-Kondensatoren und eine 18-V-Begrenzung. Das sind unterschiedliche Aufbauten; Lochrasterzeichnungen und Platinenstückliste nicht vermischen.
+Die frühere Lochrasterversorgung nutzte 47,5 Ω am LM317 für etwa 26 mA. Platine v1 verwendete **30 Ω** (etwa **41,7 mA**). Platine v2 hat R1 30 Ω + R17 15 Ω in Reihe; Q2 (AO3400A) überbrückt R17, Q3 (2N7002) hängt an GPIO25 (D25): GPIO25 LOW oder hochohmig (auch beim Booten, R21 100 kΩ Pulldown) ergibt vollen Strom ≈ **41,6 mA**, GPIO25 HIGH sparsamen Strom ≈ **27,8 mA**. Dazu kommen zwei 470-µF-Kondensatoren und eine 18-V-Begrenzung. Das sind unterschiedliche Aufbauten; Lochrasterzeichnungen und Platinenstückliste nicht vermischen.
 
 Das Verhaltensmodell für TPS54202 ergibt Start bei etwa **15,0 V**, Stopp bei etwa **9,8 V**; bei hoher steigender EN-Schwelle etwa **15,9 V** Start. Der Rückkopplungsteiler 100 kΩ / 22 kΩ ergibt rechnerisch **3,305 V**. Das sind Berechnungen mit Bauteilannahmen, keine gemessenen Einschaltwerte und keine Prüfung der Reglerstabilität. Die Versorgungssimulation bildet den Schaltregler nicht im Detail nach.
 
-Ohne ESP-Last ergeben sich etwa **0,76 W** an einer 1-W-Z-Diode. Wärme beobachten, statt allein auf die Nennleistung zu vertrauen. Einschalten und WLAN können den Puffer entladen: Bei Neustarts Spannungen und Einschalthysterese prüfen; größere Puffer oder geringere Funkleistung erst nach Messung erwägen. `power_save_mode: light` ist in Phase 2 bereits gesetzt. Umschaltbarer Strom oder größere Z-Diode mit mehr Kupferfläche sind mögliche spätere Änderungen und noch nicht umgesetzt.
+Bei Platine v1 ergaben sich ohne ESP-Last etwa **0,76 W** an einer 1-W-Z-Diode. Platine v2 hat deshalb für Z1 eine Z-Diode 18 V / **3 W** im Gehäuse SMB (1SMB5931BT3G, LCSC C146740) mit Kupferflächen und Wärmevias. Rechnerischer Verlust der Z-Diode: voller Strom mit ESP 0,33–0,60 W, sparsam 0,07–0,35 W; ESP abgetrennt 0,75 W bei vollem und 0,49 W bei sparsamem Strom. **Die JLC-Teileliste nennt für C146740 fälschlich 550 mW; laut Herstellerdatenblatt sind es 3 W.**
+
+Einschalten und WLAN können den Puffer entladen: Bei Neustarts Spannungen und Einschalthysterese prüfen. `power_save_mode: light` ist in Phase 2 bereits gesetzt. Platine v1 lief eine Stunde nur aus dem Bus ohne Neustart (12. Dezember 2026). Auf v2 lässt sich die Pufferspannung über R22 470 kΩ / R23 33 kΩ und C11 100 nF an GPIO34 (D34; Faktor 15,2424, ESPHome `attenuation: 6db`, `multiply: 15.2424`) messen. Geplant ist sparsamer Strom nach der WLAN-Verbindung und die Rückkehr auf vollen Strom unter etwa 16 V Pufferspannung. Beides ist simuliert, noch nicht am Bus gemessen und in der Firmware noch nicht aktiv. `simulate.py` zeigt Start nach 0,34 s und keine Abschaltungen in den Lastprofilen.
 
 ## Empfang und Senden prüfen
 

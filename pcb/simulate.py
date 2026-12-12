@@ -4,6 +4,8 @@ Run with any Python that has numpy:  python pcb/simulate.py
 1) RX: feeds the measured bus waveform (messung/2026-11-18-rohdaten-p1.hex) through the divider,
    threshold filter and comparator; decodes the bytes and reports the margin.
 2) Supply: LM317 current source -> VBUF (C1+C2, Zener) -> TPS54202 buck -> ESP32 load profile.
+   v2: current switchable (R1 30R + R17 15R, Q2 bridges R17), VBUF divider R22/R23 -> GPIO34,
+   Zener 1SMB5931B 3 W.
 Models are simple (ideal comparator, constant-efficiency buck, piecewise Zener); assumptions printed.
 """
 import math, os
@@ -108,16 +110,43 @@ def en_vbuf(threshold, v3v3, active):
     return R12 * (threshold * (1 / R12 + 1 / R13 + 1 / R14) - v3v3 / R14 - en_current(active))
 
 
-def supply_sim(R1=30.0, Cbuf=940e-6, Vz=18.0, profile=None, T=8.0, dt=20e-6):
-    """3V3 is assumed clamped to 0 V when off, and regulated to VOUT when on."""
-    I_src = 1.25 / R1
+# v2 current source: R1 30R in series with R17 15R; Q2 (AO3400A) bridges R17 while its gate is pulled
+# up from BUS+ (R18 1M / R19 470k gate-source). GPIO25 HIGH -> Q3 (2N7002) pulls the gate via R20 330k.
+R1A, R17_, RDS_ON = 30.0, 15.0, 0.05
+I_ADJ = 50e-6                                    # LM317 ADJ current (typ.), flows into VBUF too
+R18_, R19_, R20_ = 1e6, 470e3, 330e3
+VGS_MAX, VTH_MAX = 12.0, 1.45                    # AO3400A abs. max / Vth max (datasheet)
+R22_, R23_ = 470e3, 33e3                         # VBUF divider -> GPIO34
+ADC_FACTOR = (R22_ + R23_) / R23_
+
+
+def i_source(save):
+    return 1.25 / (R1A + (R17_ if save else RDS_ON)) + I_ADJ
+
+
+def q2_vgs(vbus, vbuf, gpio_high):
+    """Gate-source voltage of Q2 (source = VBUF). Driver off: divider R18/R19 between BUS+ and VBUF.
+    Driver on: Thevenin of R18||R19 against R20 to GND (Q3 R_on neglected)."""
+    if not gpio_high:
+        return (vbus - vbuf) * R19_ / (R18_ + R19_)
+    vth = (vbuf * R18_ + vbus * R19_) / (R18_ + R19_)
+    rth = R18_ * R19_ / (R18_ + R19_)
+    return vth * R20_ / (R20_ + rth) - vbuf
+
+
+def supply_sim(Cbuf=940e-6, Vz=18.0, profile=None, T=8.0, dt=20e-6, save_after=None):
+    """3V3 is assumed clamped to 0 V when off, and regulated to VOUT when on.
+    save_after: seconds after buck start when the firmware sets GPIO25 HIGH (economy); None = never.
+    The GPIO is high-Z (full current) whenever the buck is off."""
     eta = 0.82; Vout = VOUT
     v, on, resets, t_first_on = 0.0, False, 0, None
     vmin_run = 99.0; n = int(T / dt)
-    tt = np.arange(n) * dt; vv = np.empty(n); oo = np.empty(n, bool)
+    tt = np.arange(n) * dt; vv = np.empty(n); oo = np.empty(n, bool); pz = np.empty(n)
     t_on = 0.0
     for k in range(n):
         t = tt[k]
+        save = on and save_after is not None and (t - t_on) >= save_after
+        I_src = i_source(save)
         ven = en_voltage(v, Vout if on else 0.0, on)
         if not on and v >= UVLO_ON and ven >= EN_RISE:
             on = True; t_on = t
@@ -129,29 +158,33 @@ def supply_sim(R1=30.0, Cbuf=940e-6, Vz=18.0, profile=None, T=8.0, dt=20e-6):
             i_esp = esp_load(t - t_on, profile)
             i_load = i_esp * Vout / (eta * max(v, 0.5)) + 0.0005
         i_z = max(0.0, (v - Vz) / 8.0)            # Zener ~8 ohm dynamic resistance above Vz
+        pz[k] = i_z * v
+        i_adc = v / (R22_ + R23_)
         ven = en_voltage(v, Vout if on else 0.0, on)
         i_div = (v - ven) / R12
         if on:
             # Both the EN feedback and FB divider load the regulated rail.
             i_load += ((Vout - ven) / R14 + Vout / (R15 + R16)) * Vout / (eta * max(v, 0.5))
-        v += (I_src - i_load - i_z - i_div - en_current(on)) * dt / Cbuf
+        v += (I_src - i_load - i_z - i_div - i_adc - en_current(on)) * dt / Cbuf
         v = max(v, 0.0)
         vv[k] = v; oo[k] = on
         if on and (t - t_on) > profile["boot"]:
             vmin_run = min(vmin_run, v)
-    return dict(I_src_mA=I_src * 1e3, t_first_on=t_first_on, resets=resets, vmin_after_boot=vmin_run,
-                v_end=vv[-1], on_end=oo[-1], t=tt, v=vv, on=oo)
+    tail = tt > T - 2.0
+    return dict(I_src_mA=i_source(False) * 1e3, t_first_on=t_first_on, resets=resets, vmin_after_boot=vmin_run,
+                v_end=vv[-1], on_end=oo[-1], t=tt, v=vv, on=oo, pz_avg=float(pz[tail].mean()),
+                v_tail_min=float(vv[tail].min()))
 
 
-def zener_idle(v3v3):
+def zener_idle(v3v3, save=False):
     """ESP disconnected; 0.5 mA estimated buck input quiescent load when enabled."""
     v = 18.0
-    for _ in range(30):
+    for _ in range(60):
         ven = en_voltage(v, v3v3, bool(v3v3))
         i_buck = 0.0005 if v3v3 else 0.0
         if v3v3:
             i_buck += ((v3v3 - ven) / R14 + v3v3 / (R15 + R16)) * v3v3 / (0.82 * v)
-        iz = max(0.0, 1.25 / 30 - (v - ven) / R12 - i_buck - en_current(bool(v3v3)))
+        iz = max(0.0, i_source(save) - (v - ven) / R12 - v / (R22_ + R23_) - i_buck - en_current(bool(v3v3)))
         v = 18 + iz * 8
     return v, iz, v * iz
 
@@ -207,15 +240,47 @@ if __name__ == "__main__":
     assert 14.5 < start < 15.5 and 9.0 < stop < 10.5
     assert math.isclose(en_voltage(start, 0.0, False), EN_RISE)
     assert math.isclose(en_voltage(stop, VOUT, True), EN_FALL)
+    print(f"  v2 Stromquelle: voll (Q2 an) {i_source(False)*1e3:.1f} mA, sparsam (Q2 aus) {i_source(True)*1e3:.1f} mA"
+          f" (1,25 V / R + I_ADJ {I_ADJ*1e6:.0f} uA)")
     for pname, p in profiles.items():
-        s = supply_sim(profile=p)
-        ok = "OK im Modell" if s["resets"] == 0 and s["on_end"] else "NEUSTARTS (Lastprofil nicht tragbar)"
-        first = "nie" if s['t_first_on'] is None else f"{s['t_first_on']:.2f} s"
-        print(f"  {pname}: I={s['I_src_mA']:.1f} mA, Start {first}, "
-              f"Vmin nach Boot {s['vmin_after_boot']:.1f} V, Abschaltungen {s['resets']} -> {ok}")
-    for label, rail in (("ESP aus, Buck aus (erzwungen)", 0.0), ("ESP abgetrennt, Buck an", VOUT)):
-        vz, iz, pz = zener_idle(rail)
-        print(f"  {label}: Zener {vz:.2f} V, {iz*1e3:.2f} mA, {pz:.3f} W (1 W Nennwert, thermisch pruefen)")
+        for mode, sa in (("voll", None), ("sparsam ab Connect-Ende", p["boot"] + p["connect"] + 0.5)):
+            s = supply_sim(profile=p, save_after=sa)
+            ok = "OK im Modell" if s["resets"] == 0 and s["on_end"] else "NEUSTARTS (Lastprofil nicht tragbar)"
+            first = "nie" if s['t_first_on'] is None else f"{s['t_first_on']:.2f} s"
+            print(f"  {pname} [{mode}]: Start {first}, Vmin nach Boot {s['vmin_after_boot']:.1f} V, "
+                  f"VBUF min (letzte 2 s) {s['v_tail_min']:.1f} V, Z1 {s['pz_avg']:.3f} W, "
+                  f"Abschaltungen {s['resets']} -> {ok}")
+            assert s["t_first_on"] is not None, "Buck startet nicht"
+            if mode == "voll" or not pname.startswith("ung"):
+                assert s["resets"] == 0 and s["on_end"], (pname, mode)
+    for label, rail, sv in (("ESP aus, Buck aus (erzwungen), voll", 0.0, False),
+                            ("ESP abgetrennt, Buck an, voll", VOUT, False),
+                            ("ESP abgetrennt, Buck an, sparsam", VOUT, True)):
+        vz, iz, pz = zener_idle(rail, sv)
+        print(f"  {label}: Zener {vz:.2f} V, {iz*1e3:.2f} mA, {pz:.3f} W (Z1 1SMB5931B, 3 W Nennwert)")
+        assert pz < 1.0
+    print("== v2 Umschaltung Q2 (AO3400A), Gate aus BUS+ ==")
+    worst_on, worst_off, worst_abs = 99.0, -99.0, 0.0
+    for vbus in (26.0, 28.3, 30.0):
+        for vbuf in np.linspace(0.0, 20.0, 41):
+            on_ = q2_vgs(vbus, vbuf, False)
+            worst_abs = max(worst_abs, abs(on_))
+            if vbuf <= 19.0:
+                worst_on = min(worst_on, on_)
+            if vbuf >= 9.7:                     # GPIO can only be HIGH while the buck runs (stop ~9.8 V)
+                off = q2_vgs(vbus, vbuf, True)
+                worst_off = max(worst_off, off); worst_abs = max(worst_abs, abs(off))
+    print(f"  GPIO25 hochohmig/LOW (ESP aus, Boot): Vgs >= {worst_on:.2f} V (Bus 26-30 V, VBUF <= 19 V) -> Q2 an -> voll")
+    print(f"  GPIO25 HIGH: Vgs <= {worst_off:.2f} V (VBUF 9,7-20 V) -> Q2 aus -> sparsam")
+    print(f"  |Vgs| max {worst_abs:.2f} V (AO3400A max {VGS_MAX:.0f} V); bei Bus 28,3 V/VBUF 18,4 V an "
+          f"{q2_vgs(28.3, 18.4, False):.2f} V, aus {q2_vgs(28.3, 18.4, True):.2f} V")
+    assert worst_on > VTH_MAX + 0.7 and worst_off < 0.0 and worst_abs < VGS_MAX
+    print("== v2 Pufferspannung an GPIO34 ==")
+    print(f"  R22/R23 = 470k/33k, Faktor {ADC_FACTOR:.4f} (VBUF = U_ADC * {ADC_FACTOR:.4f}); C11 100 nF, "
+          f"tau {R22_*R23_/(R22_+R23_)*100e-9*1e3:.1f} ms")
+    for vb in (9.8, 15.0, 18.4, 20.0):
+        print(f"  VBUF {vb:4.1f} V -> ADC {vb/ADC_FACTOR:.3f} V, Last {vb/(R22_+R23_)*1e6:.1f} uA")
+    assert 20.0 / ADC_FACTOR < 1.75 and 20.0 / (R22_ + R23_) < 50e-6
     print(f"== TX mit C10={C10_TX*1e9:.0f} nF, R7={R7_TX:.0f} Ohm, R8={R8_TX/1e3:.0f} k, Klemmdiode D2 ==")
     print("  Annahmen: GPIO 3.3 V ideal, Vbe=0.7 V, Diode -0.6 V; keine Transistor-Speicherzeit")
     ib, _ = tx_train(9)

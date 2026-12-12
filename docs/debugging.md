@@ -4,20 +4,20 @@
 
 These notes distinguish measurements on the test installation, calculations and work still pending. No new hardware qualification is implied by publishing the files.
 
-## Vias in SMD pads: open item #11
+## Vias in SMD pads: open item #11 (solved in v2)
 
-The manufacturer reported vias in the solder pads of R12, R13, R16 and other small parts near U2. Solder wicked into the holes during reflow, leaving too little solder at the component. No cold or open joints were reported for that batch. This is a layout defect even if a particular board works.
+The manufacturer reported vias in the solder pads of R12, R13, R16 and other small parts near U2. Solder wicked into the holes during reflow, leaving too little solder at the component. No cold or open joints were reported for that batch. This is a layout defect even if a particular board works: board v1 with this defect still worked on the bus (Phase 2 confirmed on 12 December 2026).
 
 The custom A* PCB router can change layers wherever its `vblk` map permits. `blocked_map()` blocks copper belonging to other nets, while pads on the routed net are valid endpoints. Consequently the router can place a via inside a pad of its own net. Ground stitching needs the same protection.
 
-For the next PCB, called “v2” in the task list:
+Board v2 (silkscreen “Sprint SCS v2”) implements the fix:
 
-1. Block vias over **all** SMD pads, including the current net. Keep the via centre at least the via radius plus 0.1 mm outside the pad boundary.
-2. Apply that rule to stitching vias too.
-3. Add an automatic via/SMD-pad overlap check that fails the generation on a hit.
-4. Run KiCad DRC, change the silkscreen revision and regenerate all fabrication files.
+1. The generator blocks via positions at **all** pads, including those of the current net. A ground pad gets a short stub to its own via, connected through the ground zones of both layers.
+2. The same rule applies to stitching vias.
+3. The new check `pcb/via_check.py` aborts `gen_pcb.py` and `export_jlc.py` on any via/SMD-pad overlap. v1 had 13 hits, v2 has 0.
+4. KiCad DRC (KiCad 10) reports 0 errors and 0 unconnected pads; the silkscreen revision and all fabrication files were regenerated.
 
-Filled and capped via-in-pad fabrication is an optional manufacturing process, not the default fix. Inspect R12/R13/R16 and the surrounding 0603 parts under magnification and rework insufficient solder before use. `gen_pcb.py` is preserved here; the router defect has **not** been fixed by this documentation release. A clean electrical DRC alone is not proof of good solderability.
+Filled and capped via-in-pad fabrication is not needed for this layout. If you still have v1 boards, inspect R12/R13/R16 and the surrounding 0603 parts under magnification and rework insufficient solder.
 
 ## CPL orientation and replacement parts
 
@@ -36,29 +36,31 @@ KiCad angles are not necessarily assembly-house angles. The historical [orientat
 
 The 15-pin header centre is **7 × 2.54 = 17.78 mm** from pin 1. The exporter corrects this separately from rotation. A community rotation database gave wrong answers for TSOT-23, SOT-23, the electrolytic capacitor (which would have reversed polarity) and the header. Check polarity in the actual placement preview.
 
-With USB at the top, the historical preview had U1's tab on the right, Q1's single pad on the right, D1/Z1 cathode marks on the left, D2's mark at the bottom, C1/C2 positive terminals at the bottom, and J1 wire entry towards the top edge. U2/U3 pin-1 dots must match the applicable board view. Do not treat this old preview as approval of replacement parts.
+With USB at the top, the historical preview had U1's tab on the right, Q1's single pad on the right, D1/Z1 cathode marks on the left, D2's mark at the bottom, C1/C2 positive terminals at the bottom, and J1 wire entry towards the top edge. U2/U3 pin-1 dots must match the applicable board view. Do not treat this old preview as approval of the parts; compare with the current manufacturer's preview.
 
-Unavailable header **C2932704** was replaced by **C124373** (Ckmtw B-2100S15P-A110). U2 changed from AP63203WU-7 / C780769 to **TPS54202DDCR / C191884**, with **15 µH / C167837** and a **100 kΩ / 22 kΩ** feedback divider. A footprint name alone does not establish pin or rotation compatibility. The old check lists the earlier parts; rerun `check_rotation.py` for replacements and recheck the assembly preview. Availability has not been rechecked for this release.
+Unavailable header **C2932704** was replaced by **C124373** (Ckmtw B-2100S15P-A110). U2 changed from AP63203WU-7 / C780769 to **TPS54202DDCR / C191884**, with **15 µH / C167837** and a **100 kΩ / 22 kΩ** feedback divider. `check_rotation.py` was re-run for v2 and reports all types OK, including the new Q2, Q3, Z1 (SMB) and the KF350 terminal. Check the assembly preview before ordering. Availability has not been rechecked for this release.
 
 ## Why male headers instead of sockets?
 
 The intended Joy-IT ESP32 board has two rows of open solder holes. Male 1 × 15 headers are fitted to the carrier, the ESP32 is placed over them and soldered. It is not a removable socket connection. Socket strips would add approximately 8.5 mm, reaching about 17 mm total height, exceeding the measured 45 × 70 × 15 mm compartment. Check your exact ESP32 variant before buying or soldering.
 
-## Five-second door-release sequence: open item #12
+## Five-second door-release sequence: open item #12 (implemented)
 
-After `96 A1 6F A4`, the capture shows `96 A1 6F A0` about five seconds later, independently of when the button was released. The capture cannot tell whether the indoor or outdoor station sent it. Current `sprint-scs.yaml` sends **only A4**; do not rely on an automatic A0 from another device on a different installation.
+After `96 A1 6F A4`, the capture shows `96 A1 6F A0` about five seconds later, independently of when the button was released. The capture cannot tell whether the indoor or outdoor station sent it.
 
-The planned change is to send A0 locally five seconds after A4, like known gateways. A duplicate release is expected to be harmless according to the source notes, but this publication adds neither the timer nor hardware confirmation. Decide how the delayed release interacts with the transmit inhibit before implementing it; the current switch does not manage a timed release.
+`sprint-scs.yaml` now sends A0 itself five seconds after A4 (script `tuer_oeffnen`, mode `single`). Further presses during these five seconds are ignored. The tested ESPHome version is 2026.11.3. A duplicate release is expected to be harmless according to the source notes. The transmit-enable switch does not manage a timed release.
 
 ## Internal temperature and supply
 
 The internal ESP32 sensor read **61–68 °C** in the housing. The source notes estimate readings 20–30 K above ambient. Do not subtract a fixed offset and call that a calibrated room temperature. The source considered these readings acceptable, but no independent thermal qualification is included. Check the regulator, Zener, enclosure and supply under sustained Wi-Fi use.
 
-The historical perfboard supply used a 47.5 Ω LM317 setting resistor (about 26 mA). The PCB uses **30 Ω**, giving about **41.7 mA**, two 470 µF capacitors and an 18 V clamp. These are different builds: do not mix the perfboard drawings and PCB BOM.
+The historical perfboard supply used a 47.5 Ω LM317 setting resistor (about 26 mA). Board v1 used **30 Ω** (about **41.7 mA**). Board v2 has R1 30 Ω + R17 15 Ω in series, with Q2 (AO3400A) bridging R17 and Q3 (2N7002) on GPIO25 (D25): GPIO25 LOW or high-impedance (also while booting, R21 100 kΩ pull-down) gives full current ≈ **41.6 mA**, GPIO25 HIGH gives economy current ≈ **27.8 mA**. Two 470 µF capacitors and an 18 V clamp remain. These are different builds: do not mix the perfboard drawings and PCB BOM.
 
 The TPS54202 behavioural model predicts start at about **15.0 V**, stop at about **9.8 V**; a high rising EN threshold gives about **15.9 V** start. The 100 kΩ / 22 kΩ feedback divider predicts **3.305 V**. These are calculations with component assumptions, not measured turn-on thresholds or loop-stability validation. The supply simulator is not a switching-regulator model.
 
-Without ESP load, the Zener calculation is about **0.76 W** in a 1 W part. Watch heat rather than assuming nominal power rating is sufficient. Boot/Wi-Fi peaks can drain the buffer: check voltages and enable hysteresis if the ESP resets, and consider buffer sizing or reduced radio power only after measuring. `power_save_mode: light` is already set in Phase 2. A future option is a switchable current-setting resistor or a larger Zener and copper area; neither is implemented.
+On board v1 the Zener calculation without ESP load was about **0.76 W** in a 1 W part. Board v2 therefore has Z1 as an 18 V / **3 W** Zener in an SMB package (1SMB5931BT3G, LCSC C146740) with copper areas and thermal vias. Calculated Zener dissipation: full current with ESP 0.33–0.60 W, economy 0.07–0.35 W; ESP disconnected 0.75 W at full and 0.49 W at economy current. **The JLC parts list wrongly gives 550 mW for C146740; the manufacturer's datasheet says 3 W.**
+
+Boot/Wi-Fi peaks can drain the buffer: check voltages and enable hysteresis if the ESP resets. `power_save_mode: light` is already set in Phase 2. Board v1 ran for one hour from the bus alone without a restart (12 December 2026). On v2, the buffer voltage can be measured via R22 470 kΩ / R23 33 kΩ and C11 100 nF on GPIO34 (D34; factor 15.2424, ESPHome `attenuation: 6db`, `multiply: 15.2424`). The plan is economy current after the Wi-Fi connection and a return to full current below about 16 V buffer voltage. Both are simulated, not yet measured on the bus, and not yet active in the firmware. `simulate.py` shows start after 0.34 s and no shut-downs in the load profiles.
 
 ## RX/TX signal checks
 

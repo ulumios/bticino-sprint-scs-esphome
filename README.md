@@ -2,19 +2,21 @@
 
 # Sprint SCS
 
-An ESP32 interface for the **BTicino Sprint two-wire SCS intercom**, connected to its two BUS terminals. It measures and decodes bus traffic and provides an experimental door-release button through ESPHome and Home Assistant. The final interface board takes power from the bus; the earlier receive-only setup uses an isolated USB supply. This repository contains firmware, measurements, board sources and illustrated build guides.
+An ESP32 interface for the **BTicino Sprint two-wire SCS intercom**, connected to its two BUS terminals. It measures and decodes bus traffic and provides a door-release button through ESPHome and Home Assistant. The final interface board takes power from the bus; the earlier receive-only setup uses an isolated USB supply. This repository contains firmware, measurements, board sources and illustrated build guides.
 
 ![Sprint SCS interface PCB, without the ESP32 fitted](pcb/render/3d-iso.png)
 
-*Reference render from the supplied hardware snapshot; see the [board revision notes](docs/pcb.md) before ordering.*
+*Render of board v2 (silkscreen “Sprint SCS v2”). See the [board notes](docs/pcb.md).*
 
-> **Status: 12 December 2026.** Phase 1 (measurement and listening) is complete on the test installation. Phase 2 (transmitting) is in progress. The current firmware sends the open command only; an explicit release after five seconds is still pending. The board also has a known via-in-pad problem. This is an experimental design, not a validated production release.
+> **Status: 12 December 2026.** Phase 1 (measurement and listening) is complete on the test installation. Phase 2 is confirmed on the bus (12 December 2026): telegrams are received, the door-release button opens the door, calls are detected, and bus-only power ran for one hour without a restart. The firmware sends the release (`96 A1 6F A0`) itself five seconds after the open command. Board v2 is the recommended revision: no vias in SMD pads, DRC 0 errors, via check 0 hits, rotation check OK, simulation OK.
+>
+> Note: the v2 additions — switchable supply current (GPIO25) and buffer-voltage measurement (GPIO34) — are simulated but not yet measured on the bus, and are not yet active in the firmware.
 
 ## Features
 
 - Receive-only ADC sniffer: bus voltage, pulse depth/width, decoded frames, checksum checks and raw captures.
 - ESPHome API integration with Home Assistant, encrypted API access, authenticated web interface and OTA updates using local secrets.
-- Experimental door release, with a persistent **“Senden freigegeben”** transmit-enable switch.
+- Door release with automatic release after five seconds (further presses are ignored meanwhile) and a persistent **“Senden freigegeben”** transmit-enable switch.
 - Phase 2 monitoring: received telegrams via the external component, Wi-Fi signal, internal ESP temperature and uptime.
 - Measured entrance-call and floor-call patterns for building your own Home Assistant automations. These automations are not included.
 - KiCad project, board generator, manufacturing files, renders and host-side decoder tests.
@@ -36,9 +38,10 @@ ESP32 ── Wi-Fi / ESPHome API ── Home Assistant
 
 | Connection | Purpose |
 |---|---|
-| GPIO34 / ADC1 | Phase 1 analogue measurement only, through the divider |
+| GPIO34 / ADC1 | Phase 1 analogue measurement through the divider; on PCB v2 (D34) the buffer-voltage divider instead (not yet configured in firmware) |
 | GPIO26 | Phase 2 RX from LM393; idle HIGH, pulse LOW |
 | GPIO27 | Phase 2 TX; HIGH drives a pulse through the coupling network |
+| GPIO25 | PCB v2 only: supply-current switch (LOW / high-impedance = full ≈ 41.6 mA, HIGH = economy ≈ 27.8 mA); not yet configured in firmware |
 | 3V3, GND | Board supply; GND is connected to BUS− |
 | VIN | Leave unconnected when powering the ESP32 through 3V3 |
 
@@ -66,7 +69,7 @@ The checksum excludes `A8` and `A3`. On the test installation each frame was rec
 | Event | Four payload bytes | XOR | Observation |
 |---|---|---|---|
 | P1 / door release | `96 A1 6F A4` | `FC` | Open entrance station 21 |
-| About 5 s later | `96 A1 6F A0` | `F8` | Automatic release; originating device unknown |
+| About 5 s later | `96 A1 6F A0` | `F8` | Release; in the capture the sender is unknown, the firmware now sends it itself |
 | Entrance call, first frame | `B0 A1 6F 08` | `76` | Followed by apartment call |
 | Call to apartment 02 | `91 02 60 08` | `FB` | Candidate for a doorbell automation |
 | During / after call | `B2 A1 6F 08` | `74` | Entrance-station status |
@@ -78,9 +81,9 @@ P2–P5 were not characterised. See [measurements](messung/README.md) for captur
 
 ## Quick start
 
-1. **Check the board before ordering.** Read the [revision and fabrication notes](docs/pcb.md): supplied files include the replacement parts, but there is no fresh DRC, rotation or manufacturing validation in this publication. Resolve the via-in-pad issue before a new production run; the supplied files are reference material.
+1. **Order board v2.** Read the [revision and fabrication notes](docs/pcb.md): v2 passed the KiCad DRC (0 errors), the rotation check and the via check. Check the Zener power rating of Z1 (see notes) and the manufacturer's preview before ordering.
 2. **Assemble and fit the ESP32.** Inspect the small parts around U2 for sufficient solder. The board uses **male headers**: the ESP32's open holes slide over them and are soldered. Socket strips would add about 8.5 mm, reaching roughly 17 mm overall in a compartment only 15 mm deep. Check polarity, pin labels and clearances before applying power.
-3. **Prepare secrets and flash with the bus disconnected.** Copy [firmware/secrets.yaml.example](firmware/secrets.yaml.example) to `firmware/secrets.yaml` and replace every placeholder. Use [scs-sniffer.yaml](firmware/scs-sniffer.yaml) for ADC measurements or [sprint-scs.yaml](firmware/sprint-scs.yaml) for the comparator/TX board. Both target ESP-IDF. The recorded working ESPHome version was 2026.10.2. See the [firmware guide](firmware/ANLEITUNG.md) for commands and wiring distinctions.
+3. **Prepare secrets and flash with the bus disconnected.** Copy [firmware/secrets.yaml.example](firmware/secrets.yaml.example) to `firmware/secrets.yaml` and replace every placeholder. Use [scs-sniffer.yaml](firmware/scs-sniffer.yaml) for ADC measurements or [sprint-scs.yaml](firmware/sprint-scs.yaml) for the comparator/TX board. Both target ESP-IDF. The tested ESPHome version is 2026.11.3. See the [firmware guide](firmware/ANLEITUNG.md) for commands and wiring distinctions.
 4. **Configure Wi-Fi and Home Assistant.** Join the protected `SCS-Sniffer` or `Sprint-SCS` fallback access point, enter your own Wi-Fi details, then add the discovered ESPHome device using your API encryption key. Phase 2 also supports serial Improv. Keep the web login and OTA password private.
 5. **Listen first.** Phase 2 currently defaults to transmitting enabled; turn **“Senden freigegeben” OFF** before tests and verify its state after boot. Confirm local addresses and signal quality before any door-release test. The switch is a software inhibit, not a physical emergency disconnect.
 
@@ -91,16 +94,17 @@ German illustrated guides: [Phase 1](anleitung-phase1.html), [perfboard pin layo
 | Area | State / next step |
 |---|---|
 | Phase 1 | Measurements and receive-only decoding completed on the test installation |
-| Phase 2 | Firmware flashed, boot checked and Home Assistant integration recorded; TX current and bus impact still require measurement |
-| Open item #11: next PCB (“v2”) | Keep all vias out of SMD pads, add a failing overlap check, run DRC, update silkscreen and regenerate manufacturing files |
-| Open item #12: release | Send `96 A1 6F A0` automatically 5 s after `96 A1 6F A4`; current YAML sends only A4 |
-| Further work | Confirm bus impedance / 270 Ω TX resistor, loaded pulse depth, thermal behaviour and call automations |
+| Phase 2 | Confirmed on the bus with board v1 (12 December 2026): telegram reception, door release, call detection, one hour of bus-only power without a restart |
+| Open item #11: PCB v2 | Done in the files: no vias in SMD pads, generator blocks via positions at all pads, `via_check.py` aborts on overlap (v1: 13 hits, v2: 0), DRC clean, silkscreen and manufacturing files regenerated. Recommended revision |
+| Open item #12: release | Done: the firmware sends `96 A1 6F A0` five seconds after `96 A1 6F A4` (script `tuer_oeffnen`, mode `single`) |
+| Supply current and buffer voltage (v2) | Hardware present (GPIO25 switch, GPIO34 divider), simulated; firmware configuration pending. Planned: economy current after Wi-Fi connects, back to full below about 16 V buffer voltage |
+| Further work | Confirm bus impedance / 270 Ω TX resistor, loaded pulse depth, thermal behaviour (Zener, regulator) and call automations |
 
 The item numbers refer to the source project's task list, not issues already created in this public repository.
 
 ## Lessons learned and troubleshooting
 
-The [debugging guide](docs/debugging.md) covers the full set of recorded findings: vias stealing solder, CPL rotations and part-centre offsets, header replacement **C2932704 → C124373**, low-profile male headers, internal-temperature readings, the pending five-second release, ADC calibration and gaps, Windows build paths, power buffering and pitfalls in both routers.
+The [debugging guide](docs/debugging.md) covers the full set of recorded findings: vias stealing solder, CPL rotations and part-centre offsets, header replacement **C2932704 → C124373**, low-profile male headers, internal-temperature readings, the five-second release, ADC calibration and gaps, Windows build paths, power buffering and pitfalls in both routers.
 
 Internal ESP readings of about **61–68 °C** were recorded in the housing. The source notes estimate a 20–30 K difference from ambient; this is not a calibrated ambient measurement or proof of component safety. Check the regulator and Zener temperatures separately.
 
@@ -121,4 +125,4 @@ Use **“Senden freigegeben”** as the software emergency-stop switch and keep 
 
 Thanks to [r0bb10/ESPHome-SCS-Bridge](https://github.com/r0bb10/ESPHome-SCS-Bridge) for SCS reverse engineering and the external Phase 2 component, [krahabb/esphome](https://github.com/krahabb/esphome/wiki/scs_bridge) for earlier SCS bridge work, and [Mat931/esp32-doorbell-bus-interface](https://github.com/Mat931/esp32-doorbell-bus-interface) for interface inspiration on a different bus. ESPHome and KiCad make the firmware and board workflows possible. See [third-party notices](THIRD_PARTY.md) for exact scope and unresolved rights.
 
-Original software, firmware and documentation: [MIT](LICENSE). Original hardware design and fabrication outputs: [CERN-OHL-P-2.0](pcb/LICENSE). Python tools in `pcb/` remain MIT software. Third-party material retains its own terms. **The external transmit component's licence at the pinned revision and the EasyEDA-derived terminal footprint's redistribution rights remain unverified**; neither is granted MIT/CERN rights by this repository.
+Original software, firmware and documentation: [MIT](LICENSE). Original hardware design and fabrication outputs: [CERN-OHL-P-2.0](pcb/LICENSE). Python tools in `pcb/` remain MIT software. Third-party material retains its own terms. The terminal footprint is now drawn from the manufacturer's datasheet dimensions. **The external transmit component's licence at the pinned revision remains unverified**; it is granted no MIT/CERN rights by this repository.
