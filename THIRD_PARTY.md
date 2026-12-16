@@ -1,6 +1,6 @@
 # Licensing scope and third-party notices
 
-Original software, firmware, Python tools (including `pcb/*.py`), documentation and HTML guides are offered under the root [MIT licence](LICENSE). Original hardware design, board geometry, fabrication outputs and hardware renders are offered under [CERN-OHL-P-2.0](pcb/LICENSE). These grants cover only rights held by the Sprint SCS contributors; third-party rights are not relicensed.
+Original software, firmware, Python tools (including `pcb/*.py` and `pcb-rev4/01_Final_Project/tools/*.py`), documentation and HTML guides are offered under the root [MIT licence](LICENSE). Original hardware design, board geometry, fabrication outputs and hardware renders are offered under [CERN-OHL-P-2.0](pcb/LICENSE), for `pcb/` as well as `pcb-rev4/`. These grants cover only rights held by the Sprint SCS contributors; third-party rights are not relicensed.
 
 ## External Phase 2 component — unresolved
 
@@ -10,11 +10,15 @@ The local `scs_sniffer` files carry no third-party copyright or licence headers 
 
 ## KiCad library data
 
-The board embeds standard KiCad footprints. [KiCad's library licence](https://raw.githubusercontent.com/KiCad/kicad-footprints/master/LICENSE.md) is CC-BY-SA-4.0 with a design exception. The exception permits different licensing for designs and generated files using library data; it does not apply to a redistributed library collection. Standard KiCad footprints are not supplied as a separate library here. Preserve embedded source descriptions and do not infer that this project's hardware licence covers the upstream library itself.
+The boards and the Rev 4.0 schematic embed standard KiCad footprints and symbols. [KiCad's library licence](https://raw.githubusercontent.com/KiCad/kicad-footprints/master/LICENSE.md) is CC-BY-SA-4.0 with a design exception. The exception permits different licensing for designs and generated files using library data; it does not apply to a redistributed library collection. Standard KiCad footprints are not supplied as a separate library here; `pcb-rev4/01_Final_Project/tools/gen_sch.py` creates the project library locally from the installed KiCad. Preserve embedded source descriptions and do not infer that this project's hardware licence covers the upstream library itself.
 
 ## Local terminal footprint
 
-`pcb/lib/Sprint.pretty/KF350-3.5-2P.kicad_mod` is an original footprint drawn from the manufacturer's datasheet dimensions (pitch 3.5 mm, drill 1.1 mm, pad 2.2 mm) for LCSC part **C474892**. Its pads coincide with the JLC part's pads, which was verified by comparing pad positions only; no footprint geometry was copied from the JLC/EasyEDA library. It is covered by the hardware licence above. The board v2 sources and fabrication outputs embed this footprint.
+`pcb/lib/Sprint.pretty/KF350-3.5-2P.kicad_mod` (also used in `pcb-rev4/`) is an original footprint drawn from the manufacturer's datasheet dimensions (pitch 3.5 mm, drill 1.1 mm, pad 2.2 mm) for LCSC part **C474892**. Its pads coincide with the JLC part's pads, which was verified by comparing pad positions only; no footprint geometry was copied from the JLC/EasyEDA library. It is covered by the hardware licence above. The board v2 sources and fabrication outputs embed this footprint.
+
+## Audio component
+
+`firmware/components/scs_ton_i2s/` is an own implementation. The [Espressif ES8311 driver](https://github.com/espressif/esp-bsp/blob/master/components/es8311/es8311.c), the [ESPHome ES8311 component](https://github.com/esphome/esphome/blob/2026.11.3/esphome/components/es8311/es8311.cpp) and the manufacturer's datasheet served as references for register functions; no driver library is bundled.
 
 ## Other references and assets
 

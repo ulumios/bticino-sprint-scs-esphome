@@ -1,0 +1,4116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>sprint-scs.kicad_sch</source>
+    <date>2026-12-16T22:00:37</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Sprint SCS - ESP32-Interface</title>
+        <company/>
+        <rev>4.0</rev>
+        <date>2026-12-16</date>
+        <source>sprint-scs.kicad_sch</source>
+        <comment number="1" value="Tueroeffner, Klingelerkennung, Ton und Selbstdiagnose am SCS-2-Draht-Bus"/>
+        <comment number="2" value="Fertigung: JLCPCB, 4 Lagen, 41 x 52 mm"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>470uF 35V</value>
+      <footprint>Sprint:CP_Elec_10x10</footprint>
+      <description>Elko SMD 10x10,2</description>
+      <fields>
+        <field name="MPN">RVT1V471M1010</field>
+        <field name="Manufacturer">Honor Elec</field>
+        <field name="LCSC">C3350</field>
+        <field name="Footprint">Sprint:CP_Elec_10x10</field>
+        <field name="Datasheet"/>
+        <field name="Description">Elko SMD 10x10,2</field>
+      </fields>
+      <libsource lib="Sprint" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="RVT1V471M1010"/>
+      <property name="Manufacturer" value="Honor Elec"/>
+      <property name="LCSC" value="C3350"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e403844b-0663-590b-9d0c-d543fb2018b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>470uF 35V</value>
+      <footprint>Sprint:CP_Elec_10x10</footprint>
+      <description>Elko SMD 10x10,2</description>
+      <fields>
+        <field name="MPN">RVT1V471M1010</field>
+        <field name="Manufacturer">Honor Elec</field>
+        <field name="LCSC">C3350</field>
+        <field name="Footprint">Sprint:CP_Elec_10x10</field>
+        <field name="Datasheet"/>
+        <field name="Description">Elko SMD 10x10,2</field>
+      </fields>
+      <libsource lib="Sprint" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="RVT1V471M1010"/>
+      <property name="Manufacturer" value="Honor Elec"/>
+      <property name="LCSC" value="C3350"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3adb452b-c516-5a46-8819-94f11fe06288</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10uF 50V</value>
+      <footprint>Sprint:C_1206_3216Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL31A106KBHNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C13585</field>
+        <field name="Footprint">Sprint:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL31A106KBHNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C13585"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d7b23e5-7dab-5e4d-90fa-4d8921abc7e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF 50V</value>
+      <footprint>Sprint:C_0603_1608Metric</footprint>
+      <description>X7R</description>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Sprint:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e28b42ee-a501-52ad-bbb2-f6a9433d1d0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF 16V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R</description>
+      <fields>
+        <field name="MPN">CL05B104KO5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B104KO5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db557d22-be29-5eab-b593-4a8ea4b0bd55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF 50V</value>
+      <footprint>Sprint:C_0603_1608Metric</footprint>
+      <description>X7R, Bootstrap</description>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Sprint:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Bootstrap</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a7ab953-359a-5849-87c7-e684a729b7e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>22uF 25V</value>
+      <footprint>Sprint:C_0805_2012Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL21A226MAQNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C45783</field>
+        <field name="Footprint">Sprint:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C45783"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>971328b6-5536-5ea8-8c13-3f000dd0af39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>22uF 25V</value>
+      <footprint>Sprint:C_0805_2012Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL21A226MAQNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C45783</field>
+        <field name="Footprint">Sprint:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C45783"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e11f7510-824c-51c2-80bb-f96a96bead97</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>22uF 25V</value>
+      <footprint>Sprint:C_0805_2012Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL21A226MAQNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C45783</field>
+        <field name="Footprint">Sprint:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C45783"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be62d2b5-2811-5bf3-8c8e-de03c52ea33d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>100nF 16V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R, Dauer-HIGH-Schutz</description>
+      <fields>
+        <field name="MPN">CL05B104KO5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Dauer-HIGH-Schutz</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B104KO5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9ecbad5c-1833-5f49-ac3b-e3ccb64efcc8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100nF 16V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R</description>
+      <fields>
+        <field name="MPN">CL05B104KO5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B104KO5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e2749e3-a942-5de5-ba17-4c71ff03a39e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>56pF 50V</value>
+      <footprint>Sprint:C_0603_1608Metric</footprint>
+      <description>C0G, Feed-Forward</description>
+      <fields>
+        <field name="MPN">CL10C560JB8NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C39148</field>
+        <field name="Footprint">Sprint:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">C0G, Feed-Forward</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL10C560JB8NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C39148"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c44b590d-3151-5257-8029-c83c7ab6702d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8540f9d-96d6-5e09-bcc0-e1c4b5276b26</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>100nF 16V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R</description>
+      <fields>
+        <field name="MPN">CL05B104KO5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B104KO5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2ebb535-c84d-5d1d-8c54-235e9884b21d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>10nF 50V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R, Tiefpass</description>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C15195</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Tiefpass</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C15195"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b527bc06-ca94-5636-902a-519484d5cf41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, Codec-Eingang</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Codec-Eingang</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0b2d2e3-d7fd-5ae4-9ccc-2046e68987aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, Codec-Eingang</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Codec-Eingang</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df44225f-dc4a-5b9e-979e-9abfa6092e5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, Versorgung</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Versorgung</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52aac024-c90e-53ae-a23c-809d39c74133</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, Versorgung</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Versorgung</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>549e7340-9722-59f2-9982-75fd7cef2ccc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, Versorgung</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Versorgung</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9eaa24bc-4863-5c27-87f0-c1c0c36d9992</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>1uF 100V</value>
+      <footprint>Sprint:C_1206_3216Metric</footprint>
+      <description>X7R, Trennung vom Bus</description>
+      <fields>
+        <field name="MPN">CC1206KKX7R0BB105</field>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="LCSC">C70463</field>
+        <field name="Footprint">Sprint:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Trennung vom Bus</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC1206KKX7R0BB105"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="LCSC" value="C70463"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3fa96c77-9380-5552-a561-4fc296e504fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>1uF 100V</value>
+      <footprint>Sprint:C_1206_3216Metric</footprint>
+      <description>X7R, Trennung vom Bus</description>
+      <fields>
+        <field name="MPN">CC1206KKX7R0BB105</field>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="LCSC">C70463</field>
+        <field name="Footprint">Sprint:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Trennung vom Bus</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC1206KKX7R0BB105"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="LCSC" value="C70463"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>951d6d15-2006-57c8-936d-e64d1355bda4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, ADCVREF</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, ADCVREF</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>54f7a7d4-d373-57fa-a988-5f90fbcac270</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C24">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, DACVREF</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, DACVREF</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13820265-31da-5f68-a5f0-c76ee9912a68</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R, VMID</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, VMID</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92f088fa-00e3-54a5-bb1f-b43563073c0f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C26">
+      <value>22uF 25V</value>
+      <footprint>Sprint:C_0805_2012Metric</footprint>
+      <description>X5R, Filter A3V3</description>
+      <fields>
+        <field name="MPN">CL21A226MAQNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C45783</field>
+        <field name="Footprint">Sprint:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R, Filter A3V3</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C45783"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d030339-8355-5332-ad99-8c30d46753c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C27">
+      <value>1uF 25V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X5R</description>
+      <fields>
+        <field name="MPN">CL05A105KA5NQNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X5R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05A105KA5NQNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e641650f-f8f5-536d-a28c-2800a19c6ed7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C29">
+      <value>100nF 16V</value>
+      <footprint>Sprint:C_0402_1005Metric</footprint>
+      <description>X7R</description>
+      <fields>
+        <field name="MPN">CL05B104KO5NNNC</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Sprint:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CL05B104KO5NNNC"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfab71bd-815a-5340-a22e-8d2fe1cde481</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>100nF 50V</value>
+      <footprint>Sprint:C_0603_1608Metric</footprint>
+      <description>X7R, Gleichspannung abtrennen</description>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Sprint:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R, Gleichspannung abtrennen</field>
+      </fields>
+      <libsource lib="Sprint" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01233fb6-a8e0-5280-9cb2-20be91efab41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>M7</value>
+      <footprint>Sprint:D_SMA</footprint>
+      <description>Gleichrichterdiode 1000 V 1 A</description>
+      <fields>
+        <field name="MPN">M7</field>
+        <field name="Manufacturer">MDD</field>
+        <field name="LCSC">C95872</field>
+        <field name="Footprint">Sprint:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description">Gleichrichterdiode 1000 V 1 A</field>
+      </fields>
+      <libsource lib="Sprint" part="D" description="Diode"/>
+      <property name="MPN" value="M7"/>
+      <property name="Manufacturer" value="MDD"/>
+      <property name="LCSC" value="C95872"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5275d124-9670-5b8f-a330-0afefebfc940</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>1N4148W</value>
+      <footprint>Sprint:D_SOD-123</footprint>
+      <description>Klemmdiode Basis</description>
+      <fields>
+        <field name="MPN">1N4148W</field>
+        <field name="Manufacturer">Semtech</field>
+        <field name="LCSC">C81598</field>
+        <field name="Footprint">Sprint:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description">Klemmdiode Basis</field>
+      </fields>
+      <libsource lib="Sprint" part="D" description="Diode"/>
+      <property name="MPN" value="1N4148W"/>
+      <property name="Manufacturer" value="Semtech"/>
+      <property name="LCSC" value="C81598"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>317e63ad-7f99-55f3-b32e-515eb33d3b58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>SMF33CA</value>
+      <footprint>Sprint:D_SMF</footprint>
+      <description>TVS bidirektional 33 V 200 W</description>
+      <fields>
+        <field name="MPN">SMF33CA</field>
+        <field name="Manufacturer">hongjiacheng</field>
+        <field name="LCSC">C19077520</field>
+        <field name="Footprint">Sprint:D_SMF</field>
+        <field name="Datasheet"/>
+        <field name="Description">TVS bidirektional 33 V 200 W</field>
+      </fields>
+      <libsource lib="Sprint" part="D_TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="MPN" value="SMF33CA"/>
+      <property name="Manufacturer" value="hongjiacheng"/>
+      <property name="LCSC" value="C19077520"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>edd5cfbd-b364-5868-b01b-6c910e8b3562</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>1N4148W</value>
+      <footprint>Sprint:D_SOD-123</footprint>
+      <description>Verpolschutz Sendestufe</description>
+      <fields>
+        <field name="MPN">1N4148W</field>
+        <field name="Manufacturer">Semtech</field>
+        <field name="LCSC">C81598</field>
+        <field name="Footprint">Sprint:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description">Verpolschutz Sendestufe</field>
+      </fields>
+      <libsource lib="Sprint" part="D" description="Diode"/>
+      <property name="MPN" value="1N4148W"/>
+      <property name="Manufacturer" value="Semtech"/>
+      <property name="LCSC" value="C81598"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26ef5f12-4e9d-5d01-a32b-0fabf7f251b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>1N4148W</value>
+      <footprint>Sprint:D_SOD-123</footprint>
+      <description>Gate-Klemmung Q2</description>
+      <fields>
+        <field name="MPN">1N4148W</field>
+        <field name="Manufacturer">Semtech</field>
+        <field name="LCSC">C81598</field>
+        <field name="Footprint">Sprint:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description">Gate-Klemmung Q2</field>
+      </fields>
+      <libsource lib="Sprint" part="D" description="Diode"/>
+      <property name="MPN" value="1N4148W"/>
+      <property name="Manufacturer" value="Semtech"/>
+      <property name="LCSC" value="C81598"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>254b62d7-6010-5e61-aaee-8c7dea44f7ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>BAT54S</value>
+      <footprint>Sprint:SOT-23</footprint>
+      <description>Klemmung Toneingang</description>
+      <fields>
+        <field name="MPN">BAT54SLT1G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C19726</field>
+        <field name="Footprint">Sprint:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">Klemmung Toneingang</field>
+      </fields>
+      <libsource lib="Sprint" part="BAT54S" description="Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"/>
+      <property name="MPN" value="BAT54SLT1G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C19726"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="schottky diode"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1fad035-604c-511b-b62d-e9ecdfa04606</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>BAT54S</value>
+      <footprint>Sprint:SOT-23</footprint>
+      <description>Klemmung Treiberausgang</description>
+      <fields>
+        <field name="MPN">BAT54SLT1G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C19726</field>
+        <field name="Footprint">Sprint:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">Klemmung Treiberausgang</field>
+      </fields>
+      <libsource lib="Sprint" part="BAT54S" description="Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"/>
+      <property name="MPN" value="BAT54SLT1G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C19726"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="schottky diode"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>847fa3c3-a0b1-55cf-a1e8-d3c87f68f197</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>PTC 0.2A 33V</value>
+      <footprint>Sprint:Fuse_1206_3216Metric</footprint>
+      <description>Rueckstellende Sicherung Ihold 0,2 A / Itrip 0,46 A / 33 V</description>
+      <fields>
+        <field name="MPN">BSMD1206-020-33V</field>
+        <field name="Manufacturer">BHFUSE</field>
+        <field name="LCSC">C2977523</field>
+        <field name="Footprint">Sprint:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Rueckstellende Sicherung Ihold 0,2 A / Itrip 0,46 A / 33 V</field>
+      </fields>
+      <libsource lib="Sprint" part="Polyfuse" description="Resettable fuse, polymeric positive temperature coefficient"/>
+      <property name="MPN" value="BSMD1206-020-33V"/>
+      <property name="Manufacturer" value="BHFUSE"/>
+      <property name="LCSC" value="C2977523"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
+      <property name="ki_fp_filters" value="*polyfuse* *PTC* Fuse_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c103ca67-5a16-5a5c-aa3b-0dcf295e7d4e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID1">
+      <value>Fiducial</value>
+      <footprint>Sprint:Fiducial_1mm_Mask2mm</footprint>
+      <description>Passermarke</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:Fiducial_1mm_Mask2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Passermarke</field>
+      </fields>
+      <libsource lib="Sprint" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5518c02-a7b9-533d-8e49-7f9c3e2ebc19</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID2">
+      <value>Fiducial</value>
+      <footprint>Sprint:Fiducial_1mm_Mask2mm</footprint>
+      <description>Passermarke</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:Fiducial_1mm_Mask2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Passermarke</field>
+      </fields>
+      <libsource lib="Sprint" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2281661a-075c-52a9-953a-fee3a643f7e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID3">
+      <value>Fiducial</value>
+      <footprint>Sprint:Fiducial_1mm_Mask2mm</footprint>
+      <description>Passermarke</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:Fiducial_1mm_Mask2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Passermarke</field>
+      </fields>
+      <libsource lib="Sprint" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7043e74c-909b-563c-918b-aecb7deaeb68</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>KF350-3.5-2P</value>
+      <footprint>Sprint:KF350-3.5-2P</footprint>
+      <description>Schraubklemme 2-pol. RM 3,5</description>
+      <fields>
+        <field name="MPN">KF350-3.5-2P</field>
+        <field name="Manufacturer">Cixi Kefa</field>
+        <field name="LCSC">C474892</field>
+        <field name="Footprint">Sprint:KF350-3.5-2P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Schraubklemme 2-pol. RM 3,5</field>
+      </fields>
+      <libsource lib="Sprint" part="Screw_Terminal_01x02" description="Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="KF350-3.5-2P"/>
+      <property name="Manufacturer" value="Cixi Kefa"/>
+      <property name="LCSC" value="C474892"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="screw terminal"/>
+      <property name="ki_fp_filters" value="KF350*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>136a93fe-de2e-585e-a255-cd769ee8b862</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JL">
+      <value>1x15 2.54mm</value>
+      <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
+      <description>Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</description>
+      <fields>
+        <field name="MPN">ZX-PM2.54-1-15PY</field>
+        <field name="Manufacturer">Megastar</field>
+        <field name="LCSC">C7499333</field>
+        <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</field>
+      </fields>
+      <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="ZX-PM2.54-1-15PY"/>
+      <property name="Manufacturer" value="Megastar"/>
+      <property name="LCSC" value="C7499333"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="PinSocket_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>433e383e-821b-5a0d-b7a6-76c57ff6690e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>3V3-Trennung</value>
+      <footprint>Sprint:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm</footprint>
+      <description>Loetbruecke, ab Werk geschlossen</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Loetbruecke, ab Werk geschlossen</field>
+      </fields>
+      <libsource lib="Sprint" part="SolderJumper_2_Bridged" description="Solder Jumper, 2-pole, closed/bridged"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Bridged*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c789002-c549-59e5-af24-168aea8b7e24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP_TX">
+      <value>Sprechen frei</value>
+      <footprint>Sprint:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</footprint>
+      <description>Loetbruecke, ab Werk offen (Unterseite)</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Loetbruecke, ab Werk offen (Unterseite)</field>
+      </fields>
+      <libsource lib="Sprint" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7024e8e-5f29-53a2-bb2f-be41c8146c27</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JR">
+      <value>1x15 2.54mm</value>
+      <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
+      <description>Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</description>
+      <fields>
+        <field name="MPN">ZX-PM2.54-1-15PY</field>
+        <field name="Manufacturer">Megastar</field>
+        <field name="LCSC">C7499333</field>
+        <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</field>
+      </fields>
+      <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="ZX-PM2.54-1-15PY"/>
+      <property name="Manufacturer" value="Megastar"/>
+      <property name="LCSC" value="C7499333"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="PinSocket_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67ad2bf1-7d67-5e3d-90b7-c1bf1297c7f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>15uH</value>
+      <footprint>Sprint:L_Changjiang_FNR4020S</footprint>
+      <description>Speicherdrossel Isat 1,5 A</description>
+      <fields>
+        <field name="MPN">FNR4020S150MT</field>
+        <field name="Manufacturer">cjiang</field>
+        <field name="LCSC">C167837</field>
+        <field name="Footprint">Sprint:L_Changjiang_FNR4020S</field>
+        <field name="Datasheet"/>
+        <field name="Description">Speicherdrossel Isat 1,5 A</field>
+      </fields>
+      <libsource lib="Sprint" part="L" description="Inductor"/>
+      <property name="MPN" value="FNR4020S150MT"/>
+      <property name="Manufacturer" value="cjiang"/>
+      <property name="LCSC" value="C167837"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>701dff4a-468e-5f7a-b4c1-24ea803b4f0a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>BC817-40</value>
+      <footprint>Sprint:SOT-23</footprint>
+      <description>NPN 45 V 0,5 A</description>
+      <fields>
+        <field name="MPN">BC817-40,215</field>
+        <field name="Manufacturer">Nexperia</field>
+        <field name="LCSC">C52801</field>
+        <field name="Footprint">Sprint:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">NPN 45 V 0,5 A</field>
+      </fields>
+      <libsource lib="Sprint" part="BC817" description="0.8A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="MPN" value="BC817-40,215"/>
+      <property name="Manufacturer" value="Nexperia"/>
+      <property name="LCSC" value="C52801"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5cc97d13-e237-5ce3-8dd8-61f28e8f7e6d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>AO3400A</value>
+      <footprint>Sprint:SOT-23</footprint>
+      <description>N-MOSFET 30 V, Stromumschaltung</description>
+      <fields>
+        <field name="MPN">AO3400A</field>
+        <field name="Manufacturer">AOS</field>
+        <field name="LCSC">C20917</field>
+        <field name="Footprint">Sprint:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">N-MOSFET 30 V, Stromumschaltung</field>
+      </fields>
+      <libsource lib="Sprint" part="AO3400A" description="30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"/>
+      <property name="MPN" value="AO3400A"/>
+      <property name="Manufacturer" value="AOS"/>
+      <property name="LCSC" value="C20917"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="N-Channel MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86b12974-241c-5561-bc34-0cfde222dbfc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>2N7002</value>
+      <footprint>Sprint:SOT-23</footprint>
+      <description>N-MOSFET 60 V, Pegelwandler</description>
+      <fields>
+        <field name="MPN">2N7002</field>
+        <field name="Manufacturer">JSCJ</field>
+        <field name="LCSC">C8545</field>
+        <field name="Footprint">Sprint:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">N-MOSFET 60 V, Pegelwandler</field>
+      </fields>
+      <libsource lib="Sprint" part="2N7002" description="0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23"/>
+      <property name="MPN" value="2N7002"/>
+      <property name="Manufacturer" value="JSCJ"/>
+      <property name="LCSC" value="C8545"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="N-Channel Switching MOSFET"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b50f2cf7-d31c-5f6c-882b-65247ad64316</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10R</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Stromquelle 1/3</description>
+      <fields>
+        <field name="MPN">0603WAF100JT5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C22859</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Stromquelle 1/3</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF100JT5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C22859"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9268bf0f-a34b-5f42-b656-24c4890244f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Pull-up RX</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pull-up RX</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78005adb-5a6b-52af-a27d-5e119cb0f17f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>100k</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>RX-Teiler oben</description>
+      <fields>
+        <field name="MPN">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25803</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">RX-Teiler oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF1003T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25803"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f033bd14-c3b7-56b3-b95a-ef6463ba27da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>4.7k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>RX-Teiler unten</description>
+      <fields>
+        <field name="MPN">0402WGF4701TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25900</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">RX-Teiler unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4701TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25900"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a26affdc-f3ef-5dd9-ab05-dd480f76bf69</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>68k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>RX-Schwelle</description>
+      <fields>
+        <field name="MPN">0402WGF6802TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C36871</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">RX-Schwelle</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF6802TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C36871"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d4b188c-eccf-5fa4-ba49-9000e155ec7d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>1M</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>RX-Schwelle</description>
+      <fields>
+        <field name="MPN">0402WGF1004TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C26083</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">RX-Schwelle</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1004TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C26083"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ebf6f9bc-6807-5533-95ab-de778ac85ac5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>330R</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Basisvorwiderstand</description>
+      <fields>
+        <field name="MPN">0402WGF3300TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25104</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Basisvorwiderstand</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF3300TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25104"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9be57b72-9034-5a37-a1c3-fd0aac07711c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Basis-Pull-down</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Basis-Pull-down</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f0b8679-1d62-5d4a-99c2-c525ac55bfb3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>15R</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Stromquelle 2/3</description>
+      <fields>
+        <field name="MPN">0603WAF150JT5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C22810</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Stromquelle 2/3</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF150JT5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C22810"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3e7c3c7-d4bf-50ba-a7b8-7c1c92344f8d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>270R 1W</value>
+      <footprint>Sprint:R_2512_6332Metric</footprint>
+      <description>R_TX</description>
+      <fields>
+        <field name="MPN">25121WJ0271T4E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25477</field>
+        <field name="Footprint">Sprint:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">R_TX</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="25121WJ0271T4E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25477"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e97f5da4-217d-50f0-8585-9d85be72c98f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>DNP</value>
+      <footprint>Sprint:R_1206_3216Metric</footprint>
+      <description>R_TX-Abgleich, nicht bestueckt</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">R_TX-Abgleich, nicht bestueckt</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61103469-cced-50ca-af89-f5677b6bdf84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>100k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>EN-Teiler oben</description>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">EN-Teiler oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e59920e-adae-55b9-8944-bc255b1a14de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>EN-Teiler unten</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">EN-Teiler unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>640d8992-e4b4-5335-b2fc-ec1443c995b7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>68k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>EN-Hysterese</description>
+      <fields>
+        <field name="MPN">0402WGF6802TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C36871</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">EN-Hysterese</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF6802TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C36871"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>768eda98-84d6-55fa-83ac-f43fb24797d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>100k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>FB-Teiler oben</description>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">FB-Teiler oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4992de1d-194f-5ed7-9ad4-0aea9fc17057</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>22k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>FB-Teiler unten</description>
+      <fields>
+        <field name="MPN">0402WGF2202TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25768</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">FB-Teiler unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF2202TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25768"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>149bb265-79ac-531d-ac6e-6fe4fefc4ec8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>15R</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Stromquelle 3/3 (von Q2 ueberbrueckt)</description>
+      <fields>
+        <field name="MPN">0603WAF150JT5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C22810</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Stromquelle 3/3 (von Q2 ueberbrueckt)</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF150JT5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C22810"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6232ca2a-66fc-5240-9f51-a4924b2fa6eb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>1M</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Gate-Pull-up Q2</description>
+      <fields>
+        <field name="MPN">0603WAF1004T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C22935</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Gate-Pull-up Q2</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF1004T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C22935"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b528bc7-7f65-5b6a-8bfa-23f1ad96b2f9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>470k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Gate-Source Q2</description>
+      <fields>
+        <field name="MPN">0402WGF4703TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25790</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Gate-Source Q2</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4703TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25790"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c62cea5a-eb1b-5287-ac74-fd6b785efc94</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>470k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Gate-Pull-down ueber Q3</description>
+      <fields>
+        <field name="MPN">0402WGF4703TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25790</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Gate-Pull-down ueber Q3</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4703TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25790"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>513460b6-b1dc-51e3-80cb-4210cfeca439</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>100k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Pull-down ISET</description>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pull-down ISET</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>27289413-a943-50ff-beb9-aa48bdf542ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>470k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>VBUF-Teiler oben</description>
+      <fields>
+        <field name="MPN">0402WGF4703TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25790</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">VBUF-Teiler oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4703TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25790"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb56c3f1-fda8-5965-8341-5bdad9d353d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R23">
+      <value>33k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>VBUF-Teiler unten</description>
+      <fields>
+        <field name="MPN">0402WGF3302TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25779</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">VBUF-Teiler unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF3302TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25779"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8114efb0-3926-53e6-b6b3-3fd51c661eb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R24">
+      <value>47k</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Tonabgriff, begrenzt Strom vom Bus</description>
+      <fields>
+        <field name="MPN">0603WAF4702T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25819</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Tonabgriff, begrenzt Strom vom Bus</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF4702T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25819"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2f0deb6a-c443-556d-b6a2-14cac74ecb44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R25">
+      <value>1M</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Arbeitspunkt ATT</description>
+      <fields>
+        <field name="MPN">0402WGF1004TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C26083</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Arbeitspunkt ATT</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1004TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C26083"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9469722-4aec-58b5-910f-8090bf541e71</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R26">
+      <value>470R</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Abschwaecher -40 dB</description>
+      <fields>
+        <field name="MPN">0402WGF4700TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25117</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Abschwaecher -40 dB</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4700TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25117"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e2b45214-be76-511a-91ba-002cdfbeaf5b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R27">
+      <value>2.2k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Tiefpass 7,2 kHz</description>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25879</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Tiefpass 7,2 kHz</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25879"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>690414bf-e9d8-5a1e-b744-795fd5af86fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R28">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Arbeitspunkt oben</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Arbeitspunkt oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05a97a5a-f05d-5d67-8357-9a7f22a47f4a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R29">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Arbeitspunkt unten</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Arbeitspunkt unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77142416-3a26-5c25-9cba-62558e192cf1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>4.7k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>I2C-Pull-up</description>
+      <fields>
+        <field name="MPN">0402WGF4701TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25900</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">I2C-Pull-up</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4701TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25900"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe941153-3835-5800-9c31-069423e38b72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>4.7k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>I2C-Pull-up</description>
+      <fields>
+        <field name="MPN">0402WGF4701TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25900</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">I2C-Pull-up</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4701TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25900"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>924f68b2-daf7-595b-8d21-5edb704252fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>4.7k</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Begrenzung Einspeisung</description>
+      <fields>
+        <field name="MPN">0603WAF4701T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C23162</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Begrenzung Einspeisung</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF4701T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>746b6119-e515-53c9-9f1e-68baacaa870f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>4.7k</value>
+      <footprint>Sprint:R_0603_1608Metric</footprint>
+      <description>Begrenzung Einspeisung</description>
+      <fields>
+        <field name="MPN">0603WAF4701T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C23162</field>
+        <field name="Footprint">Sprint:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Begrenzung Einspeisung</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF4701T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>190a6f75-5cf1-5e0d-964b-67f92a3daf47</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R34">
+      <value>100k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Arbeitspunkt Treiber</description>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Arbeitspunkt Treiber</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d87a579a-0fe5-5734-b71c-27a7a0df54ed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R35">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Verstaerkung 2</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Verstaerkung 2</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2747a0d7-3e65-597a-a73f-32e5055db68c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R36">
+      <value>10k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Verstaerkung 2</description>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Verstaerkung 2</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad2908fe-e038-5b12-bd13-69ff43418362</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R37">
+      <value>10R</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>Filter A3V3</description>
+      <fields>
+        <field name="MPN">0402WGF100JTCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25077</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Filter A3V3</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF100JTCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25077"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>135ac9e3-f1e2-5b18-a400-0f81b9cfaf1d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R38">
+      <value>470k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>3V3-Teiler oben</description>
+      <fields>
+        <field name="MPN">0402WGF4703TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25790</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">3V3-Teiler oben</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF4703TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25790"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e60d123-4e7c-521a-a124-6f2933b48bc5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R39">
+      <value>330k</value>
+      <footprint>Sprint:R_0402_1005Metric</footprint>
+      <description>3V3-Teiler unten</description>
+      <fields>
+        <field name="MPN">0402WGF3303TCE</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25778</field>
+        <field name="Footprint">Sprint:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">3V3-Teiler unten</field>
+      </fields>
+      <libsource lib="Sprint" part="R" description="Resistor"/>
+      <property name="MPN" value="0402WGF3303TCE"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25778"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>393502d5-2a6b-58d6-a5ed-57d87cf3b6ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>BUS+</value>
+      <footprint>Sprint:TestPoint_Pad_D1.5mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db98d7e3-6389-59f7-b9a8-d670beb23a9a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>VBUF</value>
+      <footprint>Sprint:TestPoint_Pad_D1.5mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dca87bc8-a940-5779-87df-2c1d6ceb6cad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>MIC_P</value>
+      <footprint>Sprint:TestPoint_Pad_D1.0mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>671ebade-566f-5563-9262-197ee6fce7df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>DAC_P</value>
+      <footprint>Sprint:TestPoint_Pad_D1.0mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5929b7fe-906d-5e86-ba4c-bb12274eac12</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>3V3E</value>
+      <footprint>Sprint:TestPoint_Pad_D1.0mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f157ef94-73ba-5995-b808-b61bce664cd8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>GND</value>
+      <footprint>Sprint:TestPoint_Pad_D1.0mm</footprint>
+      <description>Pruefpunkt Unterseite</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
+        <field name="Footprint">Sprint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pruefpunkt Unterseite</field>
+      </fields>
+      <libsource lib="Sprint" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d8da89d-b31b-5317-9c04-69e367031c48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>LM317DCYR</value>
+      <footprint>Sprint:SOT-223-3_TabPin2</footprint>
+      <description>Linearregler als Konstantstromquelle</description>
+      <fields>
+        <field name="MPN">LM317DCYR</field>
+        <field name="Manufacturer">UMW</field>
+        <field name="LCSC">C3014305</field>
+        <field name="Footprint">Sprint:SOT-223-3_TabPin2</field>
+        <field name="Datasheet"/>
+        <field name="Description">Linearregler als Konstantstromquelle</field>
+      </fields>
+      <libsource lib="Sprint" part="LM317_SOT-223" description="1.5A 35V Adjustable Linear Regulator, SOT-223"/>
+      <property name="MPN" value="LM317DCYR"/>
+      <property name="Manufacturer" value="UMW"/>
+      <property name="LCSC" value="C3014305"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="Adjustable Voltage Regulator 1A Positive"/>
+      <property name="ki_fp_filters" value="SOT?223*TabPin2*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79adab8d-d884-58c5-a02f-96aa4165bc7b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TPS54202DDCR</value>
+      <footprint>Sprint:TSOT-23-6</footprint>
+      <description>Buck 28 V 2 A 500 kHz</description>
+      <fields>
+        <field name="MPN">TPS54202DDCR</field>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="LCSC">C191884</field>
+        <field name="Footprint">Sprint:TSOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description">Buck 28 V 2 A 500 kHz</field>
+      </fields>
+      <libsource lib="Sprint" part="TPS54202DDC" description="2A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6"/>
+      <property name="MPN" value="TPS54202DDCR"/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="LCSC" value="C191884"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="switching buck converter power-supply voltage regulator emi spread spectrum"/>
+      <property name="ki_fp_filters" value="TSOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f53948b-e196-5b41-add2-c5c22e4bb899</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="6"/>
+            <pin num="2"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>LM393DR2G</value>
+      <footprint>Sprint:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <description>Doppelkomparator</description>
+      <fields>
+        <field name="MPN">LM393DR2G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C7955</field>
+        <field name="Footprint">Sprint:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Doppelkomparator</field>
+      </fields>
+      <libsource lib="Sprint" part="LM393" description="Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8"/>
+      <property name="MPN" value="LM393DR2G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C7955"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="cmp open collector"/>
+      <property name="ki_fp_filters" value="SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>425233fc-1fe1-5be7-88fc-a5cea2e8bf52 b3ff26ee-64b5-59e0-b8e6-4a416b79a33e 2514f067-6539-59f8-9bc7-5d18e04ed047</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>ES8311</value>
+      <footprint>Sprint:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm</footprint>
+      <description>Audio-Codec ADC + DAC, I2S/I2C</description>
+      <fields>
+        <field name="MPN">ES8311</field>
+        <field name="Manufacturer">Everest Semiconductor</field>
+        <field name="LCSC">C962342</field>
+        <field name="Footprint">Sprint:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Audio-Codec ADC + DAC, I2S/I2C</field>
+      </fields>
+      <libsource lib="Sprint" part="ES8311" description="Audio-Codec, I2S/I2C, QFN-20"/>
+      <property name="MPN" value="ES8311"/>
+      <property name="Manufacturer" value="Everest Semiconductor"/>
+      <property name="LCSC" value="C962342"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_fp_filters" value="QFN?20*3x3mm*P0.4mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18156346-a127-5456-bea0-9ab2d6fd3ca2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="21"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="13"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>MCP6004T-I/ST</value>
+      <footprint>Sprint:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <description>Vierfach-Operationsverstaerker</description>
+      <fields>
+        <field name="MPN">MCP6004T-I/ST</field>
+        <field name="Manufacturer">Microchip</field>
+        <field name="LCSC">C50282</field>
+        <field name="Footprint">Sprint:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Vierfach-Operationsverstaerker</field>
+      </fields>
+      <libsource lib="Sprint" part="MCP6004" description="1MHz, Low-Power Op Amp, DIP-14/SOIC-14/TSSOP-14"/>
+      <property name="MPN" value="MCP6004T-I/ST"/>
+      <property name="Manufacturer" value="Microchip"/>
+      <property name="LCSC" value="C50282"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="quad opamp"/>
+      <property name="ki_fp_filters" value="SOIC*3.9x8.7mm*P1.27mm* DIP*W7.62mm* TSSOP*4.4x5mm*P0.65mm* SSOP*5.3x6.2mm*P0.65mm* MSOP*3x3mm*P0.5mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bbcde645-fd7f-5e32-a41f-943d92e8af01 52146b64-3171-53ee-9b33-a7edb6359e49 8ac1666c-3ca9-5f1a-bbd9-1c002a9fec1a e05d5f5f-adb1-54e1-851e-b523ea6abae4 393e7657-fcf8-5b7f-8631-5a5b4766301b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+        <unit name="D">
+          <pins>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+          </pins>
+        </unit>
+        <unit name="E">
+          <pins>
+            <pin num="4"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Z1">
+      <value>1SMB5931BT3G</value>
+      <footprint>Sprint:D_SMB</footprint>
+      <description>Z-Diode 18 V 3 W</description>
+      <fields>
+        <field name="MPN">1SMB5931BT3G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C146740</field>
+        <field name="Footprint">Sprint:D_SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description">Z-Diode 18 V 3 W</field>
+      </fields>
+      <libsource lib="Sprint" part="D_Zener" description="Zener diode"/>
+      <property name="MPN" value="1SMB5931BT3G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C146740"/>
+      <property name="Sheetname" value="sprint-scs"/>
+      <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c627d802-9c9c-5b13-889e-b45315c61f74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Sprint" part="2N7002">
+      <description>0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23</description>
+      <docs>https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">2N7002</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF</field>
+        <field name="Description">0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="AO3400A">
+      <description>30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23</description>
+      <docs>http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO3400A</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf</field>
+        <field name="Description">30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="BAT54S">
+      <description>Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323</description>
+      <docs>https://www.diodes.com/assets/Datasheets/ds11005.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAT54S</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/ds11005.pdf</field>
+        <field name="Description">Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+        <pin num="3" name="COM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="BC817">
+      <description>0.8A Ic, 45V Vce, NPN Transistor, SOT-23</description>
+      <docs>https://www.onsemi.com/pub/Collateral/BC818-D.pdf</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BC817</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/pub/Collateral/BC818-D.pdf</field>
+        <field name="Description">0.8A Ic, 45V Vce, NPN Transistor, SOT-23</field>
+        <field name="Sim.Device">NPN</field>
+        <field name="Sim.Pins">1=B 2=E 3=C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="Conn_01x15">
+      <description>Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>PinSocket_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x15</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+        <pin num="15" name="Pin_15" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="D_TVS">
+      <description>Bidirectional transient-voltage-suppression diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_TVS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Bidirectional transient-voltage-suppression diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="A2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="D_Zener">
+      <description>Zener diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Zener</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Zener diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="ES8311">
+      <description>Audio-Codec, I2S/I2C, QFN-20</description>
+      <docs>https://dl.espressif.com/dl/schematics/Audio_ES8311.pdf</docs>
+      <footprints>
+        <fp>QFN?20*3x3mm*P0.4mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ES8311</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://dl.espressif.com/dl/schematics/Audio_ES8311.pdf</field>
+        <field name="Description">Audio-Codec, I2S/I2C, QFN-20</field>
+      </fields>
+      <pins>
+        <pin num="1" name="CCLK" type="input"/>
+        <pin num="2" name="MCLK" type="input"/>
+        <pin num="3" name="PVDD" type="power_in"/>
+        <pin num="4" name="DVDD" type="power_in"/>
+        <pin num="5" name="DGND" type="power_in"/>
+        <pin num="6" name="SCLK" type="input"/>
+        <pin num="7" name="ASDOUT" type="output"/>
+        <pin num="8" name="LRCK" type="input"/>
+        <pin num="9" name="DSDIN" type="input"/>
+        <pin num="10" name="AGND" type="power_in"/>
+        <pin num="11" name="AVDD" type="power_in"/>
+        <pin num="12" name="OUTP" type="output"/>
+        <pin num="13" name="OUTN" type="output"/>
+        <pin num="14" name="DACVREF" type="passive"/>
+        <pin num="15" name="ADCVREF" type="passive"/>
+        <pin num="16" name="VMID" type="passive"/>
+        <pin num="17" name="MIC1N" type="input"/>
+        <pin num="18" name="MIC1P" type="input"/>
+        <pin num="19" name="CDATA" type="bidirectional"/>
+        <pin num="20" name="CE" type="input"/>
+        <pin num="21" name="EP" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="Fiducial">
+      <description>Fiducial Marker</description>
+      <footprints>
+        <fp>Fiducial*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FID</field>
+        <field name="Value">Fiducial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fiducial Marker</field>
+      </fields>
+    </libpart>
+    <libpart lib="Sprint" part="L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="LM317_SOT-223">
+      <description>1.5A 35V Adjustable Linear Regulator, SOT-223</description>
+      <docs>http://www.ti.com/lit/ds/symlink/lm317.pdf</docs>
+      <footprints>
+        <fp>SOT?223*TabPin2*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM317_SOT-223</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-223-3_TabPin2</field>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/lm317.pdf</field>
+        <field name="Description">1.5A 35V Adjustable Linear Regulator, SOT-223</field>
+      </fields>
+      <pins>
+        <pin num="1" name="ADJ" type="input"/>
+        <pin num="2" name="VO" type="power_out"/>
+        <pin num="3" name="VI" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="LM393">
+      <description>Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8</description>
+      <docs>http://www.ti.com/lit/ds/symlink/lm393.pdf</docs>
+      <footprints>
+        <fp>SOIC*3.9x4.9mm*P1.27mm*</fp>
+        <fp>DIP*W7.62mm*</fp>
+        <fp>SOP*5.28x5.23mm*P1.27mm*</fp>
+        <fp>VSSOP*3x3mm*P0.65mm*</fp>
+        <fp>TSSOP*4.4x3mm*P0.65mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM393</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/lm393.pdf</field>
+        <field name="Description">Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="open_collector"/>
+        <pin num="2" name="-" type="input"/>
+        <pin num="3" name="+" type="input"/>
+        <pin num="4" name="V-" type="power_in"/>
+        <pin num="5" name="+" type="input"/>
+        <pin num="6" name="-" type="input"/>
+        <pin num="7" name="" type="open_collector"/>
+        <pin num="8" name="V+" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="MCP6004">
+      <description>1MHz, Low-Power Op Amp, DIP-14/SOIC-14/TSSOP-14</description>
+      <docs>http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf</docs>
+      <footprints>
+        <fp>SOIC*3.9x8.7mm*P1.27mm*</fp>
+        <fp>DIP*W7.62mm*</fp>
+        <fp>TSSOP*4.4x5mm*P0.65mm*</fp>
+        <fp>SSOP*5.3x6.2mm*P0.65mm*</fp>
+        <fp>MSOP*3x3mm*P0.5mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MCP6004</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf</field>
+        <field name="Description">1MHz, Low-Power Op Amp, DIP-14/SOIC-14/TSSOP-14</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="-" type="input"/>
+        <pin num="3" name="+" type="input"/>
+        <pin num="4" name="V+" type="power_in"/>
+        <pin num="5" name="+" type="input"/>
+        <pin num="6" name="-" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="" type="output"/>
+        <pin num="9" name="-" type="input"/>
+        <pin num="10" name="+" type="input"/>
+        <pin num="11" name="V-" type="power_in"/>
+        <pin num="12" name="+" type="input"/>
+        <pin num="13" name="-" type="input"/>
+        <pin num="14" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="Polyfuse">
+      <description>Resettable fuse, polymeric positive temperature coefficient</description>
+      <footprints>
+        <fp>*polyfuse*</fp>
+        <fp>*PTC*</fp>
+        <fp>Fuse_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Polyfuse</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resettable fuse, polymeric positive temperature coefficient</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="Screw_Terminal_01x02">
+      <description>Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>KF350*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Screw_Terminal_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="SolderJumper_2_Bridged">
+      <description>Solder Jumper, 2-pole, closed/bridged</description>
+      <footprints>
+        <fp>SolderJumper*Bridged*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Bridged</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, closed/bridged</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="SolderJumper_2_Open">
+      <description>Solder Jumper, 2-pole, open</description>
+      <footprints>
+        <fp>SolderJumper*Open*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, open</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="TPS54202DDC">
+      <description>2A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6</description>
+      <docs>http://www.ti.com/lit/ds/symlink/tps54202.pdf</docs>
+      <footprints>
+        <fp>TSOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS54202DDC</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tps54202.pdf</field>
+        <field name="Description">2A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="SW" type="power_out"/>
+        <pin num="3" name="VIN" type="power_in"/>
+        <pin num="4" name="FB" type="input"/>
+        <pin num="5" name="EN" type="input"/>
+        <pin num="6" name="BOOT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sprint" part="TestPoint">
+      <description>test point</description>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Sprint">
+      <uri>${KIPRJMOD}/Sprint.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R37" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="-_6" pintype="input"/>
+      <node ref="U3" pin="8" pinfunction="V+_8" pintype="power_in"/>
+    </net>
+    <net code="2" name="/3V3E" class="Default">
+      <node ref="JL" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="/A" class="Default">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="+_3" pintype="input"/>
+    </net>
+    <net code="4" name="/A3V3" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C26" pin="1" pintype="passive"/>
+      <node ref="D6" pin="2" pinfunction="K_2" pintype="passive"/>
+      <node ref="D7" pin="2" pinfunction="K_2" pintype="passive"/>
+      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="U4" pin="11" pinfunction="AVDD_11" pintype="power_in"/>
+      <node ref="U4" pin="3" pinfunction="PVDD_3" pintype="power_in"/>
+      <node ref="U4" pin="4" pinfunction="DVDD_4" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="V+_4" pintype="power_in"/>
+    </net>
+    <net code="5" name="/ADC" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="JR" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/ADCREF" class="Default">
+      <node ref="C23" pin="1" pintype="passive"/>
+      <node ref="U4" pin="15" pinfunction="ADCVREF_15" pintype="passive"/>
+    </net>
+    <net code="7" name="/ADC_3V3" class="Default">
+      <node ref="C29" pin="1" pintype="passive"/>
+      <node ref="JR" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="R38" pin="2" pintype="passive"/>
+      <node ref="R39" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/ADOUT" class="Default">
+      <node ref="JR" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="ASDOUT_7" pintype="output"/>
+    </net>
+    <net code="9" name="/ATT" class="Default">
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="D6" pin="3" pinfunction="COM_3" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="+_3" pintype="input"/>
+    </net>
+    <net code="10" name="/B" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="-_2" pintype="input"/>
+    </net>
+    <net code="11" name="/BASE" class="Default">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="/BCLK" class="Default">
+      <node ref="JL" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="SCLK_6" pintype="input"/>
+    </net>
+    <net code="13" name="/BIAS" class="Default">
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="U5" pin="12" pinfunction="+_12" pintype="input"/>
+      <node ref="U5" pin="6" pinfunction="-_6" pintype="input"/>
+      <node ref="U5" pin="7" pintype="output"/>
+    </net>
+    <net code="14" name="/BIAS_RAW" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="+_5" pintype="input"/>
+    </net>
+    <net code="15" name="/BST" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="BOOT_6" pintype="passive"/>
+    </net>
+    <net code="16" name="/BUS+" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="JP_TX" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="17" name="/BUS_IN" class="Default">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    </net>
+    <net code="18" name="/COL" class="Default">
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+    </net>
+    <net code="19" name="/DACREF" class="Default">
+      <node ref="C24" pin="1" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="DACVREF_14" pintype="passive"/>
+    </net>
+    <net code="20" name="/DAC_AC" class="Default">
+      <node ref="C27" pin="2" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
+      <node ref="U5" pin="10" pinfunction="+_10" pintype="input"/>
+    </net>
+    <net code="21" name="/DAC_P" class="Default">
+      <node ref="C27" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="OUTP_12" pintype="output"/>
+    </net>
+    <net code="22" name="/DAIN" class="Default">
+      <node ref="JL" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="DSDIN_9" pintype="input"/>
+    </net>
+    <net code="23" name="/DRIVE" class="Default">
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="D7" pin="3" pinfunction="COM_3" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+      <node ref="U5" pin="8" pintype="output"/>
+    </net>
+    <net code="24" name="/DRIVE_FB" class="Default">
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R36" pin="1" pintype="passive"/>
+      <node ref="U5" pin="9" pinfunction="-_9" pintype="input"/>
+    </net>
+    <net code="25" name="/EN" class="Default">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="EN_5" pintype="input"/>
+    </net>
+    <net code="26" name="/FB" class="Default">
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="FB_4" pintype="input"/>
+    </net>
+    <net code="27" name="/INJ_AC" class="Default">
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="/INJ_LIMIT" class="Default">
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="/INJ_MID" class="Default">
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="C22" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="/INJ_OPEN" class="Default">
+      <node ref="JP_TX" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="/ISET" class="Default">
+      <node ref="JR" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="Q3" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+    </net>
+    <net code="32" name="/ISRC" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/LMOUT" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="VO_2" pintype="power_out"/>
+    </net>
+    <net code="34" name="/LRCK" class="Default">
+      <node ref="JL" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="LRCK_8" pintype="input"/>
+    </net>
+    <net code="35" name="/MIC_N" class="Default">
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="U4" pin="17" pinfunction="MIC1N_17" pintype="input"/>
+    </net>
+    <net code="36" name="/MIC_P" class="Default">
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="18" pinfunction="MIC1P_18" pintype="input"/>
+    </net>
+    <net code="37" name="/MID" class="Default">
+      <node ref="Q2" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="38" name="/RX" class="Default">
+      <node ref="JR" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U3" pin="1" pintype="open_collector"/>
+    </net>
+    <net code="39" name="/SCL" class="Default">
+      <node ref="JL" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="CCLK_1" pintype="input"/>
+    </net>
+    <net code="40" name="/SDA" class="Default">
+      <node ref="JL" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="U4" pin="19" pinfunction="CDATA_19" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="/SW" class="Default">
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="SW_2" pintype="power_out"/>
+    </net>
+    <net code="42" name="/SWD" class="Default">
+      <node ref="Q3" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="/SWG" class="Default">
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+    </net>
+    <net code="44" name="/TON_BUF" class="Default">
+      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="U5" pin="1" pintype="output"/>
+      <node ref="U5" pin="2" pinfunction="-_2" pintype="input"/>
+    </net>
+    <net code="45" name="/TON_HV" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+    </net>
+    <net code="46" name="/TON_LP" class="Default">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+    </net>
+    <net code="47" name="/TX" class="Default">
+      <node ref="JR" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="48" name="/TXR" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+    </net>
+    <net code="49" name="/TX_AC" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="50" name="/UNUSED_FB" class="Default">
+      <node ref="U5" pin="13" pinfunction="-_13" pintype="input"/>
+      <node ref="U5" pin="14" pintype="output"/>
+    </net>
+    <net code="51" name="/VBUF" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="ADJ_1" pintype="input"/>
+      <node ref="U2" pin="3" pinfunction="VIN_3" pintype="power_in"/>
+      <node ref="Z1" pin="1" pinfunction="K_1" pintype="passive"/>
+    </net>
+    <net code="52" name="/VIN" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VI_3" pintype="power_in"/>
+    </net>
+    <net code="53" name="/VMID" class="Default">
+      <node ref="C25" pin="1" pintype="passive"/>
+      <node ref="U4" pin="16" pinfunction="VMID_16" pintype="passive"/>
+    </net>
+    <net code="54" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="C24" pin="2" pintype="passive"/>
+      <node ref="C25" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
+      <node ref="C29" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="JL" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="JR" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U3" pin="4" pinfunction="V-_4" pintype="power_in"/>
+      <node ref="U3" pin="5" pinfunction="+_5" pintype="input"/>
+      <node ref="U4" pin="10" pinfunction="AGND_10" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="MCLK_2" pintype="input"/>
+      <node ref="U4" pin="20" pinfunction="CE_20" pintype="input"/>
+      <node ref="U4" pin="21" pinfunction="EP_21" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="DGND_5" pintype="power_in"/>
+      <node ref="U5" pin="11" pinfunction="V-_11" pintype="power_in"/>
+      <node ref="Z1" pin="2" pinfunction="A_2" pintype="passive"/>
+    </net>
+    <net code="55" name="unconnected-(JL-Pin_3-Pad3)" class="Default">
+      <node ref="JL" pin="3" pinfunction="Pin_3_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(JL-Pin_4-Pad4)" class="Default">
+      <node ref="JL" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(JL-Pin_5-Pad5)" class="Default">
+      <node ref="JL" pin="5" pinfunction="Pin_5_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(JL-Pin_8-Pad8)" class="Default">
+      <node ref="JL" pin="8" pinfunction="Pin_8_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(JL-Pin_12-Pad12)" class="Default">
+      <node ref="JL" pin="12" pinfunction="Pin_12_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(JL-Pin_13-Pad13)" class="Default">
+      <node ref="JL" pin="13" pinfunction="Pin_13_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(JL-Pin_14-Pad14)" class="Default">
+      <node ref="JL" pin="14" pinfunction="Pin_14_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(JL-Pin_15-Pad15)" class="Default">
+      <node ref="JL" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(JR-Pin_1-Pad1)" class="Default">
+      <node ref="JR" pin="1" pinfunction="Pin_1_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(JR-Pin_3-Pad3)" class="Default">
+      <node ref="JR" pin="3" pinfunction="Pin_3_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(JR-Pin_4-Pad4)" class="Default">
+      <node ref="JR" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(JR-Pin_5-Pad5)" class="Default">
+      <node ref="JR" pin="5" pinfunction="Pin_5_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(JR-Pin_9-Pad9)" class="Default">
+      <node ref="JR" pin="9" pinfunction="Pin_9_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(JR-Pin_13-Pad13)" class="Default">
+      <node ref="JR" pin="13" pinfunction="Pin_13_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(JR-Pin_14-Pad14)" class="Default">
+      <node ref="JR" pin="14" pinfunction="Pin_14_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(JR-Pin_15-Pad15)" class="Default">
+      <node ref="JR" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U3-Pad7)" class="Default">
+      <node ref="U3" pin="7" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U4-OUTN-Pad13)" class="Default">
+      <node ref="U4" pin="13" pinfunction="OUTN_13" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

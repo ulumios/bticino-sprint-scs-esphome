@@ -1,0 +1,31 @@
+PASS Gerber.zip vollstaendig - B_Cu.gbl, B_Mask.gbs, B_Silkscreen.gbo, Edge_Cuts.gm1, F_Cu.gtl, F_Mask.gts, F_Paste.gtp, F_Silkscreen.gto, In1_Cu.g1, In2_Cu.g2, PTH.drl, job.gbrjob
+PASS Revision in allen Gerbern - Rev 4.0
+PASS ein Erzeugungsstand - ['2026-12-16T22:03']
+PASS Kontur geschlossen - 8 Elemente
+PASS Aussenmass 41 x 52 mm - 41.000 x 52.000
+PASS jede Via-Flaeche gebohrt und umgekehrt - 194 Vias
+PASS jedes THT-Pad gebohrt und umgekehrt - 32 Bohrungen
+PASS Innenlagen: Abstand Bohrung zu fremdem Kupfer - an Flaechen angeschlossen: In1 117, In2 28 von 226 Bohrungen
+PASS jede Bohrung trifft Kupfer auf beiden Aussenlagen - 226 Bohrungen, Durchmesser [0.3, 1.0, 1.1]
+PASS Pads in Gerber = Anschluesse im Schaltplan - 261 Anschluesse
+PASS Netznamen der Gerber-Pads = Schaltplan
+PASS keine Kurzschluesse (Kupferinseln gegen Netze) - einzige Verbindung zweier Netze: JP1 (+3V3/3V3E, gewollte Loetbruecke)
+PASS In1 ist eine zusammenhaengende Masseflaeche - [1656] mm2
+PASS In2 traegt nur die Flaechen +3V3 und A3V3 - [(['+3V3', '/3V3E'], '1295 mm2'), (['/A3V3'], '276 mm2')]
+PASS Innenlagen: kein loses Kupfer - alles ausser den Flaechen gehoert zu Bohrungen
+PASS JP_TX ab Werk offen - Sprechweg elektrisch getrennt
+PASS keine offenen Netze - 54 Netze, je genau eine Kupferinsel
+PASS BOM = CPL = bestueckte Teile des Schaltplans - 88 Teile, 46 BOM-Zeilen
+PASS Stueckzahlen
+PASS LCSC/MPN/Wert/Footprint BOM = Schaltplan
+PASS jede BOM-Zeile mit LCSC-Nummer
+PASS DNP nicht in BOM/CPL
+PASS alles auf der Oberseite
+PASS JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer - groesste Abweichung Padmitte 0.50 mm (C1, andere Padlaenge)
+PASS Loetstopp ueber allen Pads offen
+PASS Paste auf allen SMD-Pads - 218 Pads; Waermeflaeche U4 mit geteilter Paste, 56 % bedeckt
+PASS Loetstopp der Unterseiten-Pads offen - R11, JP_TX, TP1-6
+PASS Vias abgedeckt (kein Maskenfenster, ausser Waermeflaeche U4) - 193 Vias
+PASS Antennenzone kupferfrei (ausser Stiftleisten)
+INFO Kupferflaeche F/In1/In2/B: 69 % / 81 % / 79 % / 78 %
+ERGEBNIS: ALLE PRUEFUNGEN BESTANDEN

@@ -1,0 +1,50 @@
+# Nur vorbereitete Stufe 2; Standarddatei bleibt sprint-scs-v3-messung.yaml.
+# Platine Rev 4.0: Lötbrücke JP_TX auf der Unterseite schließen. Erst nach Messung des Buspegels verwenden.
+packages:
+  messung: !include sprint-scs-v3-messung.yaml
+
+scs_ton_i2s:
+  playback_allowed: true
+
+switch:
+  - platform: template
+    id: sprechen_enable
+    name: "Sprechen freigegeben"
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - lambda: |-
+          id(ton).set_speaking(true);
+          id(sprechen_enable).publish_state(id(ton).is_speaking());
+          if (id(ton).is_speaking()) id(diag_conversation).turn_on();
+    turn_off_action:
+      - lambda: id(ton).set_speaking(false);
+
+# Abheben/Auflegen ist an dieser Sprint bisher NICHT als Telegramm gemessen.
+# Deshalb keine geratenen Busbefehle. Vorbereitete Sperre und Stelle für scs_bticino.send:
+button:
+  - platform: template
+    name: "Abheben vorbereitet – gesperrt"
+    on_press:
+      - logger.log:
+          level: WARN
+          format: "Abheben gesperrt: bestaetigtes scs_bticino-Telegramm fehlt"
+  - platform: template
+    name: "Auflegen"
+    on_press:
+      - switch.turn_off: sprechen_enable
+      - switch.turn_off: ton_enable
+      - switch.turn_off: diag_conversation
+      # Hier nach Busmessung den bestätigten scs_bticino.send-Auflegebefehl ergänzen.
+
+# Aufnahme/Speichern: kein Dienst, kein Dateisystem und keine Automation implementiert.
+# Eine spätere Erweiterung benötigt eine bewusste, gesonderte Freischaltung.
+
+interval:
+  - interval: 500ms
+    then:
+      - if:
+          condition:
+            lambda: return id(sprechen_enable).state && !id(ton).is_speaking();
+          then:
+            - switch.turn_off: sprechen_enable

@@ -1,0 +1,65 @@
+== RX mit gemessenen Busdaten ==
+  Bytes: A8 96 A1 6F A4 FC A3
+  Pulse: 34, Breite am RX-Pin 30.0-35.0 us
+  Abstand Ruhe A-B (Median) 82 mV, im Puls B-A (10-%-Wert) 82 mV
+  Schwelle B wandert waehrend des Telegramms um 0.1 mV
+  Gekoppelte DC-Knoten: A=1.2651 V, B=1.1845 V; tau=1.487 s
+
+== Versorgung aus dem Bus ==
+  Annahmen: Bus 28 V, Wirkungsgrad Buck 82 %, Zener 18 V, ESP-Stromprofile geschaetzt
+  TPS54202: VREF=0.596 V, R15/R16=100k/22k -> Ausgang 3.3051 V
+  EN: steigend 1.21 V / fallend 1.19 V; Ip=0.7 uA immer, Ih=1.55 uA wenn aktiv
+  Modellannahme: 3V3 aus=0 V, an=3.3051 V; Buck-UVLO 4.2/3.7 V typ.
+  R12/R13/R14=100k/10k/68k: Start 15.019 V, Stopp 9.755 V
+  Bei EN steigend max. 1.28 V: Start 15.892 V (sonst Nominalwerte)
+  EN bei VBUF=18.4 V, Buck an: 1.883 V
+  Stromquelle: voll (Q2 an) 50.0 mA, sparsam (Q2 aus) 31.3 mA (1,25 V / R + I_ADJ 50 uA)
+  sparsam (output_power 10 dBm, power_save light) [voll]: Start 0.28 s, Vmin nach Boot 18.2 V, VBUF min (letzte 2 s) 18.2 V, Z1 0.756 W, Abschaltungen 0 -> OK im Modell
+  sparsam (output_power 10 dBm, power_save light) [sparsam ab Connect-Ende]: Start 0.28 s, Vmin nach Boot 18.1 V, VBUF min (letzte 2 s) 18.1 V, Z1 0.409 W, Abschaltungen 0 -> OK im Modell
+  typisch (Standardeinstellungen) [voll]: Start 0.28 s, Vmin nach Boot 18.1 V, VBUF min (letzte 2 s) 18.1 V, Z1 0.588 W, Abschaltungen 0 -> OK im Modell
+  typisch (Standardeinstellungen) [sparsam ab Connect-Ende]: Start 0.28 s, Vmin nach Boot 18.0 V, VBUF min (letzte 2 s) 18.0 V, Z1 0.243 W, Abschaltungen 0 -> OK im Modell
+  Ton-Stream (Codec 12 mA, WLAN dauernd) [voll]: Start 0.28 s, Vmin nach Boot 18.1 V, VBUF min (letzte 2 s) 18.1 V, Z1 0.397 W, Abschaltungen 0 -> OK im Modell
+  Ton-Stream (Codec 12 mA, WLAN dauernd) [sparsam ab Connect-Ende]: Start 0.28 s, Vmin nach Boot 17.9 V, VBUF min (letzte 2 s) 17.9 V, Z1 0.053 W, Abschaltungen 0 -> OK im Modell
+  ungünstig (schlechter Empfang, langer Connect) [voll]: Start 0.28 s, Vmin nach Boot 18.0 V, VBUF min (letzte 2 s) 18.1 V, Z1 0.483 W, Abschaltungen 0 -> OK im Modell
+  ungünstig (schlechter Empfang, langer Connect) [sparsam ab Connect-Ende]: Start 0.28 s, Vmin nach Boot 17.9 V, VBUF min (letzte 2 s) 17.9 V, Z1 0.139 W, Abschaltungen 0 -> OK im Modell
+  ESP aus, Buck aus (erzwungen), voll: Zener 18.40 V, 49.74 mA, 0.915 W (Z1 1SMB5931B, 3 W Nennwert)
+  ESP abgetrennt, Buck an, voll: Zener 18.39 V, 49.24 mA, 0.906 W (Z1 1SMB5931B, 3 W Nennwert)
+  ESP abgetrennt, Buck an, sparsam: Zener 18.24 V, 30.59 mA, 0.558 W (Z1 1SMB5931B, 3 W Nennwert)
+== Umschaltung Q2 (AO3400A), Gate aus BUS+ ==
+  GPIO25 hochohmig/LOW (ESP aus, Boot): Vgs >= 2.24 V (Bus 26-30 V, VBUF <= 19 V) -> Q2 an -> voll
+  GPIO25 HIGH: Vgs <= -0.24 V (VBUF 9,7-20 V) -> Q2 aus -> sparsam
+  |Vgs| max 9.59 V (AO3400A max 12 V); bei Bus 28,3 V/VBUF 18,4 V an 3.17 V, aus -0.70 V
+== Pufferspannung an GPIO34 ==
+  R22/R23 = 470k/33k, Faktor 15.2424 (VBUF = U_ADC * 15.2424); C11 100 nF, tau 3.1 ms
+  VBUF  9.8 V -> ADC 0.643 V, Last 19.5 uA
+  VBUF 15.0 V -> ADC 0.984 V, Last 29.8 uA
+  VBUF 18.4 V -> ADC 1.207 V, Last 36.6 uA
+  VBUF 20.0 V -> ADC 1.312 V, Last 39.8 uA
+== TX mit C10 = 100 nF, R7=330 Ohm, R8=10 k, Klemmdiode D2 ==
+  Annahmen: GPIO 3.3 V ideal, Vbe=0.7 V, Diode -0.6 V; keine Transistor-Speicherzeit
+  9 dominante Bits hintereinander (Byte 0x00): Ib am Pulsende [mA]: 2.66 1.89 1.86 1.85 1.85 1.85 1.85 1.85 1.85
+  Dauer-HIGH an GPIO27: Basisstrom < 0,1 mA nach 127 us -> Q1 sperrt, R10 nicht dauerbelastet
+== TX-Strom und Fehlerfaelle (Rechnung, Bus 28,3 V) ==
+  Sendestrom v2 104.1 mA, Rev 4.0 100.6 mA (-3.4 %), mit R11 = 4,7k 106.3 mA (+2.2 % gegen v2)
+  R10 im Telegramm (nur dominante Bits, schlimmster Fall): 0.83 W, Nennwert 1 W; D4 Spitze 101 mA, Mittel 30 mA (1N4148W: 150 mA Dauer)
+  Verpolung v2: GND -> D2 -> Basis/Kollektor Q1 -> R10 -> BUS+: 100 mA, 2.68 W an R10 (1 W) -> Ueberlast
+  Verpolung Rev 4.0: D4 und D1 sperren; Reststrom nur ueber R3 (100k) und R18 (1M): 0.31 mA
+  Verpolung bei VBUF  0.0 V: Vgs Q2 ohne D5  -9.05 V, mit D5 -0.70 V (Grenze +/-12 V)
+  Verpolung bei VBUF  9.8 V: Vgs Q2 ohne D5 -12.18 V, mit D5 -0.70 V (Grenze +/-12 V)
+  Verpolung bei VBUF 18.4 V: Vgs Q2 ohne D5 -14.93 V, mit D5 -0.70 V (Grenze +/-12 V)
+  F1: Ihold 0,2 A; Betrieb 151 mA Spitze; Spannungsfall bei 50 mA hoechstens 0.14 V
+== Tonweg (Rechnung mit den Bauteilwerten, Buspegel unbekannt) ==
+  Hoeren, R26 470R: 300 Hz -42.9 dB, 1 kHz -42.9 dB, 3,4 kHz -43.3 dB, 100 kHz -62.9 dB
+  Hoeren, R26 5,1k: 300 Hz -23.1 dB, 1 kHz -23.0 dB, 3,4 kHz -23.4 dB, 100 kHz -43.1 dB
+  Hoeren, R26 fehlt: 300 Hz -3.2 dB, 1 kHz -3.2 dB, 3,4 kHz -3.6 dB, 100 kHz -23.3 dB
+  Abschwaecher allein -40.09 dB (Firmware rechnet mit 40,09 dB); Codec-Eingang zieht im Durchlassbereich weitere 2.7 dB ab
+  Bussprung 33 V: hoechstens 0.70 mA ueber R24 in D6, Leistung R24 23 mW (100 mW, kurzzeitig)
+  Sprechen, JP_TX zu, Busimpedanz 50 Ohm (Annahme): hoechstens 5.8 mVrms am Bus
+  Sprechen, JP_TX zu, Busimpedanz 200 Ohm (Annahme): hoechstens 22.9 mVrms am Bus
+  Sprechen, JP_TX zu, Busimpedanz 1000 Ohm (Annahme): hoechstens 105.7 mVrms am Bus
+  Einspeisung, C21 oder C22 durchgeschlagen: kein Gleichstrom; beide durchgeschlagen: 3.0 mA, je 4,7k 43 mW (100 mW)
+  Anstecken an 33 V mit JP_TX zu: Spitze 3.5 mA in D7 (BAT54S 200 mA)
+  Selbstdiagnose: 3,3 V -> GPIO32 1.361 V, Faktor 2.4242
+  Keine Zusage zur Kollektor-Pulstiefe: Busimpedanz und R_TX (270 Ohm) erst am Bus messen.
+  Kein Schaltmodell: L1=15 uH, 500 kHz, Stabilitaet/Ripple und Bauteiltoleranzen nicht simuliert.
+  Simulation ersetzt keine Hardwaremessung; insbesondere EN- und Zener-Temperaturgrenzen offen.

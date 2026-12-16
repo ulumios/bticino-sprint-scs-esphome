@@ -121,11 +121,17 @@ button:
 
 sensor:
   - platform: wifi_signal
+    id: diag_rssi
+    entity_category: diagnostic
     name: "WLAN Signal"
     update_interval: 60s
   - platform: internal_temperature
+    id: diag_temperature
+    entity_category: diagnostic
     name: "ESP Temperatur"
     update_interval: 60s
   - platform: uptime
+    id: diag_uptime
+    entity_category: diagnostic
     name: "Laufzeit"
     update_interval: 60s

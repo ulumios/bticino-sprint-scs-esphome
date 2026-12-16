@@ -1,0 +1,13 @@
+Bohrdatei: eine Via-Bohrung fehlt -> Code 1 | ERGEBNIS: 2 FEHLER: ['jede Via-Flaeche gebohrt und umgekehrt', 'Innenlagen: kein loses Kupfer']
+Bohrdatei: eine THT-Bohrung fehlt -> Code 1 | ERGEBNIS: 2 FEHLER: ['jedes THT-Pad gebohrt und umgekehrt', 'Innenlagen: kein loses Kupfer']
+In1 und In2 vertauscht -> Code 1 | ERGEBNIS: 2 FEHLER: ['In1 ist eine zusammenhaengende Masseflaeche', 'In2 traegt nur die Flaechen +3V3 und A3V3']
+In2 fehlt im ZIP -> Code 1 | PASS Aussenmass 41 x 52 mm - 41.000 x 52.000
+In2: Steg verbindet +3V3 mit A3V3 -> Code 1 | ERGEBNIS: 2 FEHLER: ['keine Kurzschluesse (Kupferinseln gegen Netze)', 'In2 traegt nur die Flaechen +3V3 und A3V3']
+In1: Masse in zwei Teile getrennt -> Code 1 | ERGEBNIS: 1 FEHLER: ['In1 ist eine zusammenhaengende Masseflaeche']
+In1: Signal-Via an Masse (TX bei 12.5/20.0) -> Code 1 | ERGEBNIS: 2 FEHLER: ['keine Kurzschluesse (Kupferinseln gegen Netze)', 'In1 ist eine zusammenhaengende Masseflaeche']
+Oben: Kurzschluss zweier Codec-Pins (Pin 1-2) -> Code 1 | ERGEBNIS: 2 FEHLER: ['keine Kurzschluesse (Kupferinseln gegen Netze)', 'In1 ist eine zusammenhaengende Masseflaeche']
+Unten: JP_TX gebrueckt -> Code 1 | ERGEBNIS: 2 FEHLER: ['keine Kurzschluesse (Kupferinseln gegen Netze)', 'JP_TX ab Werk offen']
+CPL: U4 um 90 Grad gedreht -> Code 1 | ERGEBNIS: 1 FEHLER: ['JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
+CPL: D6 um 180 Grad gedreht -> Code 1 | ERGEBNIS: 1 FEHLER: ['JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
+BOM: U5 falsche LCSC-Nummer -> Code 1 | ERGEBNIS: 2 FEHLER: ['LCSC/MPN/Wert/Footprint BOM = Schaltplan', 'JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
+unveraendert -> Code 0 | ERGEBNIS: ALLE PRUEFUNGEN BESTANDEN

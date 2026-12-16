@@ -1,0 +1,258 @@
+# Gemeinsam für Mess- und Sprechstufe. Keine Speicherung, kein externer Prüfanschluss.
+# Eingangsversorgung der Platine ist VBUF (18 V), NICHT potentialfrei.
+# Abhängigkeiten: ton, vbuf sowie diag_rssi/temperature/uptime aus Phase 2.
+sensor:
+  - platform: adc
+    id: diag_v3
+    name: "ESP 3V3 Spannung"
+    entity_category: diagnostic
+    pin: GPIO32
+    attenuation: 6db
+    update_interval: 5s
+    filters:
+      - multiply: 2.424242424
+  - platform: template
+    id: diag_heap
+    name: "Freier Heap"
+    entity_category: diagnostic
+    unit_of_measurement: "B"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).health().heap;
+  - platform: template
+    id: diag_noise
+    name: "Audio Ruhepegel"
+    entity_category: diagnostic
+    unit_of_measurement: "dBFS"
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: return id(ton).noise_dbfs();
+  - platform: template
+    id: diag_peak
+    name: "Audio Spitzenpegel"
+    entity_category: diagnostic
+    unit_of_measurement: "dBFS"
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: return id(ton).peak_dbfs();
+  - platform: template
+    id: diag_conversation_level
+    name: "Audio Pegel im Gespraech"
+    entity_category: diagnostic
+    unit_of_measurement: "dBFS"
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: return id(ton).conversation_dbfs();
+  - platform: template
+    id: diag_clips
+    name: "Audio Uebersteuerungen"
+    entity_category: diagnostic
+    unit_of_measurement: "Abtastungen"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).clips();
+  - platform: template
+    id: diag_telegrams
+    name: "Bus Telegramme gesamt"
+    entity_category: diagnostic
+    unit_of_measurement: "Telegramme"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).telegrams();
+  - platform: template
+    id: diag_bad
+    name: "Bus Telegramme fehlerhaft"
+    entity_category: diagnostic
+    unit_of_measurement: "Telegramme"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).bad_telegrams();
+  - platform: template
+    id: diag_dropped
+    name: "Bus Telegramme verworfen"
+    entity_category: diagnostic
+    unit_of_measurement: "Ereignisse"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).dropped_telegrams();
+  - platform: template
+    id: diag_bus_age
+    name: "Bus Zeit seit gueltigem Telegramm"
+    entity_category: diagnostic
+    unit_of_measurement: "s"
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(ton).bus_age();
+
+binary_sensor:
+  - platform: template
+    name: "Codec erreichbar"
+    entity_category: diagnostic
+    lambda: return id(ton).codec_ok();
+
+text_sensor:
+  - platform: template
+    name: "Neustartgrund"
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: return std::string(id(ton).reset_reason());
+  - platform: template
+    name: "Selbsttest Ergebnis"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(ton).selftest_result();
+  - platform: template
+    name: "SCS-Modul Zustand"
+    entity_category: diagnostic
+    update_interval: 5s
+    lambda: |-
+      auto s = id(ton).health();
+      s.v3 = id(diag_v3).state;
+      s.input = id(vbuf).state;
+      s.temperature = id(diag_temperature).state;
+      s.rssi = id(diag_rssi).state;
+      scs_diagnose::Limits l;
+      l.v3_min = id(diag_limit_v3_min).state;
+      l.v3_max = id(diag_limit_v3_max).state;
+      l.input_min = id(diag_limit_input_min).state;
+      l.input_max = id(diag_limit_input_max).state;
+      l.temperature = id(diag_limit_temperature).state;
+      l.rssi = id(diag_limit_rssi).state;
+      l.heap = id(diag_limit_heap).state;
+      l.bus_age = id(diag_limit_bus_age).state;
+      l.noise = id(diag_limit_noise).state;
+      l.peak = id(diag_limit_peak).state;
+      return std::string(scs_diagnose::state(s,l));
+
+button:
+  - platform: template
+    name: "Selbsttest"
+    entity_category: diagnostic
+    on_press:
+      - lambda: id(ton).selftest();
+
+# Manuelle Kennzeichnung, da bestätigte Abhebe-/Auflege-Telegramme noch fehlen.
+# Keine automatische Gesprächserkennung vortäuschen.
+switch:
+  - platform: template
+    id: diag_conversation
+    name: "Diagnose Gespraech aktiv"
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - lambda: id(ton).set_conversation(true);
+    turn_off_action:
+      - lambda: id(ton).set_conversation(false);
+
+number:
+  - platform: template
+    id: diag_limit_v3_min
+    name: "Diagnose 3V3 Untergrenze"
+    entity_category: config
+    unit_of_measurement: "V"
+    min_value: 3.0
+    max_value: 3.3
+    step: 0.01
+    initial_value: 3.1
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_v3_max
+    name: "Diagnose 3V3 Obergrenze"
+    entity_category: config
+    unit_of_measurement: "V"
+    min_value: 3.3
+    max_value: 3.6
+    step: 0.01
+    initial_value: 3.5
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_input_min
+    name: "Diagnose Puffer Untergrenze"
+    entity_category: config
+    unit_of_measurement: "V"
+    min_value: 10
+    max_value: 18
+    step: 0.1
+    initial_value: 16
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_input_max
+    name: "Diagnose Puffer Obergrenze"
+    entity_category: config
+    unit_of_measurement: "V"
+    min_value: 18
+    max_value: 22
+    step: 0.1
+    initial_value: 20
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_temperature
+    name: "Diagnose ESP Temperatur Warnung"
+    entity_category: config
+    unit_of_measurement: "°C"
+    min_value: 50
+    max_value: 90
+    step: 1
+    initial_value: 75
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_rssi
+    name: "Diagnose WLAN Untergrenze"
+    entity_category: config
+    unit_of_measurement: "dBm"
+    min_value: -90
+    max_value: -50
+    step: 1
+    initial_value: -75
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_heap
+    name: "Diagnose Heap Untergrenze"
+    entity_category: config
+    unit_of_measurement: "B"
+    min_value: 16000
+    max_value: 80000
+    step: 1000
+    initial_value: 30000
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_bus_age
+    name: "Diagnose Bus Ruhezeit Warnung"
+    entity_category: config
+    unit_of_measurement: "s"
+    min_value: 60
+    max_value: 86400
+    step: 60
+    initial_value: 600
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_noise
+    name: "Diagnose Audio Ruhepegel Warnung"
+    entity_category: config
+    unit_of_measurement: "dBFS"
+    min_value: -90
+    max_value: -20
+    step: 1
+    initial_value: -40
+    restore_value: true
+    optimistic: true
+  - platform: template
+    id: diag_limit_peak
+    name: "Diagnose Audio Spitze Warnung"
+    entity_category: config
+    unit_of_measurement: "dBFS"
+    min_value: -12
+    max_value: 0
+    step: 0.5
+    initial_value: -1
+    restore_value: true
+    optimistic: true

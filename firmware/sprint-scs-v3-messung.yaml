@@ -1,0 +1,121 @@
+# Standard für Platine Rev 4.0 (Firmware-Generation v3). Keine automatische Messung, keine Toneinspeisung, keine Speicherung.
+packages:
+  phase2: !include sprint-scs.yaml
+  diagnose: !include packages/scs-diagnose.yaml
+
+esphome:
+  min_version: 2026.11.3
+  on_boot:
+    priority: -100
+    then:
+      - switch.turn_off: strom_sparsam
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [scs_ton_i2s]
+
+logger:
+  level: WARN
+
+i2c:
+  sda: GPIO19
+  scl: GPIO18
+  scan: false
+  frequency: 100kHz
+
+scs_ton_i2s:
+  id: ton
+  enable_switch: ton_enable
+  address: 0x18
+  port: 7070
+  sample_rate: 16000
+  attenuation_db: 40.09  # Nach Bestückungsänderung R26 anpassen: 20.23 / 0.40.
+  playback_allowed: false
+  lost_samples:
+    name: "Ton Abtastungen verloren"
+  overflows:
+    name: "Ton Puffer-Überlauf"
+  lost_events:
+    name: "Ton Ereignisse verloren"
+  clients:
+    name: "Ton Clients"
+  free_heap:
+    name: "Ton Freier Heap"
+
+switch:
+  - platform: gpio
+    id: strom_sparsam
+    name: "Strom sparsam"
+    pin: GPIO25
+    restore_mode: ALWAYS_OFF  # LOW = voller Strom; Streaming bleibt immer voll.
+    internal: true
+  - platform: template
+    id: ton_enable
+    name: "Tonmessung"
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - switch.turn_off: strom_sparsam
+      - lambda: |-
+          id(ton).start();
+          if (!id(ton).is_enabled()) id(ton_enable).publish_state(false);
+    turn_off_action:
+      - lambda: id(ton).stop();
+
+sensor:
+  - platform: adc
+    pin: GPIO34
+    id: vbuf
+    name: "Versorgungspuffer Spannung"
+    entity_category: diagnostic
+    attenuation: 6db
+    update_interval: 1s
+    filters:
+      - multiply: 15.242424
+    on_value:
+      then:
+        - if:
+            condition:
+              lambda: return !std::isfinite(x) || x < 16.0f;
+            then:
+              - switch.turn_off: strom_sparsam
+              - switch.turn_off: ton_enable
+
+number:
+  - platform: template
+    id: ton_pga
+    name: "Ton PGA"
+    entity_category: config
+    unit_of_measurement: "dB"
+    min_value: 0
+    max_value: 30
+    step: 3
+    initial_value: 0
+    restore_value: false
+    optimistic: false
+    set_action:
+      - lambda: |-
+          id(ton).set_pga_db(x);
+          id(ton_pga).publish_state(id(ton).get_pga_db());
+
+button:
+  - platform: template
+    name: "Mark Klingel"
+    on_press:
+      - lambda: id(ton).mark("Klingel");
+  - platform: template
+    name: "Mark Abgenommen"
+    on_press:
+      - lambda: id(ton).mark("Abgenommen");
+      - switch.turn_on: diag_conversation
+  - platform: template
+    name: "Mark Sprechen"
+    on_press:
+      - lambda: id(ton).mark("Sprechen");
+  - platform: template
+    name: "Mark Aufgelegt"
+    on_press:
+      - lambda: id(ton).mark("Aufgelegt");
+      - switch.turn_off: diag_conversation

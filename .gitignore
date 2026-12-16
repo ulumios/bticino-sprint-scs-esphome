@@ -23,6 +23,14 @@ fp-info-cache
 
 # Temporary exports (unpacked manufacturing files stay versioned)
 *.zip
+!/pcb-rev4/06_Order_Ready/Gerber.zip
 *.bundle
 .DS_Store
 Thumbs.db
+
+# Rev 4.0: library generated locally by gen_sch.py, download cache
+/pcb-rev4/01_Final_Project/Sprint.kicad_sym
+/pcb-rev4/01_Final_Project/*-lib-table
+/pcb-rev4/01_Final_Project/Sprint.pretty/*
+!/pcb-rev4/01_Final_Project/Sprint.pretty/KF350-3.5-2P.kicad_mod
+easyeda_cache/

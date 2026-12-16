@@ -4,11 +4,11 @@
 
 ## Vor der Bestellung lesen
 
-Die Dateien sind Platine **v2** (Siebdruck „Sprint SCS v2“), die empfohlene Fassung. Sie behebt das Problem mit Vias in SMD-Lötpads von v1 ([offener Punkt #11](debugging.de.md)); die Grundschaltung hat sich auf v1 am Bus bewährt (Empfang, Türöffnen, Klingelerkennung, Versorgung nur aus dem Bus).
+> Diese Seite beschreibt Platine **v2**. Der neuere Entwurf mit Ton, Selbstdiagnose und Schutzschaltung ist [Rev 4.0](pcb-rev4.de.md).
+
+Die Dateien sind Platine **v2** (Siebdruck „Sprint SCS v2“), die flache Fassung mit eingelötetem ESP32. Sie behebt das Problem mit Vias in SMD-Lötpads von v1 ([offener Punkt #11](debugging.de.md)); die Grundschaltung hat sich auf v1 am Bus bewährt (Empfang, Türöffnen, Klingelerkennung, Versorgung nur aus dem Bus).
 
 Hinweis: Die v2-Neuerungen Stromumschaltung (GPIO25) und Pufferspannungsmessung (GPIO34) sind simuliert, aber noch nicht am Bus gemessen und in der Firmware noch nicht aktiv.
-
-**Z1 vor der Bestellung prüfen:** Z1 ist eine Z-Diode 18 V / 3 W im Gehäuse SMB (1SMB5931BT3G, LCSC C146740). Die JLC-Teileliste nennt für C146740 fälschlich 550 mW; laut Herstellerdatenblatt sind es 3 W.
 
 **Z1 vor der Bestellung prüfen:** Z1 ist eine Z-Diode 18 V / 3 W im Gehäuse SMB (1SMB5931BT3G, LCSC C146740). Die JLC-Teileliste nennt für C146740 fälschlich 550 mW; laut Herstellerdatenblatt sind es 3 W. Das vor der Bestellung prüfen.
 

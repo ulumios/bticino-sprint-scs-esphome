@@ -4,13 +4,19 @@
 
 An ESP32 interface for the **BTicino Sprint two-wire SCS intercom**, connected to its two BUS terminals. It measures and decodes bus traffic and provides a door-release button through ESPHome and Home Assistant. The final interface board takes power from the bus; the earlier receive-only setup uses an isolated USB supply. This repository contains firmware, measurements, board sources and illustrated build guides.
 
-![Sprint SCS interface PCB, without the ESP32 fitted](pcb/render/3d-iso.png)
+![Sprint SCS board Rev 4.0 without the ESP32 fitted](pcb-rev4/04_Documentation/3D_schraeg.png)
 
-*Render of board v2 (silkscreen “Sprint SCS v2”). See the [board notes](docs/pcb.md).*
+*Render of board Rev 4.0, the latest design. [Rev 4.0 notes](docs/pcb-rev4.md) · [v2 notes](docs/pcb.md)*
 
-> **Status: 12 December 2026.** Phase 1 (measurement and listening) is complete on the test installation. Phase 2 is confirmed on the bus (12 December 2026): telegrams are received, the door-release button opens the door, calls are detected, and bus-only power ran for one hour without a restart. The firmware sends the release (`96 A1 6F A0`) itself five seconds after the open command. Board v2 is the recommended revision: no vias in SMD pads, DRC 0 errors, via check 0 hits, rotation check OK, simulation OK.
+| Board | Contents | Status |
+|---|---|---|
+| **Rev 4.0** ([`pcb-rev4/`](pcb-rev4/)) | door release, bus monitoring, audio, self-diagnosis, protection circuit; ESP32 plugs into female headers; 4 layers | designed and checked on the PC 16 December 2026, **not yet manufactured or tested** |
+| v2 ([`pcb/`](pcb/)) | door release and bus monitoring; ESP32 soldered flat onto male headers; 2 layers | checked on the PC, not yet measured on the bus |
+| v1 | predecessor of v2 | **confirmed on the bus** on 12 December 2026 |
+
+> **Confirmed on the bus (12 December 2026, board v1):** telegrams are received, the door-release button opens the door, calls are detected, and bus-only power ran for one hour without a restart. The firmware sends the release (`96 A1 6F A0`) itself five seconds after the open command.
 >
-> Note: the v2 additions — switchable supply current (GPIO25) and buffer-voltage measurement (GPIO34) — are simulated but not yet measured on the bus, and are not yet active in the firmware.
+> **Not confirmed yet:** everything new in v2 and Rev 4.0, in particular audio, the protection circuit and the higher supply current. Check the installation depth before ordering Rev 4.0.
 
 ## Features
 
@@ -19,7 +25,8 @@ An ESP32 interface for the **BTicino Sprint two-wire SCS intercom**, connected t
 - Door release with automatic release after five seconds (further presses are ignored meanwhile) and a persistent **“Senden freigegeben”** transmit-enable switch.
 - Phase 2 monitoring: received telegrams via the external component, Wi-Fi signal, internal ESP temperature and uptime.
 - Measured entrance-call and floor-call patterns for building your own Home Assistant automations. These automations are not included.
-- KiCad project, board generator, manufacturing files, renders and host-side decoder tests.
+- Rev 4.0 only: audio level measurement through an ES8311 codec, self-diagnosis of supply, bus and codec, and a prepared talk path that is disconnected ex works. Untested on hardware; nothing is recorded.
+- KiCad projects, board generators, manufacturing files, renders and host-side decoder tests.
 
 ## Hardware at a glance
 
@@ -38,14 +45,15 @@ ESP32 ── Wi-Fi / ESPHome API ── Home Assistant
 
 | Connection | Purpose |
 |---|---|
-| GPIO34 / ADC1 | Phase 1 analogue measurement through the divider; on PCB v2 (D34) the buffer-voltage divider instead (not yet configured in firmware) |
+| GPIO34 / ADC1 | Phase 1 analogue measurement through the divider; on v2 and Rev 4.0 (D34) the buffer-voltage divider instead |
 | GPIO26 | Phase 2 RX from LM393; idle HIGH, pulse LOW |
 | GPIO27 | Phase 2 TX; HIGH drives a pulse through the coupling network |
-| GPIO25 | PCB v2 only: supply-current switch (LOW / high-impedance = full ≈ 41.6 mA, HIGH = economy ≈ 27.8 mA); not yet configured in firmware |
+| GPIO25 | Supply-current switch, LOW / high-impedance = full, HIGH = economy. v2: ≈ 41.6 / 27.8 mA, Rev 4.0: ≈ 50.0 / 31.3 mA |
+| GPIO16–19, 21, 32, 35 | Rev 4.0 only: audio codec and 3.3 V measurement, see [pins](docs/pcb-rev4.md#pins) |
 | 3V3, GND | Board supply; GND is connected to BUS− |
 | VIN | Leave unconnected when powering the ESP32 through 3V3 |
 
-Use the classic **ESP32 WROOM-32 / Joy-IT NodeMCU ESP32 USB-C** with 2 × 15 open solder holes, 2.54 mm pitch and 25.4 mm between rows. The PCB is 41 × 52 mm. [Board details and assembly](docs/pcb.md).
+Use the classic **ESP32 WROOM-32 / Joy-IT NodeMCU ESP32 USB-C** with 2 × 15 open solder holes, 2.54 mm pitch and 25.4 mm between rows. Both boards are 41 × 52 mm. Details: [Rev 4.0](docs/pcb-rev4.md), [v2](docs/pcb.md).
 
 ## SCS bus basics
 
@@ -81,9 +89,9 @@ P2–P5 were not characterised. See [measurements](messung/README.md) for captur
 
 ## Quick start
 
-1. **Order board v2.** Read the [revision and fabrication notes](docs/pcb.md): v2 passed the KiCad DRC (0 errors), the rotation check and the via check. Check the Zener power rating of Z1 (see notes) and the manufacturer's preview before ordering.
-2. **Assemble and fit the ESP32.** Inspect the small parts around U2 for sufficient solder. The board uses **male headers**: the ESP32's open holes slide over them and are soldered. Socket strips would add about 8.5 mm, reaching roughly 17 mm overall in a compartment only 15 mm deep. Check polarity, pin labels and clearances before applying power.
-3. **Prepare secrets and flash with the bus disconnected.** Copy [firmware/secrets.yaml.example](firmware/secrets.yaml.example) to `firmware/secrets.yaml` and replace every placeholder. Use [scs-sniffer.yaml](firmware/scs-sniffer.yaml) for ADC measurements or [sprint-scs.yaml](firmware/sprint-scs.yaml) for the comparator/TX board. Both target ESP-IDF. The tested ESPHome version is 2026.11.3. See the [firmware guide](firmware/ANLEITUNG.md) for commands and wiring distinctions.
+1. **Choose and order a board.** For Rev 4.0 read the [Rev 4.0 notes](docs/pcb-rev4.md) and measure the installation depth first. For the flat v2 read the [v2 notes](docs/pcb.md): v2 passed the KiCad DRC (0 errors), the rotation check and the via check. Check the Zener power rating of Z1 (see notes) and the manufacturer's preview before ordering.
+2. **Assemble and fit the ESP32.** Inspect the small parts around U2 for sufficient solder. **Rev 4.0** uses female headers: the ESP32 with its pins is plugged in, which is too tall for a 15 mm compartment; the module can be soldered in directly instead. **v2** uses male headers: the ESP32's open holes slide over them and are soldered. Check polarity, pin labels and clearances before applying power.
+3. **Prepare secrets and flash with the bus disconnected.** Copy [firmware/secrets.yaml.example](firmware/secrets.yaml.example) to `firmware/secrets.yaml` and replace every placeholder. Use [scs-sniffer.yaml](firmware/scs-sniffer.yaml) for ADC measurements [sprint-scs.yaml](firmware/sprint-scs.yaml) for the comparator/TX board, or [sprint-scs-v3-messung.yaml](firmware/sprint-scs-v3-messung.yaml) for Rev 4.0 with audio measurement and diagnosis. All target ESP-IDF. The tested ESPHome version is 2026.11.3. See the [firmware guide](firmware/ANLEITUNG.md) for commands and wiring distinctions.
 4. **Configure Wi-Fi and Home Assistant.** Join the protected `SCS-Sniffer` or `Sprint-SCS` fallback access point, enter your own Wi-Fi details, then add the discovered ESPHome device using your API encryption key. Phase 2 also supports serial Improv. Keep the web login and OTA password private.
 5. **Listen first.** Phase 2 currently defaults to transmitting enabled; turn **“Senden freigegeben” OFF** before tests and verify its state after boot. Confirm local addresses and signal quality before any door-release test. The switch is a software inhibit, not a physical emergency disconnect.
 
@@ -95,9 +103,11 @@ German illustrated guides: [Phase 1](anleitung-phase1.html), [perfboard pin layo
 |---|---|
 | Phase 1 | Measurements and receive-only decoding completed on the test installation |
 | Phase 2 | Confirmed on the bus with board v1 (12 December 2026): telegram reception, door release, call detection, one hour of bus-only power without a restart |
-| Open item #11: PCB v2 | Done in the files: no vias in SMD pads, generator blocks via positions at all pads, `via_check.py` aborts on overlap (v1: 13 hits, v2: 0), DRC clean, silkscreen and manufacturing files regenerated. Recommended revision |
+| Board Rev 4.0 | Design, order files and PC checks complete (ERC 0, DRC 0). Open: installation depth, manufacturing, all measurements on hardware |
+| Audio | Firmware and hardware prepared. Next: measure the audio level on the bus; only then close JP_TX and test talking. Answering a call is not possible yet, no telegram for it is known |
+| Open item #11: PCB v2 | Done in the files: no vias in SMD pads, generator blocks via positions at all pads, `via_check.py` aborts on overlap (v1: 13 hits, v2: 0), DRC clean, silkscreen and manufacturing files regenerated |
 | Open item #12: release | Done: the firmware sends `96 A1 6F A0` five seconds after `96 A1 6F A4` (script `tuer_oeffnen`, mode `single`) |
-| Supply current and buffer voltage (v2) | Hardware present (GPIO25 switch, GPIO34 divider), simulated; firmware configuration pending. Planned: economy current after Wi-Fi connects, back to full below about 16 V buffer voltage |
+| Supply current and buffer voltage | Hardware present (GPIO25 switch, GPIO34 divider), simulated. The Rev 4.0 firmware measures the buffer voltage and stays at full current. Planned: economy current after Wi-Fi connects, back to full below about 16 V buffer voltage |
 | Further work | Confirm bus impedance / 270 Ω TX resistor, loaded pulse depth, thermal behaviour (Zener, regulator) and call automations |
 
 The item numbers refer to the source project's task list, not issues already created in this public repository.
@@ -115,6 +125,8 @@ g++ -std=c++17 -O2 -Ifirmware/components/scs_sniffer firmware/test/test_core.cpp
 /tmp/sprint-scs-test
 ```
 
+The tests `test_codec_core.cpp`, `test_diagnose_core.cpp` and `test_ton_core.cpp` in the same folder build without an include path. Audio tools: `python werkzeuge/test/test_v3.py`; `werkzeuge/ton_empfang.py --nur-pegel` shows levels without storing audio.
+
 ## Safety
 
 Work on an intercom at your own risk and only with permission to access the installation. A short circuit or an incorrect transmitter can disrupt the shared system. Leave station configurators and the existing S1 switch unchanged. Flash by USB with the bus disconnected; on the bus use an isolated supply and never connect an earthed PC or dock. The interface itself is not galvanically isolated.
@@ -125,4 +137,4 @@ Use **“Senden freigegeben”** as the software emergency-stop switch and keep 
 
 Thanks to [r0bb10/ESPHome-SCS-Bridge](https://github.com/r0bb10/ESPHome-SCS-Bridge) for SCS reverse engineering and the external Phase 2 component, [krahabb/esphome](https://github.com/krahabb/esphome/wiki/scs_bridge) for earlier SCS bridge work, and [Mat931/esp32-doorbell-bus-interface](https://github.com/Mat931/esp32-doorbell-bus-interface) for interface inspiration on a different bus. ESPHome and KiCad make the firmware and board workflows possible. See [third-party notices](THIRD_PARTY.md) for exact scope and unresolved rights.
 
-Original software, firmware and documentation: [MIT](LICENSE). Original hardware design and fabrication outputs: [CERN-OHL-P-2.0](pcb/LICENSE). Python tools in `pcb/` remain MIT software. Third-party material retains its own terms. The terminal footprint is now drawn from the manufacturer's datasheet dimensions. **The external transmit component's licence at the pinned revision remains unverified**; it is granted no MIT/CERN rights by this repository.
+Original software, firmware and documentation: [MIT](LICENSE). Original hardware design and fabrication outputs: [CERN-OHL-P-2.0](pcb/LICENSE). Both cover `pcb/` and `pcb-rev4/`; the Python tools there remain MIT software. Third-party material retains its own terms. The terminal footprint is now drawn from the manufacturer's datasheet dimensions. **The external transmit component's licence at the pinned revision remains unverified**; it is granted no MIT/CERN rights by this repository.

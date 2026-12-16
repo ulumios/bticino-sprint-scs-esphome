@@ -8,6 +8,8 @@
 |---|---|---|
 | `scs-sniffer.yaml` | Klassisches ESP32, Spannungsteiler an GPIO34, potentialfreie USB-Versorgung | Phase 1: messen und mitlesen, sendet nichts |
 | `sprint-scs.yaml` | SCS-Platine mit LM393 an GPIO26 und Sendestufe an GPIO27 | Phase 2: Mitlesen und experimenteller Türöffner |
+| `sprint-scs-v3-messung.yaml` | Platine [Rev 4.0](../docs/pcb-rev4.de.md) | wie `sprint-scs.yaml`, zusätzlich Selbstdiagnose und Messung des Tonpegels; an Hardware ungetestet |
+| `sprint-scs-v3-sprechen.yaml` | Rev 4.0 mit geschlossener Lötbrücke JP_TX | vorbereiteter Sprechweg, erst nach der Pegelmessung |
 
 GPIO34 ist kein Ersatz für den Komparatoreingang GPIO26. Die fertige Platine hat nicht automatisch den separaten ADC-Messanschluss. Beide Konfigurationen verwenden ESP-IDF und ein klassisches ESP32. Gebaut, per OTA geflasht und am Bus getestet mit ESPHome **2026.11.3**.
 

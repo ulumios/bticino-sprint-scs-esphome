@@ -4,11 +4,11 @@
 
 ## Read before ordering
 
-The files are board **v2** (silkscreen “Sprint SCS v2”), the recommended revision. It fixes the via-in-SMD-pad defect of v1 ([open item #11](debugging.md)); the basic circuit was proven on v1 on the bus (reception, door release, call detection, bus-only power).
+> This page describes board **v2**. The newer design with audio, self-diagnosis and protection is [Rev 4.0](pcb-rev4.md).
+
+The files are board **v2** (silkscreen “Sprint SCS v2”), the flat variant with a soldered ESP32. It fixes the via-in-SMD-pad defect of v1 ([open item #11](debugging.md)); the basic circuit was proven on v1 on the bus (reception, door release, call detection, bus-only power).
 
 Note: the v2 additions — switchable supply current (GPIO25) and buffer-voltage measurement (GPIO34) — are simulated but not yet measured on the bus, and are not yet active in the firmware.
-
-**Check Z1 before ordering:** Z1 is an 18 V / 3 W Zener in an SMB package (1SMB5931BT3G, LCSC C146740). The JLC parts list wrongly states 550 mW for C146740; the manufacturer's datasheet gives 3 W.
 
 **Check Z1 before ordering:** Z1 is an 18 V / 3 W Zener in an SMB package (1SMB5931BT3G, LCSC C146740). The JLC parts list wrongly states 550 mW for C146740; the manufacturer's datasheet gives 3 W. Verify this before ordering.
 
