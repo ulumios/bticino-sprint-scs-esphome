@@ -16,13 +16,14 @@
 | Audio transmit | – | fitted, but **disconnected ex works** (solder jumper JP_TX open) |
 | Self-diagnosis | buffer voltage (GPIO34) | additionally the 3.3 V rail (GPIO32) and a codec self-test |
 | Supply current (GPIO25) | ≈ 41.6 / 27.8 mA | **≈ 50.0 / 31.3 mA** full / economy |
-| ESP32 | soldered onto male headers | plugged into **female headers** |
+| ESP32 | soldered in | plugged into **low-profile sockets** or soldered in, both by hand |
 
 The full schematic is included: [Schaltplan.pdf](../pcb-rev4/04_Documentation/Schaltplan.pdf).
 
 ## Check before ordering
 
-- **Installation depth.** With female headers the stack needs a calculated 15.2–17.7 mm above the bottom of the board, or 17.2–20.7 mm including solder protrusions. The compartment of the test installation is only **15 mm** deep. Low-profile alternative on the same board: do not fit JL/JR and solder the ESP32 module directly.
+- **ESP32 positions JL/JR are not populated by JLCPCB.** Either solder in two Samtec **SLW-115-01-T-S** sockets per board (1 × 15, 4.57 mm high, ordered separately) and shorten the module's pins to about 2.5 mm, or solder the module in directly and keep its plastic spacer (at least 2.5 mm clearance underneath).
+- **Installation depth.** Calculated total height including about 1 mm of solder protrusion: about 13 mm when soldered in directly or with the sockets and the module's plastic spacer removed, just under 15 mm with sockets and spacer. The compartment of the test installation is **15 mm** deep. Not yet measured on real parts.
 - **Codec U4** (QFN-20, 0.4 mm pitch) and the 0402 parts sit exactly at the limit of JLCPCB's Economic assembly. Whether it is accepted only shows in the order preview.
 - All settings, the preview checklist and a cost estimate are in [Order_Settings.md](../pcb-rev4/06_Order_Ready/Order_Settings.md) (German). Order files: `Gerber.zip`, `BOM.csv` and `CPL.csv` in [pcb-rev4/06_Order_Ready](../pcb-rev4/06_Order_Ready/).
 
@@ -54,7 +55,7 @@ Details, TCP format and limits: [V3-AUDIO.md](../firmware/V3-AUDIO.md) (German).
 |---|---|
 | ERC / DRC including schematic parity (KiCad 10.0.8) | 0 / 0, no open connections |
 | Netlist against the target circuit | 54 nets, 243 connections identical |
-| Polarity and rotation of all 88 parts | 0 deviations |
+| Polarity and rotation of all 86 parts fitted by JLCPCB | 0 deviations |
 | Finished order files, all four layers | 29 of 29 checks passed |
 | Fault injection against that check | 12 of 12 planted faults detected |
 | Supply, transmit, reverse polarity and audio model | passed |

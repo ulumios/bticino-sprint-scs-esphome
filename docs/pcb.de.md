@@ -66,7 +66,7 @@ Maßgeblich sind die aufgedruckten GPIO-Namen. Die ADC-Lochrasterzeichnung kann 
 
 ## Bestückung prüfen
 
-Männliche 1×15-Stiftleisten auf der Trägerplatine verwenden und die offenen Lötaugen des ESP32 darüber verlöten. Buchsenleisten überschreiten die dokumentierte Bauhöhe. Klemme und Leisten werden durch die Platine gesteckt; dokumentiert ist **Standard PCBA**. R11 ist ein optionaler, unbestückter paralleler Sendewiderstand und darf nicht beliebig ergänzt werden. JP1 gehört zur ESP-Versorgungsbrücke; vorgesehenen geschlossenen Zustand und 3V3-Durchgang vor dem Einschalten prüfen.
+Beim Joy-IT-ESP32-Modul sind die Stiftleisten bereits angelötet: Dann JL/JR unbestückt lassen und das Modul direkt einlöten. Die männlichen 1×15-Stiftleisten in den Bestelldateien passen nur zu einem Modul mit offenen Lötaugen. Übliche 8,5-mm-Buchsenleisten überschreiten die dokumentierte Bauhöhe. Klemme und Leisten werden durch die Platine gesteckt; dokumentiert ist **Standard PCBA**. R11 ist ein optionaler, unbestückter paralleler Sendewiderstand und darf nicht beliebig ergänzt werden. JP1 gehört zur ESP-Versorgungsbrücke; vorgesehenen geschlossenen Zustand und 3V3-Durchgang vor dem Einschalten prüfen.
 
 Alle gepolten Teile, das Rückkopplungs-/Einschaltnetzwerk um U2 unter der Lupe kontrollieren; neue Z1 (SMB) mit Kupferflächen und Wärmevias prüfen. Vor Aufsetzen des ESP auf Kurzschlüsse und richtige Versorgungsspannung prüfen. Niemals geerdete USB-Geräte bei angeschlossenem Bus verbinden (siehe Siebdruckhinweis). Mit gesperrtem Senden anfangen und den Bus vor ersten Sendeversuchen beobachten.
 

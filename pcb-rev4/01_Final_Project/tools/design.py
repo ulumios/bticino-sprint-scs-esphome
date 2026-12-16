@@ -63,8 +63,8 @@ PARTS = {
     "D5": ("D", "1N4148W", "D_SOD-123", "C81598", "1N4148W", "Semtech", "Gate-Klemmung Q2", True),
     "R10": ("R", "270R 1W", "R_2512_6332Metric", "C25477", "25121WJ0271T4E", UNI, "R_TX", True),
     "R11": ("R", "DNP", "R_1206_3216Metric", "", "", "", "R_TX-Abgleich, nicht bestueckt", False),
-    "JL": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "C7499333", "ZX-PM2.54-1-15PY", "Megastar", "Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch", True),
-    "JR": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "C7499333", "ZX-PM2.54-1-15PY", "Megastar", "Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch", True),
+    "JL": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "SLW-115-01-T-S", "Samtec", "Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)", False),
+    "JR": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "SLW-115-01-T-S", "Samtec", "Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)", False),
     # Selbstdiagnose 3,3 V
     "R38": ("R", "470k", R04, "C25790", "0402WGF4703TCE", UNI, "3V3-Teiler oben", True),
     "R39": ("R", "330k", R04, "C25778", "0402WGF3303TCE", UNI, "3V3-Teiler unten", True),

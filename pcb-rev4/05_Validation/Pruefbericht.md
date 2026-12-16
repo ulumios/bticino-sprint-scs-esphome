@@ -6,21 +6,23 @@
 | Platine (DRC), alle Schweregrade, mit Schaltplanabgleich | KiCad 10.0.8 | 0 Verstöße, 0 offene Verbindungen, 0 Abweichungen | `DRC.rpt` |
 | Abgeschaltete Prüfungen / Ausnahmen | KiCad 10.0.8 | keine | `ERC.json`, `DRC.json` |
 | Netzliste gegen Sollschaltung | `gen_sch.py` | 54 Netze, 243 Anschlüsse gleich | Ausgabe des Skripts |
-| Polarität und Drehung, alle 88 Teile | `check_rotation.py` | 0 Abweichungen | `Polaritaet_Rotation.md` |
+| Polarität und Drehung, alle 86 von JLC bestückten Teile | `check_rotation.py` | 0 Abweichungen | `Polaritaet_Rotation.md` |
 | Fertige Bestelldateien, alle vier Lagen | `verify_output.py` | 29 von 29 bestanden | `Pruefung_Bestelldateien.txt` |
 | Fehlertest dieser Dateiprüfung | `fehlertest.py` | alle 12 eingebauten Fehler erkannt | `Gegenprobe_Pruefskript.txt` |
 | Rechenmodell Versorgung, Senden, Verpolung, Ton | `simulate.py` | bestanden | `simulation.txt` |
-| Verfügbarkeit, 46 Teilearten | `availability.py` | alle lieferbar, Zeitstempel in der Datei | `03_Assembly/Bauteilverfuegbarkeit.md` |
+| Verfügbarkeit, 45 Teilearten | `availability.py` | alle lieferbar, Zeitstempel in der Datei | `03_Assembly/Bauteilverfuegbarkeit.md` |
 | Firmware-Tests am PC | C++ (MSVC), Python | C++ 4/4; Python 16 bestanden, 1 übersprungen | – |
 | Unabhängige Durchsicht (zweite KI-Instanz) | eigene Skripte, Datenblätter | kein elektrischer Blocker | siehe unten |
 
 `test_core.cpp` ließ sich mit MSVC nur in einer Kopie übersetzen, in der das Windows-Makro `OVERFLOW` aufgehoben ist. Die Quelle ist unverändert.
 
 ## Befunde der Durchsicht
-- **Einbautiefe** vor der Bestellung klären (mechanisch, siehe `Order_Settings.md`).
+- **Einbautiefe:** mit flacher Leiste oder direkt eingelötetem Modul entschärft, aber nicht gemessen (siehe `Order_Settings.md`).
 - **Dauerwärme** bei 50 mA und Kapazitätsverlust von C30: in `Analyse_Elektrik.md` aufgenommen, nicht geändert.
 - **Via in der Wärmefläche von U4:** Etwas Lot kann in die Bohrung laufen. Bei der kleinen Leistung des Codecs hingenommen.
 - Pinzuordnung zur Firmware, Codec, Verstärker, Klemmdioden, Antennenzone, Bauhöhe unter dem Modul: ohne Beanstandung.
+
+Die Durchsicht und die Firmware-Tests stammen vom Stand vor der Änderung an JL/JR. Kupfer und Firmware sind seitdem gleich.
 
 ## Nicht geprüft
 - Echte Maße des ESP-Moduls und Einbautiefe.

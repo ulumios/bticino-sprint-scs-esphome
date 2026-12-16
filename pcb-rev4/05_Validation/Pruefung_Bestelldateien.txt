@@ -1,6 +1,6 @@
 PASS Gerber.zip vollstaendig - B_Cu.gbl, B_Mask.gbs, B_Silkscreen.gbo, Edge_Cuts.gm1, F_Cu.gtl, F_Mask.gts, F_Paste.gtp, F_Silkscreen.gto, In1_Cu.g1, In2_Cu.g2, PTH.drl, job.gbrjob
 PASS Revision in allen Gerbern - Rev 4.0
-PASS ein Erzeugungsstand - ['2026-12-16T22:03']
+PASS ein Erzeugungsstand - ['2026-12-16T23:22']
 PASS Kontur geschlossen - 8 Elemente
 PASS Aussenmass 41 x 52 mm - 41.000 x 52.000
 PASS jede Via-Flaeche gebohrt und umgekehrt - 194 Vias
@@ -15,7 +15,7 @@ PASS In2 traegt nur die Flaechen +3V3 und A3V3 - [(['+3V3', '/3V3E'], '1295 mm2'
 PASS Innenlagen: kein loses Kupfer - alles ausser den Flaechen gehoert zu Bohrungen
 PASS JP_TX ab Werk offen - Sprechweg elektrisch getrennt
 PASS keine offenen Netze - 54 Netze, je genau eine Kupferinsel
-PASS BOM = CPL = bestueckte Teile des Schaltplans - 88 Teile, 46 BOM-Zeilen
+PASS BOM = CPL = bestueckte Teile des Schaltplans - 86 Teile, 45 BOM-Zeilen
 PASS Stueckzahlen
 PASS LCSC/MPN/Wert/Footprint BOM = Schaltplan
 PASS jede BOM-Zeile mit LCSC-Nummer

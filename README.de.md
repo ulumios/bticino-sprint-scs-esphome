@@ -10,8 +10,8 @@ Ein ESP32-Modul für die **BTicino Sprint am SCS-Zweidrahtbus**, angeschlossen a
 
 | Platine | Inhalt | Stand |
 |---|---|---|
-| **Rev 4.0** ([`pcb-rev4/`](pcb-rev4/)) | Türöffner, Mitlesen, Ton, Selbstdiagnose, Schutzschaltung; ESP32 steckt auf Buchsenleisten; 4 Lagen | am 16. Dezember 2026 fertig entwickelt und am PC geprüft, **noch nicht gefertigt oder getestet** |
-| v2 ([`pcb/`](pcb/)) | Türöffner und Mitlesen; ESP32 flach auf Stiftleisten gelötet; 2 Lagen | am PC geprüft, noch nicht am Bus gemessen |
+| **Rev 4.0** ([`pcb-rev4/`](pcb-rev4/)) | Türöffner, Mitlesen, Ton, Selbstdiagnose, Schutzschaltung; ESP32 auf flachen Buchsenleisten oder direkt eingelötet; 4 Lagen | am 16. Dezember 2026 fertig entwickelt und am PC geprüft, **noch nicht gefertigt oder getestet** |
+| v2 ([`pcb/`](pcb/)) | Türöffner und Mitlesen; ESP32 flach eingelötet; 2 Lagen | am PC geprüft, noch nicht am Bus gemessen |
 | v1 | Vorgänger von v2 | am 12. Dezember 2026 **am Bus bestätigt** |
 
 > **Am Bus bestätigt (12. Dezember 2026, Platine v1):** Telegramme werden empfangen, der Türöffner-Button öffnet die Tür, Klingeln wird erkannt, und die Versorgung nur aus dem Bus lief eine Stunde ohne Neustart. Die Firmware sendet das Loslassen (`96 A1 6F A0`) fünf Sekunden nach dem Öffnen-Befehl selbst.
@@ -53,7 +53,7 @@ ESP32 ── WLAN / ESPHome-API ── Home Assistant
 | 3V3, GND | Platinenversorgung; GND ist mit BUS− verbunden |
 | VIN | Bei Versorgung über 3V3 frei lassen |
 
-Verwendet wird der klassische **ESP32 WROOM-32 / Joy-IT NodeMCU ESP32 USB-C** mit 2 × 15 offenen Lötaugen, Raster 2,54 mm und Reihenabstand 25,4 mm. Beide Platinen messen 41 × 52 mm. Einzelheiten: [Rev 4.0](docs/pcb-rev4.de.md), [v2](docs/pcb.de.md).
+Verwendet wird der klassische **ESP32 WROOM-32 / Joy-IT NodeMCU ESP32 USB-C** mit 2 × 15 Anschlüssen, Raster 2,54 mm und Reihenabstand 25,4 mm. Beim hier verwendeten Joy-IT-Modul sind die **Stiftleisten bereits angelötet**. Beide Platinen messen 41 × 52 mm. Einzelheiten: [Rev 4.0](docs/pcb-rev4.de.md), [v2](docs/pcb.de.md).
 
 ## SCS-Bus-Grundlagen
 
@@ -90,7 +90,7 @@ P2–P5 wurden nicht näher untersucht. Herkunft und Grenzen der Aufzeichnungen 
 ## Schnellstart
 
 1. **Platine wählen und bestellen.** Für Rev 4.0 die [Hinweise zu Rev 4.0](docs/pcb-rev4.de.md) lesen und zuerst die Einbautiefe messen. Für die flache v2 die [Hinweise zu v2](docs/pcb.de.md) lesen: v2 besteht die KiCad-DRC (0 Fehler), die Drehungsprüfung und die Via-Prüfung. Vor der Bestellung die Leistung von Z1 (siehe Hinweise) und die Herstellervorschau prüfen.
-2. **Bestücken und ESP32 aufsetzen.** Kleine Bauteile um U2 auf genügend Lot prüfen. **Rev 4.0** hat Buchsenleisten: Der ESP32 mit seinen Stiften wird aufgesteckt. Für ein 15 mm tiefes Fach ist das zu hoch; das Modul lässt sich stattdessen direkt einlöten. **v2** hat Stiftleisten: Die offenen Lötaugen des ESP32 werden darübergeschoben und verlötet. Vor dem Einschalten Polung, Pinbeschriftung und Abstände prüfen.
+2. **Bestücken und ESP32 aufsetzen.** Kleine Bauteile um U2 auf genügend Lot prüfen. **Rev 4.0** kommt ohne ESP32-Steckplätze: entweder zwei flache Buchsenleisten (Samtec SLW-115-01-T-S) einlöten und das Modul mit gekürzten Stiften aufstecken, oder das Modul direkt einlöten. **v2:** Bei einem Modul mit bereits angelöteten Stiften JL/JR unbestückt lassen und das Modul direkt einlöten; die Stiftleisten in den v2-Bestelldateien passen nur zu einem Modul mit offenen Lötaugen. Vor dem Einschalten Polung, Pinbeschriftung und Abstände prüfen.
 3. **Zugangsdaten vorbereiten und ohne Bus flashen.** [firmware/secrets.yaml.example](firmware/secrets.yaml.example) nach `firmware/secrets.yaml` kopieren und alle Platzhalter ersetzen. Für ADC-Messungen [scs-sniffer.yaml](firmware/scs-sniffer.yaml), für die Komparator-/Sendeplatine [sprint-scs.yaml](firmware/sprint-scs.yaml), für Rev 4.0 mit Tonmessung und Diagnose [sprint-scs-v3-messung.yaml](firmware/sprint-scs-v3-messung.yaml) verwenden. Alle nutzen ESP-IDF. Getestet ist ESPHome 2026.11.3. Befehle und Unterschiede der Verdrahtung stehen in der [Firmware-Anleitung](firmware/ANLEITUNG.md).
 4. **WLAN und Home Assistant einrichten.** Mit dem geschützten Hotspot `SCS-Sniffer` oder `Sprint-SCS` verbinden, eigenes WLAN eintragen und das erkannte ESPHome-Gerät mit dem API-Schlüssel hinzufügen. Phase 2 unterstützt zusätzlich Improv über USB. Web-Anmeldung und Update-Passwort privat halten.
 5. **Zuerst nur mitlesen.** In Phase 2 ist Senden derzeit standardmäßig erlaubt. Vor Tests **„Senden freigegeben“ ausschalten** und den Zustand nach dem Start prüfen. Erst nach Prüfung der eigenen Adressen und Signalqualität den Türöffner testen. Der Schalter sperrt die Software; er trennt die Hardware nicht.

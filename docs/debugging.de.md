@@ -40,9 +40,9 @@ Mit USB oben zeigte die historische Vorschau U1-Kühlfahne rechts, Q1-Einzelpin 
 
 Die nicht verfügbare Stiftleiste **C2932704** wurde durch **C124373** (Ckmtw B-2100S15P-A110) ersetzt. U2 wechselte von AP63203WU-7 / C780769 auf **TPS54202DDCR / C191884**, dazu **15 µH / C167837** und **100 kΩ / 22 kΩ** als Rückkopplungsteiler. `check_rotation.py` wurde für v2 erneut ausgeführt und meldet alle Typen OK, auch für die neuen Q2, Q3, Z1 (SMB) und die KF350-Klemme. Vorschau vor der Bestellung prüfen. Die Lieferbarkeit wurde für diese Fassung nicht neu geprüft.
 
-## Warum Stiftleisten statt Buchsen?
+## ESP32 anschließen: Stiftleisten, Buchsen oder direkt einlöten?
 
-Das vorgesehene Joy-IT-ESP32 hat zwei Reihen offener Lötaugen. Auf der Trägerplatine sitzen männliche 1×15-Stiftleisten; das ESP32 wird darübergesetzt und verlötet. Es ist danach nicht einfach abziehbar. Buchsenleisten erhöhen den Aufbau um ungefähr 8,5 mm auf rund 17 mm. Das gemessene Fach ist nur 45 × 70 × 15 mm groß. Vor Kauf und Löten die genaue ESP32-Ausführung prüfen.
+Korrektur: Beim Joy-IT-ESP32 sind die Stiftleisten bereits angelötet; frühere Fassungen dieser Anleitung nannten fälschlich offene Lötaugen. Die männlichen 1×15-Stiftleisten in den v2-Bestelldateien passen deshalb nur zu einem Modul ohne Stiftleisten. Sind die Stifte schon dran, JL/JR unbestückt lassen und das Modul direkt einlöten; es ist danach nicht einfach abziehbar. Übliche 8,5-mm-Buchsenleisten ergeben rund 17 mm Gesamthöhe, das gemessene Fach ist nur 45 × 70 × 15 mm groß. Rev 4.0 lässt die Plätze deshalb frei für flache 4,57-mm-Buchsenleisten oder direktes Einlöten. Vor Kauf und Löten die genaue ESP32-Ausführung prüfen.
 
 ## Loslassen nach fünf Sekunden: offener Punkt #12 (umgesetzt)
 

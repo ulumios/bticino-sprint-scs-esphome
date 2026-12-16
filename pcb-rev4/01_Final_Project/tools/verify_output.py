@@ -181,7 +181,7 @@ refs = {r: b for b in B for r in b["Designator"].split(",")}; fit = {r for r, p 
 chk("BOM = CPL = bestueckte Teile des Schaltplans", set(refs) == set(C) == fit, f"{len(fit)} Teile, {len(B)} BOM-Zeilen"); chk("Stueckzahlen", all(int(b["Quantity"]) == len(b["Designator"].split(",")) for b in B))
 fld = lambda r, n: next((q.text for q in sch[r].iter("field") if q.get("name") == n), None)
 chk("LCSC/MPN/Wert/Footprint BOM = Schaltplan", all(r in sch and b["LCSC Part #"] == fld(r, "LCSC") and b["MPN"] == fld(r, "MPN") and b["Comment"] == sch[r].findtext("value") and sch[r].findtext("footprint") == "Sprint:" + b["Footprint"] for r, b in refs.items()))
-chk("jede BOM-Zeile mit LCSC-Nummer", all(re.fullmatch(r"C\d+", b["LCSC Part #"]) for b in B)); chk("DNP nicht in BOM/CPL", not (({"R11", "JP1", "JP_TX"} | {f"TP{i}" for i in range(1, 7)}) & (set(refs) | set(C)))); chk("alles auf der Oberseite", {r["Layer"] for r in C.values()} == {"Top"})
+chk("jede BOM-Zeile mit LCSC-Nummer", all(re.fullmatch(r"C\d+", b["LCSC Part #"]) for b in B)); chk("DNP nicht in BOM/CPL", not (({"R11", "JP1", "JP_TX", "JL", "JR"} | {f"TP{i}" for i in range(1, 7)}) & (set(refs) | set(C)))); chk("alles auf der Oberseite", {r["Layer"] for r in C.values()} == {"Top"})
 # JLC-Footprint mit CPL-Lage und -Drehung auf die Gerber-Pads legen
 worst = (0, ""); wrong = []
 for r, c in C.items():

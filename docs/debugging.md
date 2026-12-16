@@ -40,9 +40,9 @@ With USB at the top, the historical preview had U1's tab on the right, Q1's sing
 
 Unavailable header **C2932704** was replaced by **C124373** (Ckmtw B-2100S15P-A110). U2 changed from AP63203WU-7 / C780769 to **TPS54202DDCR / C191884**, with **15 µH / C167837** and a **100 kΩ / 22 kΩ** feedback divider. `check_rotation.py` was re-run for v2 and reports all types OK, including the new Q2, Q3, Z1 (SMB) and the KF350 terminal. Check the assembly preview before ordering. Availability has not been rechecked for this release.
 
-## Why male headers instead of sockets?
+## Connecting the ESP32: headers, sockets or direct soldering?
 
-The intended Joy-IT ESP32 board has two rows of open solder holes. Male 1 × 15 headers are fitted to the carrier, the ESP32 is placed over them and soldered. It is not a removable socket connection. Socket strips would add approximately 8.5 mm, reaching about 17 mm total height, exceeding the measured 45 × 70 × 15 mm compartment. Check your exact ESP32 variant before buying or soldering.
+Correction: the Joy-IT ESP32 board comes with its pin headers already soldered on; earlier versions of this guide wrongly described open solder holes. The male 1 × 15 headers in the v2 order files therefore only suit a module without headers. With pins already fitted, leave JL/JR unpopulated and solder the module in directly; it is then not easily removable. Standard 8.5 mm sockets reach about 17 mm total height, exceeding the measured 45 × 70 × 15 mm compartment. Rev 4.0 therefore leaves the positions empty for low-profile 4.57 mm sockets or direct soldering. Check your exact ESP32 variant before buying or soldering.
 
 ## Five-second door-release sequence: open item #12 (implemented)
 

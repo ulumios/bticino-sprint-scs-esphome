@@ -66,7 +66,7 @@ Use the printed GPIO names as the final check. The perfboard ADC drawing can use
 
 ## Assembly checks
 
-Use male 1 × 15 headers on the carrier and solder the ESP32's open holes over them. Socket strips do not fit the documented height budget. Terminal and headers are through-hole parts; the recorded assembly process was **Standard PCBA**. R11 is an optional unpopulated parallel TX resistor; do not populate it casually. JP1 belongs to the ESP supply link; check its intended bridged state and 3V3 continuity before power-up.
+The Joy-IT ESP32 module comes with pin headers already soldered on: in that case have JL/JR left unpopulated and solder the module in directly. The male 1 × 15 headers in the order files only suit a module with open solder holes. Standard 8.5 mm socket strips do not fit the documented height budget. Terminal and headers are through-hole parts; the recorded assembly process was **Standard PCBA**. R11 is an optional unpopulated parallel TX resistor; do not populate it casually. JP1 belongs to the ESP supply link; check its intended bridged state and 3V3 continuity before power-up.
 
 Inspect all polarised parts and the U2 feedback/enable network under magnification; check the new Z1 (SMB) with its copper areas and thermal vias. Check for shorts and correct supply voltage before fitting the ESP. Never attach earthed USB equipment while the bus is connected (see the silkscreen note). Begin with transmit inhibited and observe the bus before testing TX.
 

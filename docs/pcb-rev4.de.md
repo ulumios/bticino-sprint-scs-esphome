@@ -16,13 +16,14 @@
 | Ton sprechen | – | bestückt, aber **ab Werk getrennt** (Lötbrücke JP_TX offen) |
 | Selbstdiagnose | Pufferspannung (GPIO34) | zusätzlich 3,3-V-Schiene (GPIO32) und Codec-Selbsttest |
 | Speisestrom (GPIO25) | ≈ 41,6 / 27,8 mA | **≈ 50,0 / 31,3 mA** voll / sparsam |
-| ESP32 | auf Stiftleisten gelötet | auf **Buchsenleisten** gesteckt |
+| ESP32 | eingelötet | auf **flache Buchsenleisten** gesteckt oder eingelötet, beides von Hand |
 
 Der vollständige Schaltplan liegt bei: [Schaltplan.pdf](../pcb-rev4/04_Documentation/Schaltplan.pdf).
 
 ## Vor der Bestellung klären
 
-- **Einbautiefe.** Mit Buchsenleisten sind ab Platinenunterkante rechnerisch 15,2–17,7 mm nötig, mit Lötüberständen 17,2–20,7 mm. Das Fach der Testanlage ist nur **15 mm** tief. Flache Variante mit derselben Platine: JL/JR nicht bestücken und das ESP32-Modul direkt einlöten.
+- **Die ESP32-Plätze JL/JR bestückt JLCPCB nicht.** Entweder je Platine zwei Buchsenleisten Samtec **SLW-115-01-T-S** (1 × 15, 4,57 mm hoch, separat bestellen) einlöten und die Stifte des Moduls auf etwa 2,5 mm kürzen, oder das Modul direkt einlöten und den Kunststoffsteg dranlassen (mindestens 2,5 mm Luft darunter).
+- **Einbautiefe.** Gerechnete Gesamthöhe mit etwa 1 mm Lötüberstand: rund 13 mm direkt eingelötet oder mit Buchsenleisten ohne Kunststoffsteg, knapp 15 mm mit Buchsenleisten und Steg. Das Fach der Testanlage ist **15 mm** tief. An echten Teilen noch nicht gemessen.
 - **Codec U4** (QFN-20, 0,4 mm Pinabstand) und die 0402-Teile liegen genau an der Grenze der Economic-Bestückung von JLCPCB. Ob sie angenommen werden, zeigt erst die Bestellvorschau.
 - Alle Einstellungen, die Prüfliste für die Vorschau und eine Kostenschätzung stehen in [Order_Settings.md](../pcb-rev4/06_Order_Ready/Order_Settings.md). Bestelldateien: `Gerber.zip`, `BOM.csv` und `CPL.csv` in [pcb-rev4/06_Order_Ready](../pcb-rev4/06_Order_Ready/).
 
@@ -54,7 +55,7 @@ Einzelheiten, TCP-Format und Grenzen: [V3-AUDIO.md](../firmware/V3-AUDIO.md). Ge
 |---|---|
 | ERC / DRC mit Schaltplanabgleich (KiCad 10.0.8) | 0 / 0, keine offenen Verbindungen |
 | Netzliste gegen Sollschaltung | 54 Netze, 243 Anschlüsse gleich |
-| Polarität und Drehung aller 88 Teile | 0 Abweichungen |
+| Polarität und Drehung aller 86 von JLCPCB bestückten Teile | 0 Abweichungen |
 | Fertige Bestelldateien, alle vier Lagen | 29 von 29 Prüfungen bestanden |
 | Gegenprobe mit eingebauten Fehlern | 12 von 12 erkannt |
 | Rechenmodell Versorgung, Senden, Verpolung, Ton | bestanden |

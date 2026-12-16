@@ -48,11 +48,11 @@ def bom(path, refs):
     for r in refs: grp.setdefault(PARTS[r][1:7] + (PARTS[r][7],), []).append(r)
     with open(path, "w", newline="", encoding="utf8") as f:
         w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Manufacturer", "Quantity", "DNP"])
-        for k, rs in sorted(grp.items(), key=lambda kv: key(sorted(kv[1], key=key)[0])): w.writerow([k[0], ",".join(sorted(rs, key=key)), k[1], k[2], k[3], k[4], len(rs), "No" if k[6] else "DNP"])
+        for k, rs in sorted(grp.items(), key=lambda kv: key(sorted(kv[1], key=key)[0])): w.writerow([k[0], ",".join(sorted(rs, key=key)), k[1], k[2], k[3], k[4], len(rs), "No" if k[6] else "selbst einloeten" if rs[0] in ("JL", "JR") else "DNP"])
     return len(grp)
 # gleiche Bauteile mit verschiedener Beschreibung zusammenfassen
 for r, p in list(PARTS.items()): PARTS[r] = p[:6] + ("",) + p[7:]
-n = bom(os.path.join(D3, "BOM.csv"), fit); bom(os.path.join(D3, "BOM_vollstaendig_mit_DNP.csv"), fit | {"R11"})
+n = bom(os.path.join(D3, "BOM.csv"), fit); bom(os.path.join(D3, "BOM_vollstaendig_mit_DNP.csv"), fit | {"R11", "JL", "JR"})
 print("BOM-Zeilen:", n, "| Bauteile:", len(fit))
 for f in ("BOM.csv", "CPL.csv"): shutil.copyfile(os.path.join(D3, f), os.path.join(D6, f))
 shutil.copyfile(os.path.join(D2, "Gerber.zip"), os.path.join(D6, "Gerber.zip"))

@@ -38,8 +38,6 @@
 | D7 | BAT54S | C19726 | SOT-23 | SOT-23_L2.9-W1.3-P1.90-LS2.4-BR | 180 | 180 | 0 | unten/rechts | GND | 1=A/A, 2=K/C, 3=A/C/A/C | 0.28 | OK |
 | F1 | PTC 0.2A 33V | C2977523 | Fuse_1206_3216Metric | F1206 | 270 | 0 | 270 | oben | BUS_IN | ohne Polaritaet | 0.05 | OK |
 | J1 | KF350-3.5-2P | C474892 | KF350-3.5-2P | CONN-TH_P3.50_KF350-3.5-2P | 180 | 0 | 180 | rechts | GND |  | 0.00 | OK |
-| JL | 1x15 2.54mm | C7499333 | PinSocket_1x15_P2.54mm_Vertical | HDR-TH_15P-P2.54-V-F | 0 | 270 | 270 | oben | 3V3E |  | 0.00 | OK |
-| JR | 1x15 2.54mm | C7499333 | PinSocket_1x15_P2.54mm_Vertical | HDR-TH_15P-P2.54-V-F | 0 | 270 | 270 | oben | unconnected-(JR-Pin_1-Pad1) |  | 0.00 | OK |
 | L1 | 15uH | C167837 | L_Changjiang_FNR4020S | IND-SMD_L4.0-W4.0_FNR40XXS | 180 | 0 | 180 | rechts | SW | ohne Polaritaet | 0.00 | OK |
 | Q1 | BC817-40 | C52801 | SOT-23 | SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR | 0 | 180 | 180 | oben/links | BASE | 1=B/1 (JLC-Symbol ohne Namen; KiCad-Symbol BC817 und v1-Hardware), 2=E/2 (wie Pin 1), 3=C/3 (wie Pin 1) | 0.40 | OK |
 | Q2 | AO3400A | C20917 | SOT-23 | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | 0 | 180 | 180 | oben/links | SWG | 1=G/G, 2=S/S, 3=D/D | 0.08 | OK |

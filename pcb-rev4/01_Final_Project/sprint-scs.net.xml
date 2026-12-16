@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>sprint-scs.kicad_sch</source>
-    <date>2026-12-16T22:00:37</date>
+    <date>2026-12-16T23:20:47</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1297,21 +1297,23 @@
     <comp ref="JL">
       <value>1x15 2.54mm</value>
       <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
-      <description>Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</description>
+      <description>Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</description>
       <fields>
-        <field name="MPN">ZX-PM2.54-1-15PY</field>
-        <field name="Manufacturer">Megastar</field>
-        <field name="LCSC">C7499333</field>
+        <field name="MPN">SLW-115-01-T-S</field>
+        <field name="Manufacturer">Samtec</field>
+        <field name="LCSC"/>
         <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description">Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</field>
+        <field name="Description">Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</field>
       </fields>
       <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="ZX-PM2.54-1-15PY"/>
-      <property name="Manufacturer" value="Megastar"/>
-      <property name="LCSC" value="C7499333"/>
+      <property name="MPN" value="SLW-115-01-T-S"/>
+      <property name="Manufacturer" value="Samtec"/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="sprint-scs"/>
       <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="PinSocket_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -1407,21 +1409,23 @@
     <comp ref="JR">
       <value>1x15 2.54mm</value>
       <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
-      <description>Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</description>
+      <description>Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</description>
       <fields>
-        <field name="MPN">ZX-PM2.54-1-15PY</field>
-        <field name="Manufacturer">Megastar</field>
-        <field name="LCSC">C7499333</field>
+        <field name="MPN">SLW-115-01-T-S</field>
+        <field name="Manufacturer">Samtec</field>
+        <field name="LCSC"/>
         <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description">Buchsenleiste 1x15 RM 2,54, 8,5 mm hoch</field>
+        <field name="Description">Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</field>
       </fields>
       <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="ZX-PM2.54-1-15PY"/>
-      <property name="Manufacturer" value="Megastar"/>
-      <property name="LCSC" value="C7499333"/>
+      <property name="MPN" value="SLW-115-01-T-S"/>
+      <property name="Manufacturer" value="Samtec"/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="sprint-scs"/>
       <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="PinSocket_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
