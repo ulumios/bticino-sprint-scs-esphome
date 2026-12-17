@@ -30,4 +30,4 @@ Die Durchsicht und die Firmware-Tests stammen vom Stand vor der Änderung an JL/
 - ESPHome-Build mit diesem Stand (der letzte Build lief mit dem Vorläufer der Platine, gleiche Pins und Faktoren).
 - Alles, was echte Hardware braucht: Anlauf, Erwärmung, Störabstrahlung, Pulstiefe, Tonpegel, Sprechweg.
 
-In der 3D-Ansicht fehlt das Modell der Klemme J1; U4 zeigt ein ähnliches Gehäuse. Das betrifft nur das Bild.
+In den 3D-Bildern zeigen die Klemme J1 und U4 ähnliche Gehäuse; im STEP-Modell fehlt J1. Das betrifft nur das Bild.

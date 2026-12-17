@@ -79,8 +79,11 @@ for j in ("JL", "JR"):
         m = pcbnew.FP_3DMODEL(); m.m_Filename = f"${{KICAD10_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x{cnt:02d}_P2.54mm_Vertical.step"
         m.m_Offset = pcbnew.VECTOR3D(0, -(a - 1) * 2.54, 0); m.m_Scale = pcbnew.VECTOR3D(1, 1, 5.0 / 8.5); md.append(m)
 tmp = tempfile.mkdtemp(); PCB = os.path.join(tmp, NAME + ".kicad_pcb"); bd.Save(PCB)
+run("pcb", "export", "step", "--force", "--subst-models", "-o", os.path.join(D4, NAME + ".step"), PCB)
+# Nur fuer die Bilder: aehnliche Klemme (Phoenix PT 3,5 mm), fuer KF350-3.5-2P liefert KiCad kein Modell
+m = pcbnew.FP_3DMODEL(); m.m_Filename = "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal.step"
+m.m_Offset = pcbnew.VECTOR3D(-1.75, 0, 0); bd.FindFootprintByReference("J1").Models().append(m); bd.Save(PCB)
 for s, side in (("vorn", "top"), ("hinten", "bottom")):
     run("pcb", "render", "--side", side, "--quality", "high", "--background", "opaque", "-w", "1800", "-h", "2200", "--zoom", "0.95", "-o", os.path.join(D4, f"3D_{s}.png"), PCB)
-run("pcb", "render", "--side", "top", "--quality", "high", "--background", "opaque", "--perspective", "--rotate", "-45,0,30", "-w", "2200", "-h", "1800", "--zoom", "0.95", "-o", os.path.join(D4, "3D_schraeg.png"), PCB)
-run("pcb", "export", "step", "--force", "--subst-models", "-o", os.path.join(D4, NAME + ".step"), PCB)
+run("pcb", "render", "--side", "top", "--quality", "high", "--background", "opaque", "--perspective", "--rotate", "-45,0,30", "-w", "2200", "-h", "1800", "--zoom", "0.72", "-o", os.path.join(D4, "3D_schraeg.png"), PCB)
 shutil.rmtree(tmp, ignore_errors=True); print("Export fertig")
