@@ -1297,18 +1297,18 @@
     <comp ref="JL">
       <value>1x15 2.54mm</value>
       <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
-      <description>Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</description>
+      <description>Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS</description>
       <fields>
-        <field name="MPN">SLW-115-01-T-S</field>
-        <field name="Manufacturer">Samtec</field>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
         <field name="LCSC"/>
         <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description">Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</field>
+        <field name="Description">Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS</field>
       </fields>
       <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="SLW-115-01-T-S"/>
-      <property name="Manufacturer" value="Samtec"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
       <property name="LCSC" value=""/>
       <property name="Sheetname" value="sprint-scs"/>
       <property name="Sheetfile" value="sprint-scs.kicad_sch"/>
@@ -1409,18 +1409,18 @@
     <comp ref="JR">
       <value>1x15 2.54mm</value>
       <footprint>Sprint:PinSocket_1x15_P2.54mm_Vertical</footprint>
-      <description>Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</description>
+      <description>Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS</description>
       <fields>
-        <field name="MPN">SLW-115-01-T-S</field>
-        <field name="Manufacturer">Samtec</field>
+        <field name="MPN"/>
+        <field name="Manufacturer"/>
         <field name="LCSC"/>
         <field name="Footprint">Sprint:PinSocket_1x15_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description">Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)</field>
+        <field name="Description">Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS</field>
       </fields>
       <libsource lib="Sprint" part="Conn_01x15" description="Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="SLW-115-01-T-S"/>
-      <property name="Manufacturer" value="Samtec"/>
+      <property name="MPN" value=""/>
+      <property name="Manufacturer" value=""/>
       <property name="LCSC" value=""/>
       <property name="Sheetname" value="sprint-scs"/>
       <property name="Sheetfile" value="sprint-scs.kicad_sch"/>

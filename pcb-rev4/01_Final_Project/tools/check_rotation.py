@@ -62,6 +62,7 @@ ALT = {"OUT": {"OUT", "VOUT", "OUTPUT", "VO"}, "IN": {"IN", "VIN", "INPUT", "VI"
 board = pcbnew.LoadBoard(os.path.join(PRJ, NAME + ".kicad_pcb")); fps = {f.GetReference(): f for f in board.GetFootprints()}
 DIR = {(1, 0): "rechts", (-1, 0): "links", (0, 1): "unten", (0, -1): "oben"}
 bad = 0; rows = []; seen = {}
+for c in {v[3] for v in SOCKETS.values()}: load(c)      # Footprints der ESP-Buchsen fuer verify_output.py
 for ref, p in PARTS.items():
     if p[7]: seen.setdefault((p[3], p[2], p[0]), []).append(ref)
 for (c, fp, symb), refs in seen.items():

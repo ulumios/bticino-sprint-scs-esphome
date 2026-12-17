@@ -10,7 +10,7 @@ An ESP32 interface for the **BTicino Sprint two-wire SCS intercom**, connected t
 
 | Board | Contents | Status |
 |---|---|---|
-| **Rev 4.0** ([`pcb-rev4/`](pcb-rev4/)) | door release, bus monitoring, audio, self-diagnosis, protection circuit; ESP32 plugs into low-profile sockets or is soldered in directly; 4 layers | designed and checked on the PC 16 December 2026, **not yet manufactured or tested** |
+| **Rev 4.0** ([`pcb-rev4/`](pcb-rev4/)) | door release, bus monitoring, audio, self-diagnosis, protection circuit; ESP32 plugs into low-profile sockets fitted by JLCPCB; 4 layers | designed and checked on the PC 16 December 2026, **not yet manufactured or tested** |
 | v2 ([`pcb/`](pcb/)) | door release and bus monitoring; ESP32 soldered in flat; 2 layers | checked on the PC, not yet measured on the bus |
 | v1 | predecessor of v2 | **confirmed on the bus** on 12 December 2026 |
 
@@ -90,7 +90,7 @@ P2–P5 were not characterised. See [measurements](messung/README.md) for captur
 ## Quick start
 
 1. **Choose and order a board.** For Rev 4.0 read the [Rev 4.0 notes](docs/pcb-rev4.md) and measure the installation depth first. For the flat v2 read the [v2 notes](docs/pcb.md): v2 passed the KiCad DRC (0 errors), the rotation check and the via check. Check the Zener power rating of Z1 (see notes) and the manufacturer's preview before ordering.
-2. **Assemble and fit the ESP32.** Inspect the small parts around U2 for sufficient solder. **Rev 4.0** arrives without the ESP32 sockets: either solder in two low-profile sockets (Samtec SLW-115-01-T-S) and plug in the module with shortened pins, or solder the module in directly. **v2:** for a module with pins already soldered on, have JL/JR left unpopulated and solder the module in directly; the male headers in the v2 order files only suit a module with open holes. Check polarity, pin labels and clearances before applying power.
+2. **Assemble and fit the ESP32.** Inspect the small parts around U2 for sufficient solder. **Rev 4.0** arrives with the ESP32 sockets already fitted: shorten the pins of the module until it rests on the sockets, then plug it in. **v2:** for a module with pins already soldered on, have JL/JR left unpopulated and solder the module in directly; the male headers in the v2 order files only suit a module with open holes. Check polarity, pin labels and clearances before applying power.
 3. **Prepare secrets and flash with the bus disconnected.** Copy [firmware/secrets.yaml.example](firmware/secrets.yaml.example) to `firmware/secrets.yaml` and replace every placeholder. Use [scs-sniffer.yaml](firmware/scs-sniffer.yaml) for ADC measurements [sprint-scs.yaml](firmware/sprint-scs.yaml) for the comparator/TX board, or [sprint-scs-v3-messung.yaml](firmware/sprint-scs-v3-messung.yaml) for Rev 4.0 with audio measurement and diagnosis. All target ESP-IDF. The tested ESPHome version is 2026.11.3. See the [firmware guide](firmware/ANLEITUNG.md) for commands and wiring distinctions.
 4. **Configure Wi-Fi and Home Assistant.** Join the protected `SCS-Sniffer` or `Sprint-SCS` fallback access point, enter your own Wi-Fi details, then add the discovered ESPHome device using your API encryption key. Phase 2 also supports serial Improv. Keep the web login and OTA password private.
 5. **Listen first.** Phase 2 currently defaults to transmitting enabled; turn **“Senden freigegeben” OFF** before tests and verify its state after boot. Confirm local addresses and signal quality before any door-release test. The switch is a software inhibit, not a physical emergency disconnect.

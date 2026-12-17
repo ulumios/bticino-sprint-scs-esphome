@@ -2,7 +2,7 @@
 
 Aufruf mit KiCad-Python: python.exe tools/export.py     (bricht bei jeder ERC-/DRC-/Paritaetsmeldung ab)
 """
-import csv, hashlib, json, os, re, shutil, subprocess, sys, zipfile
+import csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); PRJ = os.path.dirname(HERE); TOP = os.path.dirname(PRJ); sys.path.insert(0, HERE)
 from design import *
 from jlc_rot import rot_fix
@@ -42,17 +42,23 @@ with open(os.path.join(D3, "CPL.csv"), "w", newline="", encoding="utf8") as f:
         x, y = float(r["PosX"]), float(r["PosY"])
         if r["Package"].startswith("PinSocket_1x15"): y -= 7 * 2.54                # KiCad-Ursprung = Pin 1, JLC = Mitte
         w.writerow([r["Ref"], f"{x:.3f}mm", f"{y:.3f}mm", {"top": "Top", "bottom": "Bottom"}[r["Side"]], f"{(float(r['Rot']) + rot_fix(r['Package'])) % 360:.0f}"])
+    import pcbnew                                                                # ESP-Buchsen: Mitte der belegten Pins, Pin 1 oben
+    bd = pcbnew.LoadBoard(PCB); o0 = bd.GetDesignSettings().GetAuxOrigin(); mm = pcbnew.ToMM
+    for s, (j, a, cnt, *_) in SOCKETS.items():
+        q = [p.GetPosition() for p in bd.FindFootprintByReference(j).Pads() if a <= int(p.GetNumber()) < a + cnt]; assert len(q) == cnt
+        w.writerow([s, f"{mm(sum(p.x for p in q) / cnt - o0.x):.3f}mm", f"{mm(o0.y - sum(p.y for p in q) / cnt):.3f}mm", "Top", "270"])
+PARTS.update(SOCKET_PARTS); fit |= set(SOCKETS)
 # 4) BOM: Bestelldatei (nur bestueckte Teile) und vollstaendige Liste
 def bom(path, refs):
     grp = {}
     for r in refs: grp.setdefault(PARTS[r][1:7] + (PARTS[r][7],), []).append(r)
     with open(path, "w", newline="", encoding="utf8") as f:
         w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Manufacturer", "Quantity", "DNP"])
-        for k, rs in sorted(grp.items(), key=lambda kv: key(sorted(kv[1], key=key)[0])): w.writerow([k[0], ",".join(sorted(rs, key=key)), k[1], k[2], k[3], k[4], len(rs), "No" if k[6] else "selbst einloeten" if rs[0] in ("JL", "JR") else "DNP"])
+        for k, rs in sorted(grp.items(), key=lambda kv: key(sorted(kv[1], key=key)[0])): w.writerow([k[0], ",".join(sorted(rs, key=key)), k[1], k[2], k[3], k[4], len(rs), "No" if k[6] else "DNP"])
     return len(grp)
 # gleiche Bauteile mit verschiedener Beschreibung zusammenfassen
 for r, p in list(PARTS.items()): PARTS[r] = p[:6] + ("",) + p[7:]
-n = bom(os.path.join(D3, "BOM.csv"), fit); bom(os.path.join(D3, "BOM_vollstaendig_mit_DNP.csv"), fit | {"R11", "JL", "JR"})
+n = bom(os.path.join(D3, "BOM.csv"), fit); bom(os.path.join(D3, "BOM_vollstaendig_mit_DNP.csv"), fit | {"R11"})
 print("BOM-Zeilen:", n, "| Bauteile:", len(fit))
 for f in ("BOM.csv", "CPL.csv"): shutil.copyfile(os.path.join(D3, f), os.path.join(D6, f))
 shutil.copyfile(os.path.join(D2, "Gerber.zip"), os.path.join(D6, "Gerber.zip"))
@@ -65,8 +71,16 @@ for s, l in (("oben", "F"), ("unten", "B")):
 BW = ["pcb", "export", "pdf", "--mode-single", "--black-and-white", "--scale", "0", "--exclude-value"]
 run(*BW, "--layers", "F.Silkscreen,F.Mask,Edge.Cuts", "-o", os.path.join(D3, "Bestueckungsplan_oben.pdf"), PCB)
 run(*BW, "--layers", "F.Fab,Edge.Cuts", "--sketch-pads-on-fab-layers", "--crossout-DNP-footprints-on-fab-layers", "-o", os.path.join(D3, "Bestueckungsplan_Pinnummern.pdf"), PCB)
+# Ansichten und STEP aus einer Kopie mit den echten Buchsenstuecken (nur 3D-Modelle getauscht)
+for j in ("JL", "JR"):
+    md = bd.FindFootprintByReference(j).Models(); md.clear()
+    for jj, a, cnt, *_ in SOCKETS.values():
+        if jj != j: continue
+        m = pcbnew.FP_3DMODEL(); m.m_Filename = f"${{KICAD10_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x{cnt:02d}_P2.54mm_Vertical.step"
+        m.m_Offset = pcbnew.VECTOR3D(0, -(a - 1) * 2.54, 0); m.m_Scale = pcbnew.VECTOR3D(1, 1, 5.0 / 8.5); md.append(m)
+tmp = tempfile.mkdtemp(); PCB = os.path.join(tmp, NAME + ".kicad_pcb"); bd.Save(PCB)
 for s, side in (("vorn", "top"), ("hinten", "bottom")):
     run("pcb", "render", "--side", side, "--quality", "high", "--background", "opaque", "-w", "1800", "-h", "2200", "--zoom", "0.95", "-o", os.path.join(D4, f"3D_{s}.png"), PCB)
 run("pcb", "render", "--side", "top", "--quality", "high", "--background", "opaque", "--perspective", "--rotate", "-45,0,30", "-w", "2200", "-h", "1800", "--zoom", "0.95", "-o", os.path.join(D4, "3D_schraeg.png"), PCB)
 run("pcb", "export", "step", "--force", "--subst-models", "-o", os.path.join(D4, NAME + ".step"), PCB)
-print("Export fertig")
+shutil.rmtree(tmp, ignore_errors=True); print("Export fertig")

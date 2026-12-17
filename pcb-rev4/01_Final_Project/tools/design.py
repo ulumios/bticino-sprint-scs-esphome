@@ -63,8 +63,8 @@ PARTS = {
     "D5": ("D", "1N4148W", "D_SOD-123", "C81598", "1N4148W", "Semtech", "Gate-Klemmung Q2", True),
     "R10": ("R", "270R 1W", "R_2512_6332Metric", "C25477", "25121WJ0271T4E", UNI, "R_TX", True),
     "R11": ("R", "DNP", "R_1206_3216Metric", "", "", "", "R_TX-Abgleich, nicht bestueckt", False),
-    "JL": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "SLW-115-01-T-S", "Samtec", "Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)", False),
-    "JR": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "SLW-115-01-T-S", "Samtec", "Buchsenleiste 1x15 RM 2,54, flach 4,57 mm, selbst einloeten (nicht JLC)", False),
+    "JL": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "", "", "Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS", False),
+    "JR": ("Conn_01x15", "1x15 2.54mm", "PinSocket_1x15_P2.54mm_Vertical", "", "", "", "Lochreihe fuer das ESP-Modul, Bestueckung siehe SOCKETS", False),
     # Selbstdiagnose 3,3 V
     "R38": ("R", "470k", R04, "C25790", "0402WGF4703TCE", UNI, "3V3-Teiler oben", True),
     "R39": ("R", "330k", R04, "C25778", "0402WGF3303TCE", UNI, "3V3-Teiler unten", True),
@@ -117,6 +117,16 @@ PARTS = {
     "FID2": ("Fiducial", "Fiducial", "Fiducial_1mm_Mask2mm", "", "", "", "Passermarke", False),
     "FID3": ("Fiducial", "Fiducial", "Fiducial_1mm_Mask2mm", "", "", "", "Passermarke", False),
 }
+# Flache Buchsen (5,0 mm) aus dem JLC-Lager: je Lochreihe zwei Stuecke. Der Koerper ist 0,4 mm laenger als das Raster,
+# deshalb bleibt zwischen den Stuecken ein am Modul unbenutzter Platz frei (JL 8, JR 9; dazu JR 1 = VIN).
+# Name: (Lochreihe, erster Pin, Polzahl, LCSC, MPN, Hersteller)
+SOCKETS = {
+    "JL1": ("JL", 1, 7, "C27985232", "HC-PM254-5.0H-1x7PZ", "Hong Cheng"),
+    "JL2": ("JL", 9, 7, "C27985232", "HC-PM254-5.0H-1x7PZ", "Hong Cheng"),
+    "JR1": ("JR", 2, 7, "C27985232", "HC-PM254-5.0H-1x7PZ", "Hong Cheng"),
+    "JR2": ("JR", 10, 6, "C27985231", "HC-PM254-5.0H-1x6PZ", "Hong Cheng"),
+}
+SOCKET_PARTS = {r: ("Socket", f"1x{n} 2.54mm H5.0", f"PinSocket_1x{n:02d}_P2.54mm_Vertical", c, mpn, mf, "", True) for r, (j, a, n, c, mpn, mf) in SOCKETS.items()}
 MODULE_PINS = {   # Joy-IT NodeMCU ESP32 USB-C, USB oben
     "JL": "3V3 GND D15 D2 D4 RX2 TX2 D5 D18 D19 D21 RX0 TX0 D22 D23".split(),
     "JR": "VIN GND D13 D12 D14 D27 D26 D25 D33 D32 D35 D34 VN VP EN".split(),

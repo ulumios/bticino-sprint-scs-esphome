@@ -16,14 +16,15 @@
 | Ton sprechen | – | bestückt, aber **ab Werk getrennt** (Lötbrücke JP_TX offen) |
 | Selbstdiagnose | Pufferspannung (GPIO34) | zusätzlich 3,3-V-Schiene (GPIO32) und Codec-Selbsttest |
 | Speisestrom (GPIO25) | ≈ 41,6 / 27,8 mA | **≈ 50,0 / 31,3 mA** voll / sparsam |
-| ESP32 | eingelötet | auf **flache Buchsenleisten** gesteckt oder eingelötet, beides von Hand |
+| ESP32 | eingelötet | auf **flache, von JLCPCB bestückte Buchsen** gesteckt |
 
 Der vollständige Schaltplan liegt bei: [Schaltplan.pdf](../pcb-rev4/04_Documentation/Schaltplan.pdf).
 
 ## Vor der Bestellung klären
 
-- **Die ESP32-Plätze JL/JR bestückt JLCPCB nicht.** Entweder je Platine zwei Buchsenleisten Samtec **SLW-115-01-T-S** (1 × 15, 4,57 mm hoch, separat bestellen) einlöten und die Stifte des Moduls auf etwa 2,5 mm kürzen, oder das Modul direkt einlöten und den Kunststoffsteg dranlassen (mindestens 2,5 mm Luft darunter).
-- **Einbautiefe.** Gerechnete Gesamthöhe mit etwa 1 mm Lötüberstand: rund 13 mm direkt eingelötet oder mit Buchsenleisten ohne Kunststoffsteg, knapp 15 mm mit Buchsenleisten und Steg. Das Fach der Testanlage ist **15 mm** tief. An echten Teilen noch nicht gemessen.
+- **JLCPCB bestückt alles, auch die ESP32-Buchsen.** Extra zu bestellen ist nichts. Eine flache 15-polige Buchse gibt es dort nicht, deshalb besteht jede Reihe aus zwei Stücken (Hong Cheng HC-PM254-5.0H, 5,0 mm hoch, 7 + 7 und 7 + 6 Pole). D5, D33 und VIN, die die Platine nicht benutzt, haben keinen Kontakt.
+- **Von Hand bleibt:** Kunststoffsteg vom Modul abziehen, die Stifte in kleinen Schritten kürzen, bis das Modul auf den Buchsen aufliegt, und die drei unbenutzten Stifte so weit kürzen, dass sie die Platine nicht berühren. Die Einstecktiefe nennt das Datenblatt der Buchsen nicht.
+- **Einbautiefe.** Gerechnete Gesamthöhe mit etwa 1 mm Lötüberstand: rund 13 mm ohne den Kunststoffsteg des Moduls, gut 15 mm mit Steg. Das Fach der Testanlage ist **15 mm** tief. An echten Teilen noch nicht gemessen.
 - **Codec U4** (QFN-20, 0,4 mm Pinabstand) und die 0402-Teile liegen genau an der Grenze der Economic-Bestückung von JLCPCB. Ob sie angenommen werden, zeigt erst die Bestellvorschau.
 - Alle Einstellungen, die Prüfliste für die Vorschau und eine Kostenschätzung stehen in [Order_Settings.md](../pcb-rev4/06_Order_Ready/Order_Settings.md). Bestelldateien: `Gerber.zip`, `BOM.csv` und `CPL.csv` in [pcb-rev4/06_Order_Ready](../pcb-rev4/06_Order_Ready/).
 
@@ -55,9 +56,9 @@ Einzelheiten, TCP-Format und Grenzen: [V3-AUDIO.md](../firmware/V3-AUDIO.md). Ge
 |---|---|
 | ERC / DRC mit Schaltplanabgleich (KiCad 10.0.8) | 0 / 0, keine offenen Verbindungen |
 | Netzliste gegen Sollschaltung | 54 Netze, 243 Anschlüsse gleich |
-| Polarität und Drehung aller 86 von JLCPCB bestückten Teile | 0 Abweichungen |
-| Fertige Bestelldateien, alle vier Lagen | 29 von 29 Prüfungen bestanden |
-| Gegenprobe mit eingebauten Fehlern | 12 von 12 erkannt |
+| Polarität und Drehung von 86 Teilen; die vier ESP32-Buchsen deckt die Prüfung der Bestelldateien ab | 0 Abweichungen |
+| Fertige Bestelldateien, alle vier Lagen | 30 von 30 Prüfungen bestanden |
+| Gegenprobe mit eingebauten Fehlern | 14 von 14 erkannt |
 | Rechenmodell Versorgung, Senden, Verpolung, Ton | bestanden |
 
 **Nicht geprüft:** echte Hardware, Erwärmung, Störabstrahlung, Pulstiefe und Tonpegel am Bus, Sprechweg, die JLCPCB-Vorschau und ein ESPHome-Build mit genau diesem Stand. Restrisiken stehen in der [elektrischen Analyse](../pcb-rev4/04_Documentation/Analyse_Elektrik.md), zum Beispiel rund 1–1,3 W Dauerwärme und dauerhaft 50 mA Last am Busnetzteil.

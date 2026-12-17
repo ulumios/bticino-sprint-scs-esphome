@@ -100,8 +100,8 @@ def write_libs():
     for f, l in FPSRC.items():
         t = open(os.path.join(FPS, l + ".pretty", f + ".kicad_mod"), encoding="utf8").read()
         if f.startswith("QFN-20"): t = t.replace("QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm.step", "UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step")      # KiCad liefert kein eigenes 3D-Modell; nur Ansicht
-        if f.startswith("PinSocket"):      # KiCad-Modell ist 8,5 mm hoch, eingesetzt wird Samtec SLW mit 4,57 mm; nur Ansicht
-            t, n = re.subn(r"(\(scale\s*\(xyz 1 1) 1\)", r"\1 0.538)", t); assert n == 1
+        if f.startswith("PinSocket"):      # KiCad-Modell ist 8,5 mm hoch, eingesetzt werden 5,0-mm-Buchsen (SOCKETS); nur Ansicht
+            t, n = re.subn(r"(\(scale\s*\(xyz 1 1) 1\)", r"\1 0.588)", t); assert n == 1
         open(os.path.join(d, f + ".kicad_mod"), "w", encoding="utf8", newline="\n").write(t)
     assert os.path.exists(os.path.join(d, "KF350-3.5-2P.kicad_mod")), "eigener Footprint fehlt"      # wird nicht erzeugt, nur gepflegt
     with open(os.path.join(PRJ, "Sprint.kicad_sym"), "w", encoding="utf8", newline="\n") as f:

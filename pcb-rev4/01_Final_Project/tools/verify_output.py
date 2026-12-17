@@ -3,11 +3,11 @@
 Liest nur Gerber.zip, BOM.csv, CPL.csv, die Schaltplan-Netzliste und die JLC/EasyEDA-Footprints (Cache), nicht die Platinendatei.
 Aufruf mit KiCad-Python (numpy): python.exe tools/verify_output.py
 """
-import csv, io, json, math, os, re, sys, zipfile, xml.etree.ElementTree as ET
+import csv, io, itertools, json, math, os, re, sys, zipfile, xml.etree.ElementTree as ET
 from collections import defaultdict
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); PRJ = os.path.dirname(HERE); TOP = os.path.dirname(PRJ); sys.path.insert(0, HERE)
-from design import PARTS, REV, NAME, NETS
+from design import PARTS, REV, NAME, NETS, SOCKETS, SOCKET_PARTS
 O = os.path.join(TOP, "06_Order_Ready"); G = 0.04; W, H = 41.0, 52.0; NX, NY = int(W / G) + 1, int(H / G) + 1
 bad = []
 def chk(name, ok, info=""):
@@ -177,10 +177,10 @@ chk("JP_TX ab Werk offen", find(("B", bl[tuple(int(round(v / G)) for v in pads[(
 chk("keine offenen Netze", all(len(v) == 1 for n, v in n_of.items() if n), f"{len([n for n in n_of if n and not n.startswith('unconnected')])} Netze, je genau eine Kupferinsel")
 # BOM / CPL
 B = list(csv.DictReader(open(os.path.join(O, "BOM.csv"), encoding="utf8"))); C = {r["Designator"]: r for r in csv.DictReader(open(os.path.join(O, "CPL.csv"), encoding="utf8"))}
-refs = {r: b for b in B for r in b["Designator"].split(",")}; fit = {r for r, p in PARTS.items() if p[7]}; sch = {c.get("ref"): c for c in root.iter("comp")}
+refs = {r: b for b in B for r in b["Designator"].split(",")}; fit = {r for r, p in PARTS.items() if p[7]} | set(SOCKETS); sch = {c.get("ref"): c for c in root.iter("comp")}
 chk("BOM = CPL = bestueckte Teile des Schaltplans", set(refs) == set(C) == fit, f"{len(fit)} Teile, {len(B)} BOM-Zeilen"); chk("Stueckzahlen", all(int(b["Quantity"]) == len(b["Designator"].split(",")) for b in B))
 fld = lambda r, n: next((q.text for q in sch[r].iter("field") if q.get("name") == n), None)
-chk("LCSC/MPN/Wert/Footprint BOM = Schaltplan", all(r in sch and b["LCSC Part #"] == fld(r, "LCSC") and b["MPN"] == fld(r, "MPN") and b["Comment"] == sch[r].findtext("value") and sch[r].findtext("footprint") == "Sprint:" + b["Footprint"] for r, b in refs.items()))
+chk("LCSC/MPN/Wert/Footprint BOM = Schaltplan", all((b["LCSC Part #"], b["MPN"], b["Comment"], b["Footprint"]) == tuple(SOCKET_PARTS[r][i] for i in (3, 4, 1, 2)) if r in SOCKETS else r in sch and b["LCSC Part #"] == fld(r, "LCSC") and b["MPN"] == fld(r, "MPN") and b["Comment"] == sch[r].findtext("value") and sch[r].findtext("footprint") == "Sprint:" + b["Footprint"] for r, b in refs.items()))
 chk("jede BOM-Zeile mit LCSC-Nummer", all(re.fullmatch(r"C\d+", b["LCSC Part #"]) for b in B)); chk("DNP nicht in BOM/CPL", not (({"R11", "JP1", "JP_TX", "JL", "JR"} | {f"TP{i}" for i in range(1, 7)}) & (set(refs) | set(C)))); chk("alles auf der Oberseite", {r["Layer"] for r in C.values()} == {"Top"})
 # JLC-Footprint mit CPL-Lage und -Drehung auf die Gerber-Pads legen
 worst = (0, ""); wrong = []
@@ -192,12 +192,20 @@ for r, c in C.items():
         p = s.split("~")
         if p[0] != "PAD": continue
         ex, ey = (float(p[2]) - hx) * .254, -(float(p[3]) - hy) * .254; px, py = X + ex * math.cos(a) - ey * math.sin(a), Y + ex * math.sin(a) + ey * math.cos(a)
+        if r in SOCKETS:                              # Teilstueck: Pin n der Buchse gehoert auf Pin a+n-1 der Lochreihe
+            j, a0 = SOCKETS[r][:2]; near = min((math.hypot(q[0] - px, q[1] - py), k[1]) for k, v in pads.items() if k[0] == j for q in v)
+            if near[0] > 0.1 or int(near[1]) != a0 + int(p[8]) - 1: wrong.append((r, p[8], near))
+            continue
         num = "2" if r == "U1" and p[8] == "4" else p[8]
         near = min((math.hypot(q[0] - px, q[1] - py), k[1]) for k, v in pads.items() if k[0] == r for q in v)
         if near[1] != num and PARTS[r][0] not in ("R", "C", "L", "Polyfuse", "D_TVS"): wrong.append((r, num, near))
         if near[0] > worst[0]: worst = (near[0], r)
         if near[0] > 0.6: wrong.append((r, num, near))
 chk("JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer", not wrong, wrong[:4] or f"groesste Abweichung Padmitte {worst[0]:.2f} mm ({worst[1]}, andere Padlaenge)")
+belegt = [(j, i) for j, a, n, *_ in SOCKETS.values() for i in range(a, a + n)]
+gebraucht = {(r, int(p)) for (r, p), n in want.items() if r in ("JL", "JR") and not n.startswith("unconnected")}
+spalt = [b[1] - a[1] - a[2] for a, b in itertools.combinations(sorted(SOCKETS.values()), 2) if a[0] == b[0]]
+chk("ESP-Buchsen: alle benutzten Pins belegt, Stuecke getrennt", len(belegt) == len(set(belegt)) and gebraucht <= set(belegt) and min(spalt) >= 1, f"{len(belegt)} von 30 Plaetzen, {len(gebraucht)} benutzt")
 # Masken/Paste
 BOT = {"R11", "JP_TX"} | {f"TP{i}" for i in range(1, 7)}; mk = raster(parse(L("F_Mask.gts"))); mo = all(mk[int(round(d[0] / G)), int(round(d[1] / G))] for p, v in pads.items() for d in v if p[0] not in BOT)
 chk("Loetstopp ueber allen Pads offen", mo); pa = raster(parse(L("F_Paste.gtp"))); smd = [(p, d) for p, v in pads.items() for d in v if p[0] in fit and p[0] not in ("JL", "JR", "J1")]

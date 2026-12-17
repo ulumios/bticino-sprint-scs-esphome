@@ -10,4 +10,6 @@ Unten: JP_TX gebrueckt -> Code 1 | ERGEBNIS: 2 FEHLER: ['keine Kurzschluesse (Ku
 CPL: U4 um 90 Grad gedreht -> Code 1 | ERGEBNIS: 1 FEHLER: ['JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
 CPL: D6 um 180 Grad gedreht -> Code 1 | ERGEBNIS: 1 FEHLER: ['JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
 BOM: U5 falsche LCSC-Nummer -> Code 1 | ERGEBNIS: 2 FEHLER: ['LCSC/MPN/Wert/Footprint BOM = Schaltplan', 'JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
+CPL: Buchse JL1 um einen Pin versetzt -> Code 1 | ERGEBNIS: 1 FEHLER: ['JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer']
+CPL: Buchse JR2 fehlt -> Code 1 | ERGEBNIS: 1 FEHLER: ['BOM = CPL = bestueckte Teile des Schaltplans']
 unveraendert -> Code 0 | ERGEBNIS: ALLE PRUEFUNGEN BESTANDEN

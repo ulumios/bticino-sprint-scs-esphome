@@ -16,14 +16,15 @@
 | Audio transmit | – | fitted, but **disconnected ex works** (solder jumper JP_TX open) |
 | Self-diagnosis | buffer voltage (GPIO34) | additionally the 3.3 V rail (GPIO32) and a codec self-test |
 | Supply current (GPIO25) | ≈ 41.6 / 27.8 mA | **≈ 50.0 / 31.3 mA** full / economy |
-| ESP32 | soldered in | plugged into **low-profile sockets** or soldered in, both by hand |
+| ESP32 | soldered in | plugged into **low-profile sockets fitted by JLCPCB** |
 
 The full schematic is included: [Schaltplan.pdf](../pcb-rev4/04_Documentation/Schaltplan.pdf).
 
 ## Check before ordering
 
-- **ESP32 positions JL/JR are not populated by JLCPCB.** Either solder in two Samtec **SLW-115-01-T-S** sockets per board (1 × 15, 4.57 mm high, ordered separately) and shorten the module's pins to about 2.5 mm, or solder the module in directly and keep its plastic spacer (at least 2.5 mm clearance underneath).
-- **Installation depth.** Calculated total height including about 1 mm of solder protrusion: about 13 mm when soldered in directly or with the sockets and the module's plastic spacer removed, just under 15 mm with sockets and spacer. The compartment of the test installation is **15 mm** deep. Not yet measured on real parts.
+- **JLCPCB fits every part, including the ESP32 sockets.** Nothing has to be ordered separately. A low-profile 15-pin socket is not available there, so each row consists of two pieces (Hong Cheng HC-PM254-5.0H, 5.0 mm high, 7 + 7 and 7 + 6 pins). D5, D33 and VIN, which the board does not use, have no contact.
+- **Work left to do by hand:** pull the plastic spacer off the module, shorten its pins step by step until it rests on the sockets, and shorten the three unused pins so that they do not touch the board. The socket data sheet does not state the insertion depth.
+- **Installation depth.** Calculated total height including about 1 mm of solder protrusion: about 13 mm with the module's plastic spacer removed, a little over 15 mm with it. The compartment of the test installation is **15 mm** deep. Not yet measured on real parts.
 - **Codec U4** (QFN-20, 0.4 mm pitch) and the 0402 parts sit exactly at the limit of JLCPCB's Economic assembly. Whether it is accepted only shows in the order preview.
 - All settings, the preview checklist and a cost estimate are in [Order_Settings.md](../pcb-rev4/06_Order_Ready/Order_Settings.md) (German). Order files: `Gerber.zip`, `BOM.csv` and `CPL.csv` in [pcb-rev4/06_Order_Ready](../pcb-rev4/06_Order_Ready/).
 
@@ -55,9 +56,9 @@ Details, TCP format and limits: [V3-AUDIO.md](../firmware/V3-AUDIO.md) (German).
 |---|---|
 | ERC / DRC including schematic parity (KiCad 10.0.8) | 0 / 0, no open connections |
 | Netlist against the target circuit | 54 nets, 243 connections identical |
-| Polarity and rotation of all 86 parts fitted by JLCPCB | 0 deviations |
-| Finished order files, all four layers | 29 of 29 checks passed |
-| Fault injection against that check | 12 of 12 planted faults detected |
+| Polarity and rotation of 86 parts; the four ESP32 sockets are covered by the order file check | 0 deviations |
+| Finished order files, all four layers | 30 of 30 checks passed |
+| Fault injection against that check | 14 of 14 planted faults detected |
 | Supply, transmit, reverse polarity and audio model | passed |
 
 **Not checked:** real hardware, heating, emissions, pulse depth and audio level on the bus, talk path, the JLCPCB preview, and an ESPHome build with exactly this snapshot. Remaining risks are listed in the [electrical analysis](../pcb-rev4/04_Documentation/Analyse_Elektrik.md) (German), for example about 1–1.3 W of continuous heat and a permanent 50 mA load on the bus supply.

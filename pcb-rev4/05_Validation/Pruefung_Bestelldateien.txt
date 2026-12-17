@@ -1,6 +1,6 @@
 PASS Gerber.zip vollstaendig - B_Cu.gbl, B_Mask.gbs, B_Silkscreen.gbo, Edge_Cuts.gm1, F_Cu.gtl, F_Mask.gts, F_Paste.gtp, F_Silkscreen.gto, In1_Cu.g1, In2_Cu.g2, PTH.drl, job.gbrjob
 PASS Revision in allen Gerbern - Rev 4.0
-PASS ein Erzeugungsstand - ['2026-12-16T23:22']
+PASS ein Erzeugungsstand - ['2026-12-16T23:37']
 PASS Kontur geschlossen - 8 Elemente
 PASS Aussenmass 41 x 52 mm - 41.000 x 52.000
 PASS jede Via-Flaeche gebohrt und umgekehrt - 194 Vias
@@ -15,13 +15,14 @@ PASS In2 traegt nur die Flaechen +3V3 und A3V3 - [(['+3V3', '/3V3E'], '1295 mm2'
 PASS Innenlagen: kein loses Kupfer - alles ausser den Flaechen gehoert zu Bohrungen
 PASS JP_TX ab Werk offen - Sprechweg elektrisch getrennt
 PASS keine offenen Netze - 54 Netze, je genau eine Kupferinsel
-PASS BOM = CPL = bestueckte Teile des Schaltplans - 86 Teile, 45 BOM-Zeilen
+PASS BOM = CPL = bestueckte Teile des Schaltplans - 90 Teile, 47 BOM-Zeilen
 PASS Stueckzahlen
 PASS LCSC/MPN/Wert/Footprint BOM = Schaltplan
 PASS jede BOM-Zeile mit LCSC-Nummer
 PASS DNP nicht in BOM/CPL
 PASS alles auf der Oberseite
 PASS JLC-Footprint + CPL-Drehung trifft Pads mit gleicher Nummer - groesste Abweichung Padmitte 0.50 mm (C1, andere Padlaenge)
+PASS ESP-Buchsen: alle benutzten Pins belegt, Stuecke getrennt - 27 von 30 Plaetzen, 14 benutzt
 PASS Loetstopp ueber allen Pads offen
 PASS Paste auf allen SMD-Pads - 218 Pads; Waermeflaeche U4 mit geteilter Paste, 56 % bedeckt
 PASS Loetstopp der Unterseiten-Pads offen - R11, JP_TX, TP1-6

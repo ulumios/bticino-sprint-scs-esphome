@@ -4,11 +4,12 @@ Aufruf: python tools/availability.py [Anzahl Platinen]     (nur lesend, keine Be
 """
 import csv, datetime, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "03_Assembly"); sys.path.insert(0, HERE)
-from design import PARTS
+from design import PARTS, SOCKET_PARTS
+PARTS = {**PARTS, **SOCKET_PARTS}
 URL = "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList"; N = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 ALT = {"C3350": "C2836436", "C146740": "C22387585", "C25477": "C3000712", "C3014305": "C84244", "C191884": "C2070672", "C167837": "C36407", "C52801": "C20069155",
-       "C2977523": "C22446878", "C19077520": "C523841", "C474892": "", "C20917": "C347475", "C7955": "C67470", "C50282": "C2058050", "C19726": "C47546", "C70463": "C282823", "C962342": ""}
-NOTE = {"C962342": "kein pingleicher Ersatz bekannt; Codec und Firmware gehoeren zusammen", "C50282": "Ersatz TLV9004IPWR: gleiche Pinbelegung laut Bauform TSSOP-14, vor Einsatz Datenblatt pruefen", "C474892": "kein passgleicher Ersatz gefunden; ersatzweise unbestueckt lassen und Klemme RM 3,5 mm selbst loeten", "C7499333": "unbestueckt lassen, wenn das ESP-Modul direkt eingeloetet wird",
+       "C2977523": "C22446878", "C19077520": "C523841", "C474892": "", "C20917": "C347475", "C7955": "C67470", "C50282": "C2058050", "C19726": "C47546", "C70463": "C282823", "C962342": "", "C27985232": "C56272282", "C27985231": "C56272281"}
+NOTE = {"C962342": "kein pingleicher Ersatz bekannt; Codec und Firmware gehoeren zusammen", "C50282": "Ersatz TLV9004IPWR: gleiche Pinbelegung laut Bauform TSSOP-14, vor Einsatz Datenblatt pruefen", "C474892": "kein passgleicher Ersatz gefunden; ersatzweise unbestueckt lassen und Klemme RM 3,5 mm selbst loeten", "C27985232": "unbestueckt lassen, wenn das ESP-Modul direkt eingeloetet wird", "C27985231": "wie C27985232",
         "C191884": "Ersatz elektrisch gleich, andere Verpackungsgroesse"}
 def get(c):
     for _ in range(3):
